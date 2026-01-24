@@ -7,17 +7,9 @@ interface DeletePostButtonProps {
 }
 
 export function DeletePostButton({ slug }: DeletePostButtonProps) {
-  const handleDelete = async () => {
-    if (!confirm('この記事を削除してもよろしいですか？')) {
-      return;
-    }
-    
-    const formData = new FormData();
-    await deletePostAction(slug);
-  };
-
   return (
-    <form action={deletePostAction.bind(null, slug)}>
+    <form action={deletePostAction}>
+      <input type="hidden" name="slug" value={slug} />
       <button
         type="submit"
         onClick={(e) => {

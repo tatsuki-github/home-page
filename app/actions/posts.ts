@@ -160,8 +160,15 @@ export async function updatePost(
   }
 }
 
-export async function deletePostAction(slug: string): Promise<{ error?: string }> {
+export async function deletePostAction(formData: FormData): Promise<void> {
+  const slug = formData.get('slug')?.toString();
+  
+  if (!slug) {
+    throw new PostValidationError('Slug is required');
+  }
+  
   try {
+    validateSlug(slug);
     await deletePostStorage(slug);
     revalidatePath('/');
     revalidatePath('/posts');
@@ -174,20 +181,7 @@ export async function deletePostAction(slug: string): Promise<{ error?: string }
       throw error;
     }
     
-    if (error instanceof PostStorageError) {
-      return { error: error.message };
-    }
-    
-    // 開発環境では詳細なエラーを表示
-    if (process.env.NODE_ENV === 'development') {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      const errorStack = error instanceof Error ? error.stack : undefined;
-      console.error('Post deletion error:', errorMessage, errorStack);
-      return { 
-        error: `エラーが発生しました: ${errorMessage}${errorStack ? `\n\n${errorStack}` : ''}` 
-      };
-    }
-    
-    return { error: '記事の削除中にエラーが発生しました。もう一度お試しください。' };
+    // その他のエラーも再スロー（form actionではvoidを返す必要があるため）
+    throw error;
   }
 }
