@@ -15,12 +15,20 @@ export const authConfig: NextAuthConfig = {
           return null;
         }
 
-        const adminEmail = process.env.ADMIN_EMAIL || 'admin@example.com';
+        // 許可されたメールアドレスのリストを取得
+        const adminEmailsEnv = process.env.ADMIN_EMAILS || 'admin@example.com';
+        const adminEmails = adminEmailsEnv
+          .split(',')
+          .map(email => email.trim())
+          .filter(email => email.length > 0)
+          .map(email => email.toLowerCase());
+
         const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
         const hashedPassword = process.env.ADMIN_PASSWORD_HASH;
 
-        // メールアドレスの確認
-        if (credentials.email !== adminEmail) {
+        // メールアドレスの確認（大文字小文字を区別しない）
+        const inputEmail = (credentials.email as string).toLowerCase();
+        if (!adminEmails.includes(inputEmail)) {
           return null;
         }
 
@@ -40,7 +48,7 @@ export const authConfig: NextAuthConfig = {
 
         return {
           id: '1',
-          email: adminEmail,
+          email: credentials.email as string,
         };
       },
     }),
