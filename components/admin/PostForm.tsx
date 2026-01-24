@@ -103,7 +103,7 @@ export function PostForm({ initialData, originalSlug }: PostFormProps) {
       <div className="flex items-center justify-end gap-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
         {isEdit && (
           <Link
-            href={`/posts/${originalSlug}`}
+            href={`/posts/${encodeURIComponent(originalSlug!)}`}
             className="px-5 py-2.5 border-2 border-zinc-300 dark:border-zinc-700 rounded-lg font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-200"
           >
             キャンセル

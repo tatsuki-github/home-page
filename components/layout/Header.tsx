@@ -1,44 +1,135 @@
-import Link from 'next/link';
-import { getSession } from '@/lib/auth/session';
-import { Navigation } from './Navigation';
-import { MobileMenu } from './MobileMenu';
-import { AuthSection } from './AuthSection';
+'use client';
 
-export async function Header() {
-  const session = await getSession();
+import Link from 'next/link';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+
+const NAV_ITEMS = [
+  { href: '/race', label: '大会情報' },
+  { href: '/stadium', label: '競技場情報' },
+  { href: '/trainingpage', label: '練習場所' },
+  { href: '/article', label: '記事' },
+];
+
+export function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
-          {/* 近接: ロゴとナビゲーションをグループ化 */}
-          <div className="flex items-center gap-4 md:gap-8 min-w-0 flex-1">
-            {/* コントラスト: ロゴ/タイトルを強調 */}
-            <Link
-              href="/"
-              className="text-lg sm:text-xl font-bold text-black dark:text-zinc-50 hover:opacity-80 transition-opacity whitespace-nowrap flex-shrink-0"
-            >
-              記事投稿サイト
-            </Link>
-            
-            {/* デスクトップナビゲーション（モバイルでは非表示） */}
-            <nav className="hidden md:flex items-center gap-6">
-              <Navigation />
-            </nav>
-          </div>
-
-          {/* 整列: 認証セクションとモバイルメニューを右揃え */}
-          <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
-            {/* デスクトップ認証セクション（モバイルでは非表示） */}
-            <div className="hidden md:block">
-              <AuthSection session={session} />
-            </div>
-            
-            {/* モバイルメニューボタン（デスクトップでは非表示） */}
-            <MobileMenu session={session} />
-          </div>
+    <>
+      <header
+        className={`fixed top-0 left-0 w-full bg-[var(--color-green)] z-10 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
+          isOpen ? 'open' : ''
+        }`}
+        id="header"
+      >
+        {/* ロゴ */}
+        <div className="w-[120px] md:w-[140px] h-auto">
+          <Link href="/" className="block">
+            <Image
+              src="/images/fab_logo.webp"
+              alt="FABPRO ロゴ"
+              width={140}
+              height={80}
+              className="w-full h-auto"
+              priority
+            />
+          </Link>
         </div>
-      </div>
-    </header>
+
+        {/* デスクトップメニュー */}
+        <nav className="hidden md:block z-20">
+          <ul className="flex gap-4 lg:gap-6">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-white text-base lg:text-lg font-bold hover:text-[var(--color-darkgray)] transition-colors py-2 px-2 min-h-[44px] flex items-center"
+                  style={{ color: 'white' }}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* モバイルメニューボタン（メニューが閉じている時のみ表示） */}
+        {!isOpen && (
+          <button
+            type="button"
+            id="hamburger"
+            onClick={toggleMenu}
+            className="md:hidden block w-11 h-11 relative z-40 flex items-center justify-center"
+            aria-label="メニュー"
+            aria-expanded={false}
+          >
+            <span className="block w-6 h-0.5 bg-white absolute top-3 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-white absolute top-5 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-white absolute top-7 transition-all duration-300" />
+          </button>
+        )}
+
+        {/* モバイルメニューとオーバーレイ（メニューが開いている時のみ表示） */}
+        {mounted && isOpen && (
+          <>
+            {/* オーバーレイ */}
+            <div
+              id="overlay"
+              onClick={closeMenu}
+              className="fixed top-0 left-0 w-screen h-screen bg-black/30 z-[35] transition-opacity duration-500"
+            />
+            
+            {/* メニュー */}
+            <nav
+              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--color-green)] z-[40] transition-all duration-500 shadow-lg"
+            >
+              {/* 閉じるボタン */}
+              <button
+                onClick={closeMenu}
+                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 rounded-lg transition-colors z-50"
+                aria-label="メニューを閉じる"
+              >
+                <span className="text-3xl font-light leading-none">×</span>
+              </button>
+              <ul className="flex flex-col pt-20 px-4">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.href} className="mb-2">
+                    <Link
+                      href={item.href}
+                      onClick={closeMenu}
+                      className="text-white text-lg font-bold hover:text-[var(--color-darkgray)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10"
+                      style={{ color: 'white' }}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </>
+        )}
+      </header>
+      {/* ヘッダーの高さ分のスペーサー */}
+      <div className="h-16 md:h-20" />
+    </>
   );
 }

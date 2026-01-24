@@ -3,7 +3,7 @@ import path from 'path';
 import { unstable_cache } from 'next/cache';
 import { config } from '@/lib/config';
 import { parseMarkdown, markdownToHtml } from '@/lib/markdown';
-import { Post, PostMetadata } from '@/types/post';
+import { Post, PostMetadata, PostCategory, SearchFilters } from '@/types/post';
 import { PostNotFoundError } from '@/lib/errors';
 
 async function getAllPostsInternal(): Promise<PostMetadata[]> {
@@ -74,3 +74,92 @@ export function getPostBySlug(slug: string): Promise<Post> {
   )();
 }
 
+export async function getPostsByCategory(category: PostCategory): Promise<PostMetadata[]> {
+  const allPosts = await getAllPosts();
+  return allPosts.filter((post) => post.category === category);
+}
+
+export async function getPostsByTags(tags: string[]): Promise<PostMetadata[]> {
+  const allPosts = await getAllPosts();
+  return allPosts.filter((post) => 
+    post.tags && tags.some((tag) => post.tags!.includes(tag))
+  );
+}
+
+export async function searchPosts(keyword: string, filters?: SearchFilters): Promise<PostMetadata[]> {
+  const allPosts = await getAllPosts();
+  
+  let filtered = allPosts;
+  
+  // カテゴリでフィルタ
+  if (filters?.category) {
+    filtered = filtered.filter((post) => post.category === filters.category);
+  }
+  
+  // タグでフィルタ
+  if (filters?.tags && filters.tags.length > 0) {
+    filtered = filtered.filter((post) => 
+      post.tags && filters.tags!.every((tag) => post.tags!.includes(tag))
+    );
+  }
+  
+  // キーワードで検索
+  if (keyword) {
+    const lowerKeyword = keyword.toLowerCase();
+    filtered = filtered.filter((post) => 
+      post.title.toLowerCase().includes(lowerKeyword) ||
+      post.excerpt?.toLowerCase().includes(lowerKeyword)
+    );
+  }
+  
+  return filtered;
+}
+
+export async function getPreviousPost(slug: string, category?: PostCategory): Promise<PostMetadata | null> {
+  const allPosts = category 
+    ? await getPostsByCategory(category)
+    : await getAllPosts();
+  
+  const currentIndex = allPosts.findIndex((post) => post.slug === slug);
+  if (currentIndex === -1 || currentIndex === 0) {
+    return null;
+  }
+  
+  return allPosts[currentIndex - 1];
+}
+
+export async function getNextPost(slug: string, category?: PostCategory): Promise<PostMetadata | null> {
+  const allPosts = category 
+    ? await getPostsByCategory(category)
+    : await getAllPosts();
+  
+  const currentIndex = allPosts.findIndex((post) => post.slug === slug);
+  if (currentIndex === -1 || currentIndex === allPosts.length - 1) {
+    return null;
+  }
+  
+  return allPosts[currentIndex + 1];
+}
+
+export async function getAllTags(): Promise<string[]> {
+  const allPosts = await getAllPosts();
+  const tagSet = new Set<string>();
+  
+  allPosts.forEach((post) => {
+    if (post.tags) {
+      post.tags.forEach((tag) => tagSet.add(tag));
+    }
+  });
+  
+  return Array.from(tagSet).sort();
+}
+
+export async function getPostsByCategoryAndTag(
+  category: PostCategory,
+  tag: string
+): Promise<PostMetadata[]> {
+  const allPosts = await getAllPosts();
+  return allPosts.filter(
+    (post) => post.category === category && post.tags?.includes(tag)
+  );
+}

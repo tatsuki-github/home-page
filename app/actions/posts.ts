@@ -68,7 +68,7 @@ export async function createPost(
     revalidatePath('/');
     revalidatePath('/posts');
     revalidatePath('/admin');
-    redirect(`/posts/${slug}`);
+    redirect(`/posts/${encodeURIComponent(slug)}`);
   } catch (error) {
     // redirectエラーは再スロー（Next.jsの仕様）
     if (error && typeof error === 'object' && 'digest' in error) {
@@ -131,10 +131,10 @@ export async function updatePost(
     revalidatePath('/');
     revalidatePath('/posts');
     revalidatePath('/admin');
-    revalidatePath(`/posts/${originalSlug}`);
-    revalidatePath(`/posts/${slug}`);
+    revalidatePath(`/posts/${encodeURIComponent(originalSlug)}`);
+    revalidatePath(`/posts/${encodeURIComponent(slug)}`);
     
-    redirect(`/posts/${slug}`);
+    redirect(`/posts/${encodeURIComponent(slug)}`);
   } catch (error) {
     // redirectエラーは再スロー（Next.jsの仕様）
     if (error && typeof error === 'object' && 'digest' in error) {
