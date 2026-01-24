@@ -2,16 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { BlobServiceClient } from '@azure/storage-blob';
 import { auth } from '@/app/api/auth/[...nextauth]/route';
 
-const account = process.env.AZURE_STORAGE_ACCOUNT_NAME;
-const key = process.env.AZURE_STORAGE_ACCOUNT_KEY;
-const containerName = process.env.AZURE_CONTAINER_NAME || 'images';
-
-if (!account || !key) {
-  throw new Error('Azure Storage credentials not configured');
+function getBlobServiceClient() {
+  const account = process.env.AZURE_STORAGE_ACCOUNT_NAME;
+  const key = process.env.AZURE_STORAGE_ACCOUNT_KEY;
+  
+  if (!account || !key) {
+    throw new Error('Azure Storage credentials not configured');
+  }
+  
+  const connectionString = `DefaultEndpointsProtocol=https;AccountName=${account};AccountKey=${key};EndpointSuffix=core.windows.net`;
+  return BlobServiceClient.fromConnectionString(connectionString);
 }
 
-const connectionString = `DefaultEndpointsProtocol=https;AccountName=${account};AccountKey=${key};EndpointSuffix=core.windows.net`;
-const blobServiceClient = BlobServiceClient.fromConnectionString(connectionString);
+function getContainerName() {
+  return process.env.AZURE_CONTAINER_NAME || 'images';
+}
 
 export async function GET(
   _req: NextRequest,
@@ -20,7 +25,8 @@ export async function GET(
   try {
     const { path } = await ctx.params;
     const blobName = path.join('/');
-    const containerClient = blobServiceClient.getContainerClient(containerName);
+    const blobServiceClient = getBlobServiceClient();
+    const containerClient = blobServiceClient.getContainerClient(getContainerName());
     const blobClient = containerClient.getBlobClient(blobName);
 
     const download = await blobClient.download();
@@ -78,7 +84,8 @@ export async function PATCH(
       return NextResponse.json({ error: 'Invalid new name' }, { status: 400 });
     }
 
-    const containerClient = blobServiceClient.getContainerClient(containerName);
+    const blobServiceClient = getBlobServiceClient();
+    const containerClient = blobServiceClient.getContainerClient(getContainerName());
     const oldBlob = containerClient.getBlobClient(oldName);
     const newBlob = containerClient.getBlobClient(newName);
 
@@ -126,7 +133,8 @@ export async function DELETE(
     if (!blobName || blobName.includes('..')) {
       return NextResponse.json({ error: 'Invalid blob name' }, { status: 400 });
     }
-    const containerClient = blobServiceClient.getContainerClient(containerName);
+    const blobServiceClient = getBlobServiceClient();
+    const containerClient = blobServiceClient.getContainerClient(getContainerName());
     await containerClient.deleteBlob(blobName);
     return NextResponse.json({ success: true });
   } catch (err) {

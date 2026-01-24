@@ -2,16 +2,21 @@ import { NextRequest, NextResponse } from 'next/server';
 import { BlobServiceClient } from '@azure/storage-blob';
 import type { BlobItem } from '@azure/storage-blob';
 
-const account = process.env.AZURE_STORAGE_ACCOUNT_NAME;
-const key = process.env.AZURE_STORAGE_ACCOUNT_KEY;
-const containerName = process.env.AZURE_CONTAINER_NAME || 'images';
-
-if (!account || !key) {
-  throw new Error('Azure Storage credentials not configured');
+function getBlobServiceClient() {
+  const account = process.env.AZURE_STORAGE_ACCOUNT_NAME;
+  const key = process.env.AZURE_STORAGE_ACCOUNT_KEY;
+  
+  if (!account || !key) {
+    throw new Error('Azure Storage credentials not configured');
+  }
+  
+  const connectionString = `DefaultEndpointsProtocol=https;AccountName=${account};AccountKey=${key};EndpointSuffix=core.windows.net`;
+  return { client: BlobServiceClient.fromConnectionString(connectionString), account };
 }
 
-const connectionString = `DefaultEndpointsProtocol=https;AccountName=${account};AccountKey=${key};EndpointSuffix=core.windows.net`;
-const blobServiceClient = BlobServiceClient.fromConnectionString(connectionString);
+function getContainerName() {
+  return process.env.AZURE_CONTAINER_NAME || 'images';
+}
 
 export async function GET(req: NextRequest) {
   const url = new URL(req.url);
@@ -20,6 +25,8 @@ export async function GET(req: NextRequest) {
   const token = url.searchParams.get('token') || undefined;
 
   try {
+    const { client: blobServiceClient, account } = getBlobServiceClient();
+    const containerName = getContainerName();
     const containerClient = blobServiceClient.getContainerClient(containerName);
     const byPage = containerClient
       .listBlobsFlat(prefix ? { prefix } : undefined)

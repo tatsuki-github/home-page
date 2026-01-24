@@ -2,16 +2,21 @@ import 'dotenv/config';
 import { BlobServiceClient } from '@azure/storage-blob';
 import { NextRequest, NextResponse } from 'next/server';
 
-const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
-const storageAccountKey = process.env.AZURE_STORAGE_ACCOUNT_KEY;
-const containerName = process.env.AZURE_CONTAINER_NAME || 'images';
-
-if (!storageAccountName || !storageAccountKey) {
-  throw new Error('Azure Storage credentials not configured');
+function getBlobServiceClient() {
+  const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
+  const storageAccountKey = process.env.AZURE_STORAGE_ACCOUNT_KEY;
+  
+  if (!storageAccountName || !storageAccountKey) {
+    throw new Error('Azure Storage credentials not configured');
+  }
+  
+  const connectionString = `DefaultEndpointsProtocol=https;AccountName=${storageAccountName};AccountKey=${storageAccountKey};EndpointSuffix=core.windows.net`;
+  return BlobServiceClient.fromConnectionString(connectionString);
 }
 
-const connectionString = `DefaultEndpointsProtocol=https;AccountName=${storageAccountName};AccountKey=${storageAccountKey};EndpointSuffix=core.windows.net`;
-const blobServiceClient = BlobServiceClient.fromConnectionString(connectionString);
+function getContainerName() {
+  return process.env.AZURE_CONTAINER_NAME || 'images';
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -42,7 +47,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const containerClient = blobServiceClient.getContainerClient(containerName);
+    const blobServiceClient = getBlobServiceClient();
+    const containerClient = blobServiceClient.getContainerClient(getContainerName());
     
     // ファイル名にタイムスタンプを追加（重複防止）
     const timestamp = Date.now();
@@ -56,6 +62,8 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
+    const containerName = getContainerName();
     const blobUrl = `https://${storageAccountName}.blob.core.windows.net/${containerName}/${fileName}`;
     const markdownUrl = `![](${blobUrl})`;
 
