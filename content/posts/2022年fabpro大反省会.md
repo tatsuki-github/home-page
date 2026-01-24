@@ -6,7 +6,7 @@ excerpt: "2022年も大変お世話になりました！
 FABPRO大反省会を開催いたします！"
 category: article
 tags: ["あすきのイチオシ"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/12/7BBA0EB1-8922-4224-9472-FEA3CCFCD914.jpeg"
+thumbnail: "/images/7BBA0EB1-8922-4224-9472-FEA3CCFCD914.jpeg"
 hasAsukiSticker: true
 ---
 
@@ -32,19 +32,19 @@ FABPROは2020年5月から活動を開始し、3周年目となった今年も�
 上位入賞者には恒例の駄菓子掴み取り、そして記念品でfabproのロゴが入った可愛いお皿(もらって嬉しいかは別として、渡した側は満足でした)を贈呈しました。  
 私たちらしいイベントになったなぁと言える良い雰囲気でした！
 
-!\[\](https://i2.wp.com/fabpro.jp/wp-content/uploads/2022/12/BDDA346F-D273-4AC2-8094-12603E4CF4E5-1024x684.jpeg)
+![](/images/BDDA346F-D273-4AC2-8094-12603E4CF4E5.jpeg)
 
-!\[\](https://i1.wp.com/fabpro.jp/wp-content/uploads/2022/12/34710945-2356-40E2-964A-B8852F745BC2-1024x683.jpeg)
+![](/images/34710945-2356-40E2-964A-B8852F745BC2.jpeg)
 
-!\[\](https://i0.wp.com/fabpro.jp/wp-content/uploads/2022/12/8FF16CD2-0B70-4953-A0EE-D3F1FD690800-1024x684.jpeg)
+![](/images/8FF16CD2-0B70-4953-A0EE-D3F1FD690800.jpeg)
 
-!\[\](https://i2.wp.com/fabpro.jp/wp-content/uploads/2022/08/S\_\_48734256-1024x684.jpg)
+![](/images/S__48734256.jpg)
 
 ### サイトリーダー　まきしの思い出
 
 2022年、1番の思い出はYouTubeです！
 
-\[!\[\](http://fabpro.jp/wp-content/uploads/2022/12/B1BCAC60-E82B-4B40-A65B-FA7B271C745A-743x1024.jpeg)\](https://youtube.com/@fabprotv5303)
+\[![](/images/B1BCAC60-E82B-4B40-A65B-FA7B271C745A.jpeg)\](https://youtube.com/@fabprotv5303)
 
 イベントの開催告知や「福岡陸上あるある」など、アップされてる動画の半分程の編集を担当しましたが、とにかく時間がかかる！YouTubeを続けるには相当な根気のいるなぁ、と痛感しております…
 
@@ -83,19 +83,19 @@ FABPROは2020年5月から活動を開始し、3周年目となった今年も�
 来年もきっと福岡縦断企画・第三弾が行われるはずです！  
 私たちが県内じゅうを走ることを(もちろんそれだけでなく他の活動も)通じて、福岡のランナーのみなさんに繋がりを作れたらいいなと思います！
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/9BFA0330-E31E-4F40-A9B9-9FBD5DC536BA-1024x683.jpeg)
+![](/images/9BFA0330-E31E-4F40-A9B9-9FBD5DC536BA.jpeg)
 
 伴走者と一緒に
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/2DC9B67A-574D-4BD3-A480-9D7C1988EA66-1024x683.jpeg)
+![](/images/2DC9B67A-574D-4BD3-A480-9D7C1988EA66.jpeg)
 
 応援にも熱が入りました
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/077062FD-E34C-4DAF-913A-CB49E6D90717-1024x683.jpeg)
+![](/images/077062FD-E34C-4DAF-913A-CB49E6D90717.jpeg)
 
 YouTube用の撮影も
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/85DB1121-BCD1-4B28-8E1F-115D701F846C-1024x768.jpeg)
+![](/images/85DB1121-BCD1-4B28-8E1F-115D701F846C.jpeg)
 
 15時間かけて往復しました！
 
@@ -106,15 +106,15 @@ FABPRO練習会を毎月開催し、たくさんの皆様にご参加いただ�
 私たちの活動目的の一つに、「福岡のランナーの交流の場を作る」というのがありまして、その一つとして誰でもご参加いただける練習会を開催しています。  
 いつもは関わることのない大学生と中学生が一緒に練習したり、お互いに声をかけ合う姿が見られたのがとても印象的でした。
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/275F95BF-0AEC-4B3C-B5D0-AAD24D876B12-1024x684.jpeg)
+![](/images/275F95BF-0AEC-4B3C-B5D0-AAD24D876B12.jpeg)
 
 恒例の？駅伝大会
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/08FB12C5-4DEE-4C6B-AEE6-B99BB61ACF43-1024x768.jpeg)
+![](/images/08FB12C5-4DEE-4C6B-AEE6-B99BB61ACF43.jpeg)
 
 幅広い年代の方にご参加いただきました
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/0DFF5EFB-39EF-4A75-A6F5-9C9B56560607-1024x768.jpeg)
+![](/images/0DFF5EFB-39EF-4A75-A6F5-9C9B56560607.jpeg)
 
 時にはトラック練習も
 
@@ -131,4 +131,4 @@ FABPRO練習会を毎月開催し、たくさんの皆様にご参加いただ�
 誠にありがとうございました。  
 2023年、更にパワーアップする年に向けて活動していきますので、引き続きどうぞよろしくお願いいたいします！
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/12/FB0FFD7D-24FE-4063-9D49-C6CB409E69DA-1024x819.jpeg)
+![](/images/FB0FFD7D-24FE-4063-9D49-C6CB409E69DA.jpeg)

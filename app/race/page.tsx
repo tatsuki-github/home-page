@@ -89,7 +89,7 @@ export default async function RacePage({ searchParams }: RacePageProps) {
         {/* 記事一覧 */}
         {paginatedPosts.length > 0 ? (
           <>
-            <section className="main__contents w-full flex flex-wrap justify-start gap-4 md:gap-6">
+            <section className="main__contents w-full flex flex-wrap justify-between gap-4 md:gap-6">
               {paginatedPosts.map((post) => (
                 <PostCardCategory key={post.slug} post={post} />
               ))}

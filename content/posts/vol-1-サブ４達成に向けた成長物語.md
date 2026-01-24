@@ -6,7 +6,7 @@ excerpt: "vol.1 サブ4達成に向けた成長物語
 （主人公はまさかの後ろの方！）"
 category: article
 tags: ["FABPROマラソン部"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/写真-2022-03-06-21-18-57.jpg"
+thumbnail: "/images/__-2022-03-06-21-18-57.jpg"
 ---
 
 #### 主人公はまさかの後ろ！
@@ -19,7 +19,7 @@ thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/写真-2022-03-06-21-18-
 
 ### 登場人物
 
-!\[\](https://fabpro.jp/wp-content/uploads/2022/07/IMG\_2947\_Original.jpg)
+![](/images/IMG_2947_Original.jpg)
 
 部員  
 みずき  
@@ -32,7 +32,7 @@ thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/写真-2022-03-06-21-18-
 フルマラソン記録  
 4時間45分23秒（2022.03）
 
-!\[\](https://fabpro.jp/wp-content/uploads/2022/07/DSC00379\_Original.jpg)
+![](/images/DSC00379_Original.jpg)
 
 スーパーコーチ  
 おかべ  

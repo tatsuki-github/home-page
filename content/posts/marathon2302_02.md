@@ -4,7 +4,7 @@ date: 2023-03-02
 slug: marathon2302_02
 category: article
 tags: ["FABPROマラソン部", "一般", "中学生", "中距離", "北九州市", "福岡市", "長距離", "高校生"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2023/03/A0456B2B-06FA-4182-929B-3CC1FB50821C.jpeg"
+thumbnail: "/images/A0456B2B-06FA-4182-929B-3CC1FB50821C.jpeg"
 ---
 
 よっ✋おかべです。
@@ -52,9 +52,9 @@ https://fabpro.jp/2023/03/01/marathon\_2302\_01/
 
 社会人1年目のぼくはほとんど走れていません。
 
-!\[\](https://i0.wp.com/fabpro.jp/wp-content/uploads/2023/03/17722449927856-1-640x1024.jpg?ssl=1)
+![](/images/17722449927856-1.jpg)
 
-!\[\](https://i1.wp.com/fabpro.jp/wp-content/uploads/2023/03/S\_\_22519856-637x1024.jpg?ssl=1)
+![](/images/S__22519856.jpg)
 
 ぼくには「人のためなら頑張れるけど自分のために頑張れない」みたいなところがあります。陸上をやっているのは自分のためなのに、自分のために頑張れない。。。  
   
@@ -69,15 +69,15 @@ https://fabpro.jp/2023/03/01/marathon\_2302\_01/
 
 **1/29 大阪ハーフ**
 
-!\[\](https://i2.wp.com/fabpro.jp/wp-content/uploads/2023/03/S\_\_22519857-1-697x1024.jpg?ssl=1)
+![](/images/S__22519857-1.jpg)
 
-!\[\](https://i0.wp.com/fabpro.jp/wp-content/uploads/2023/03/S\_\_22519859-1-680x1024.jpg?ssl=1)
+![](/images/S__22519859-1.jpg)
 
 **2/26 海の中道市民クロカン8km**
 
-!\[\](https://i1.wp.com/fabpro.jp/wp-content/uploads/2023/03/S\_\_22519860-595x1024.jpg?ssl=1)
+![](/images/S__22519860.jpg)
 
-!\[\](https://i1.wp.com/fabpro.jp/wp-content/uploads/2023/03/S\_\_22519862-678x1024.jpg?ssl=1)
+![](/images/S__22519862.jpg)
 
 5km：22分台後半～23分台前半  
 10km：47分くらい  
@@ -128,7 +128,7 @@ https://fabpro.jp/2023/03/01/marathon\_2302\_01/
   
 ちなみに月間走行距離200km以内というのは
 
-!\[\](https://fabpro.jp/wp-content/uploads/2023/03/S\_\_22519863.jpg)
+![](/images/S__22519863.jpg)
 
 全ランナーのおよそ80%に該当する練習量です。
 

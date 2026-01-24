@@ -4,7 +4,7 @@ date: 2023-04-05
 slug: rensyuu_marutaike
 category: training
 tags: ["糸島市"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/11/LINE_ALBUM_230404_8.jpg"
+thumbnail: "/images/LINE_ALBUM_230404_8.jpg"
 ---
 
 こんにちは！  
@@ -46,7 +46,7 @@ JR筑前前原駅から徒歩3分、糸島市役所から徒歩1分の好立地�
 
 #### ランニングコース
 
-!\[\](https://fabpro.jp/wp-content/uploads/2023/04/LINE\_ALBUM\_230404\_1-1024x768.jpg)
+![](/images/LINE_ALBUM_230404_1.jpg)
 
 1周約520mの周回コースで、100m毎に目印があります。  
 ※100mの目印が確認できず。。。  
@@ -57,7 +57,7 @@ JR筑前前原駅から徒歩3分、糸島市役所から徒歩1分の好立地�
 その後、一部石畳の路面があるので、雨の日はすべることが予想されます。  
 よって、雨の日には少し走りにくい公園です。
 
-!\[\](https://fabpro.jp/wp-content/uploads/2023/04/LINE\_ALBUM\_230404\_3-1024x768.jpg) !\[\](https://fabpro.jp/wp-content/uploads/2023/04/LINE\_ALBUM\_230404\_2-1024x768.jpg)
+![](/images/LINE_ALBUM_230404_3.jpg) ![](/images/LINE_ALBUM_230404_2.jpg)
 
 200m～400mはアスファルトになっており、道の右側には犬の足跡マークがあったことから、ランナーは左、犬の散歩等は右側通行というのが暗黙のルールとしてありそうです。  
   

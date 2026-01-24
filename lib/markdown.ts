@@ -1,6 +1,7 @@
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
+import remarkGfm from 'remark-gfm';
 import externalLinks from 'remark-external-links';
 import { visit } from 'unist-util-visit';
 import type { Root, Link, Image } from 'mdast';
@@ -68,6 +69,7 @@ export function parseMarkdown(content: string): { metadata: PostMetadata; conten
 
 export async function markdownToHtml(markdown: string): Promise<string> {
   const result = await remark()
+    .use(remarkGfm) // GFMサポート（表を含む）
     // @ts-ignore - remarkプラグインの型定義の不一致を回避
     .use(externalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] })
     // @ts-ignore - remarkプラグインの型定義の不一致を回避

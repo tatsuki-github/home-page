@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/posts/221001',
+        destination: '/posts/22_10_01',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

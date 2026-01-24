@@ -19,6 +19,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "FABPRO",
   description: "福岡の陸上競技・ランニング情報サイト",
+  icons: {
+    icon: 'https://fabpro.jp/favicon.ico',
+  },
 };
 
 export default function RootLayout({

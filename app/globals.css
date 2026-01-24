@@ -133,29 +133,171 @@ a:hover {
   overflow: hidden;
 }
 
+/* 記事内容内の段落 */
+.main__article--contents p {
+  margin-bottom: 1rem;
+  line-height: 2;
+}
+
+/* 記事内容内のリンク */
+.main__article--contents a {
+  color: var(--color-green);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.main__article--contents a:hover {
+  color: var(--color-darkgray-darker);
+}
+
+/* 記事内容内のリスト */
+.main__article--contents ul,
+.main__article--contents ol {
+  margin: 1rem 0;
+  padding-left: 2rem;
+}
+
+.main__article--contents li {
+  margin-bottom: 0.5rem;
+  line-height: 2;
+}
+
+/* 記事内容内の強調テキスト */
+.main__article--contents strong,
+.main__article--contents b {
+  font-weight: 600;
+  color: var(--color-darkgray-darker);
+}
+
+.main__article--contents em,
+.main__article--contents i {
+  font-style: italic;
+}
+
+/* 記事内容内の見出し */
+.main__article--contents h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.main__article--contents h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* 記事内容内のblockquote */
+.main__article--contents blockquote {
+  border-left: 4px solid var(--color-mintgreen);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: var(--color-gray);
+  font-style: italic;
+}
+
+/* 記事内容内のhr */
+.main__article--contents hr {
+  border: none;
+  border-top: 1px solid var(--color-mintgreen);
+  margin: 2rem 0;
+}
+
+/* 記事内容内のcode */
+.main__article--contents code {
+  background-color: #f5f5f5;
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.main__article--contents pre {
+  background-color: #f5f5f5;
+  padding: 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.main__article--contents pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
 /* 記事内容内の画像は100%幅 */
 .main__article--contents img {
   width: 100% !important;
-  height: auto;
+  height: auto !important;
+  display: block !important;
+  margin: 1rem auto !important;
+}
+
+/* 画像リンクのスタイル */
+.main__article--contents a img {
+  transition: opacity 0.3s ease;
+}
+
+.main__article--contents a:hover img {
+  opacity: 0.8;
 }
 
 /* 記事内容内の表 */
 .main__article--contents table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin: 1.5rem 0 !important;
+  border: 1px solid var(--color-darkgray) !important; /* 表の外枠 */
+  display: table !important;
+  background-color: #fff !important;
 }
 
 .main__article--contents th,
 .main__article--contents td {
-  border: 1px solid var(--color-darkgray);
-  padding: 0.5rem;
-  text-align: left;
+  border: 1px solid var(--color-darkgray) !important;
+  padding: 0.75rem !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  display: table-cell !important;
 }
 
 .main__article--contents th {
-  background-color: var(--color-mintgreen);
-  font-weight: 600;
+  background-color: #d3d3d3 !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--color-darkgray) !important;
+  color: var(--color-darkgray-darker) !important;
+}
+
+.main__article--contents tr {
+  display: table-row !important;
+}
+
+.main__article--contents thead {
+  display: table-header-group !important;
+}
+
+.main__article--contents tbody {
+  display: table-row-group !important;
+}
+
+/* 表の最初の行と最後の行の境界線を強調 */
+.main__article--contents thead th {
+  border-bottom: 2px solid var(--color-darkgray) !important;
+}
+
+.main__article--contents tbody tr:last-child td {
+  border-bottom: 1px solid var(--color-darkgray) !important;
+}
+
+/* テーブルのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .main__article--contents table {
+    font-size: 0.875rem !important;
+  }
+  
+  .main__article--contents th,
+  .main__article--contents td {
+    padding: 0.5rem !important;
+  }
 }
 
 /* メディアテキストブロックのレスポンシブ対応 */
@@ -167,6 +309,12 @@ a:hover {
   .wp-block-media-text.is-stacked-on-mobile .wp-block-media-text__media {
     margin-bottom: 16px;
   }
+}
+
+/* NEWSセクションのスライダー内のタイトル */
+.news .swiper-slide .swiper-slide-contents,
+.news .swiper-slide [class*="bg-black"] p {
+  color: white !important;
 }
 
 /* コンテナの統一スタイル */
