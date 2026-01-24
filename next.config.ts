@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone', // Azure Static Web Apps用にstandalone機能を有効化
   images: {
     remotePatterns: [
       {
