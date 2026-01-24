@@ -5,6 +5,11 @@ import type { NextRequest } from 'next/server';
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Azure Static Web Appsのヘルスチェック用パスを除外
+  if (pathname.startsWith('/.swa')) {
+    return NextResponse.next();
+  }
+
   // 管理画面へのアクセスを保護
   if (pathname.startsWith('/admin')) {
     const session = await auth();
@@ -25,6 +30,7 @@ export const config = {
      * 以下のパスをマッチ:
      * - /admin (管理画面)
      * - /admin/:path* (管理画面のサブパス)
+     * .swaパスは除外（Azure Static Web Appsのヘルスチェック用）
      */
     '/admin/:path*',
   ],
