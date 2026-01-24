@@ -4,7 +4,7 @@ date: 2022-12-12
 slug: tonari_4_luster
 category: article
 tags: ["Luster", "クラブ紹介", "フィールド", "リレー", "一般", "中距離", "久留米市", "北九州市", "短距離", "福岡市"]
-thumbnail: "/images/LINE_ALBUM_221212.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221212.jpg"
 ---
 
 ―こんにちは！編集長のおかべです！
@@ -16,7 +16,7 @@ thumbnail: "/images/LINE_ALBUM_221212.jpg"
 
 ※このインタビューは10/22に実施しました
 
-![](/images/LINE_ALBUM_221212_1.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221212_1.jpg)
 
 * * *
 
@@ -41,7 +41,7 @@ thumbnail: "/images/LINE_ALBUM_221212.jpg"
 **昨年の福岡県選手権4×100mリレーで優勝して九州選手権に駒を進めたことが１番大きいです！  
 何人か日本選手権や全日本実業団にも出場しているのでそれも実績かなと思います。**
 
-![](/images/LINE_ALBUM_221212_2-1.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221212_2-1.jpg)
 
 ―速い人が多いなという印象があるのですが、初心者で入ってくる人もいますか？
 
@@ -51,7 +51,7 @@ thumbnail: "/images/LINE_ALBUM_221212.jpg"
 
 **平和台など福岡市内や久留米・小郡や北九州など、メンバーの住んでいる地域がばらばらなので県内のいろいろなところで練習しています！**
 
-![](/images/LINE_ALBUM_221212_3.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221212_3.jpg)
 
 ―チームを作った経緯はどんなものだったのでしょうか？
 

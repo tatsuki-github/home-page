@@ -5,7 +5,7 @@ slug: tonari01
 excerpt: 「突撃！となりの陸上部」第一弾はAUF！
 category: article
 tags: ["クラブ紹介", "一般", "中距離", "大学生", "短距離", "長距離"]
-thumbnail: "/images/IMG_2832.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/IMG_2832.jpg"
 ---
 
 ### はじめに
@@ -56,7 +56,7 @@ thumbnail: "/images/IMG_2832.jpg"
 
 **特にここ！という場所はないですけれど、福岡市内か筑後方面活動することが多いです。**
 
-![](/images/IMG_3141.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_3141.jpg)
 
 ―チームを作った経緯を教えてください！
 
@@ -92,7 +92,7 @@ thumbnail: "/images/IMG_2832.jpg"
 
 **いろいろあったのでつくりました！笑**
 
-![](/images/IMG_2832.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_2832.jpg)
 
 ―AUFはどんな人に向いているチームでしょうか？
 

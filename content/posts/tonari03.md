@@ -4,7 +4,7 @@ date: 2022-09-11
 slug: tonari03
 category: article
 tags: ["5000mw", "FRWS", "クラブ紹介", "一般", "中学生", "北九州市", "松尾直哉", "福岡市", "福岡競歩", "競歩", "高校生"]
-thumbnail: "/images/IMG_4121.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/IMG_4121.jpg"
 ---
 
 ―こんにちは！編集長のおかべです！
@@ -18,7 +18,7 @@ thumbnail: "/images/IMG_4121.jpg"
 
 ※このインタビューは2022/8/27に実施しました
 
-![](/images/IMG_4124.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_4124.jpg)
 
 * * *
 
@@ -40,7 +40,7 @@ thumbnail: "/images/IMG_4121.jpg"
 
 ―とにかく福岡の競歩のレベルを上げたいということですね！
 
-![](/images/IMG_4123.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_4123.jpg)
 
 ―活動拠点やよく使う練習場所はありますか？
 
@@ -74,7 +74,7 @@ thumbnail: "/images/IMG_4121.jpg"
 
 * * *
 
-![](/images/IMG_4122.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_4122.jpg)
 
 インタビュー内容は以上です！！
 

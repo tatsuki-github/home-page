@@ -223,4 +223,4 @@ tags: ["フィールド", "リレー", "一般", "中学生", "中距離", "久�
 
 ￥3,000
 
-[![](/images/DB4D4B43-806F-465A-9ABF-2471D15E1D5E.jpg)](https://lin.ee/2XxlQuu)
+[![](https://fukuokarunning.blob.core.windows.net/images/DB4D4B43-806F-465A-9ABF-2471D15E1D5E.jpg)](https://lin.ee/2XxlQuu)

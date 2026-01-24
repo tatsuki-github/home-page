@@ -4,7 +4,7 @@ date: 2022-08-10
 slug: tonari02
 category: article
 tags: ["クラブ紹介", "ジュニア", "一般", "中学生", "中距離", "北九州市", "大濠公園", "照葉", "田中飛鳥", "福岡市", "福田穣", "藤井翼", "部活動", "長距離", "高校生"]
-thumbnail: "/images/S__18489550-1.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/S__18489550-1.jpg"
 ---
 
 ―こんにちは！編集長のおかべです！
@@ -18,7 +18,7 @@ thumbnail: "/images/S__18489550-1.jpg"
 
 ※このインタビューは2022/7/17に実施しました
 
-![](/images/S__18489486-1.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/S__18489486-1.jpg)
 
 ### インタビュー
 
@@ -47,7 +47,7 @@ thumbnail: "/images/S__18489550-1.jpg"
 
 **学校に陸上部がない中学生や長距離専門の指導者がいない子たちをサポートしたいと思い、昨年の１月に始めました！**
 
-![](/images/S__18489554-1.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/S__18489554-1.jpg)
 
 ―チームの理念や大事にしていることはありますか？
 
@@ -75,7 +75,7 @@ thumbnail: "/images/S__18489550-1.jpg"
 
 * * *
 
-![](/images/S__18489557.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/S__18489557.jpg)
 
 インタビュー内容は以上です！！
 

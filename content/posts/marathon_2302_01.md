@@ -4,7 +4,7 @@ date: 2023-03-01
 slug: marathon_2302_01
 category: article
 tags: ["FABPROマラソン部", "一般", "中学生", "中距離", "北九州市", "福岡市", "長距離", "高校生"]
-thumbnail: "/images/DSC05923.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/DSC05923.jpg"
 ---
 
 #### マラソン部を終わらせるわけには...
@@ -18,7 +18,7 @@ thumbnail: "/images/DSC05923.jpg"
 
 ### 登場人物
 
-![](/images/DSC00379_Original.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/DSC00379_Original.jpg)
 
 スーパーコーチ**→選手兼任へ**  
 おかべ  
@@ -27,7 +27,7 @@ thumbnail: "/images/DSC05923.jpg"
 豊富な知識はもちろん、リーダーとして部員をけん引するカリスマ性も持ち合わせている、まさにスーパーなコーチ！  
 今シーズンは「とあるテーマ」を持って、マイペースに競技を楽しむ日々を発信していきます。
 
-![](/images/DSC05952.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/DSC05952.jpg)
 
 **新入部員**  
 まきし  
