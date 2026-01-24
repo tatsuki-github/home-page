@@ -5,7 +5,7 @@ slug: tonari01
 excerpt: 「突撃！となりの陸上部」第一弾はAUF！
 category: article
 tags: ["クラブ紹介", "一般", "中距離", "大学生", "短距離", "長距離"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/IMG_2832.jpg"
+thumbnail: "/images/IMG_2832.jpg"
 ---
 
 ### はじめに
@@ -56,7 +56,7 @@ thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/IMG_2832.jpg"
 
 **特にここ！という場所はないですけれど、福岡市内か筑後方面活動することが多いです。**
 
-!\[\](https://fabpro.jp/wp-content/uploads/2022/07/IMG\_3141-1024x682.jpg)
+![](/images/IMG_3141.jpg)
 
 ―チームを作った経緯を教えてください！
 
@@ -92,7 +92,7 @@ thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/IMG_2832.jpg"
 
 **いろいろあったのでつくりました！笑**
 
-!\[\](https://fabpro.jp/wp-content/uploads/2022/07/IMG\_2832-1024x768.jpg)
+![](/images/IMG_2832.jpg)
 
 ―AUFはどんな人に向いているチームでしょうか？
 

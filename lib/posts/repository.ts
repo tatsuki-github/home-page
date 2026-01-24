@@ -6,6 +6,30 @@ import { parseMarkdown, markdownToHtml } from '@/lib/markdown';
 import { Post, PostMetadata, PostCategory, SearchFilters } from '@/types/post';
 import { PostNotFoundError } from '@/lib/errors';
 
+// 外部URLをローカルパスに変換
+function convertThumbnailToLocalPath(thumbnail: string | undefined): string | undefined {
+  if (!thumbnail) {
+    return undefined;
+  }
+  
+  // 既にローカルパスの場合はそのまま返す
+  if (thumbnail.startsWith('/images/') || thumbnail.startsWith('/')) {
+    return thumbnail;
+  }
+  
+  // fabpro.jpのURLの場合、ファイル名を抽出してローカルパスに変換
+  if (thumbnail.includes('fabpro.jp/wp-content/uploads/')) {
+    const urlParts = thumbnail.split('/');
+    const filename = urlParts[urlParts.length - 1].split('?')[0]; // クエリパラメータを削除
+    // サイズ指定を削除（例：-1024x684.jpg -> .jpg）
+    const baseFilename = filename.replace(/-\d+x\d+(\.[a-zA-Z0-9]+)$/, '$1');
+    return `/images/${baseFilename}`;
+  }
+  
+  // その他の外部URLの場合はそのまま返す（next.config.tsで設定が必要）
+  return thumbnail;
+}
+
 async function getAllPostsInternal(): Promise<PostMetadata[]> {
   try {
     const files = await readdir(config.posts.directory);
@@ -16,7 +40,11 @@ async function getAllPostsInternal(): Promise<PostMetadata[]> {
         const filePath = path.join(config.posts.directory, file);
         const fileContent = await readFile(filePath, 'utf-8');
         const { metadata } = parseMarkdown(fileContent);
-        return metadata;
+        // thumbnailをローカルパスに変換
+        return {
+          ...metadata,
+          thumbnail: convertThumbnailToLocalPath(metadata.thumbnail),
+        };
       })
     );
 
@@ -52,6 +80,7 @@ async function getPostBySlugInternal(slug: string): Promise<Post> {
 
     return {
       ...metadata,
+      thumbnail: convertThumbnailToLocalPath(metadata.thumbnail),
       content,
       htmlContent,
     };

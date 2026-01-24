@@ -32,7 +32,7 @@ export default async function MakishiRoomPage({ searchParams }: MakishiRoomPageP
         <h2 className="main__title text-xl md:text-2xl lg:text-3xl mb-6">レポート</h2>
         {paginatedPosts.length > 0 ? (
           <>
-            <section className="main__contents w-full flex flex-wrap gap-4 md:gap-6">
+            <section className="main__contents w-full flex flex-wrap justify-between gap-4 md:gap-6">
               {paginatedPosts.map((post) => (
                 <PostCardArticle key={post.slug} post={post} />
               ))}

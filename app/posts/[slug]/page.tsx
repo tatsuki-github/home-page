@@ -55,8 +55,8 @@ export default async function PostPage({ params }: PostPageProps) {
   };
 
   return (
-    <div className="container mx-auto flex justify-between flex-col md:flex-row mt-5 mb-0 px-4 md:px-6 lg:px-8">
-      <main className="main w-full md:w-auto">
+    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 mt-5 mb-0">
+      <main className="main w-full">
         <article className="main__article bg-[#f8faf9] mt-5 shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
           {/* タイトルセクション */}
           <div className="main__article--title p-4 md:p-6 lg:p-8">
@@ -83,8 +83,8 @@ export default async function PostPage({ params }: PostPageProps) {
                 alt={post.title}
                 width={1200}
                 height={675}
-                className="w-full max-w-4xl h-auto mx-auto"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1200px"
+                className="w-4/5 h-auto mx-auto"
+                sizes="(max-width: 768px) 80vw, 80vw"
                 priority={false}
               />
             ) : (
@@ -93,8 +93,8 @@ export default async function PostPage({ params }: PostPageProps) {
                 alt="FABPRO"
                 width={400}
                 height={400}
-                className="w-full max-w-md h-auto mx-auto"
-                sizes="(max-width: 768px) 100vw, 80vw"
+                className="w-4/5 max-w-md h-auto mx-auto"
+                sizes="(max-width: 768px) 80vw, 80vw"
                 priority={false}
               />
             )}

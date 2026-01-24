@@ -5,7 +5,7 @@ slug: vol-7-ご報告
 excerpt: いつもマラソン部の記事をご覧いただきまして誠にありがとうございます。半年に渡り練習してきたみずきは、この度マラソン練習を休止いたします。
 category: article
 tags: ["FABPROマラソン部"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/12/138F6227-02BE-43E6-BE3C-3557645D0E46.jpeg"
+thumbnail: "/images/138F6227-02BE-43E6-BE3C-3557645D0E46.jpeg"
 ---
 
 ### みずき、マラソン部を引退します。  

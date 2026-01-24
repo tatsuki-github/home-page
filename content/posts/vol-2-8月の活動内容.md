@@ -6,7 +6,7 @@ excerpt: "vol.2 8月の活動内容
 （暑さに負けず体力づくり）"
 category: article
 tags: ["FABPROマラソン部"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/871D17F3-ECA8-4646-80C9-F2B9DAD7A0FE-scaled.jpeg"
+thumbnail: "/images/871D17F3-ECA8-4646-80C9-F2B9DAD7A0FE-scaled.jpeg"
 ---
 
 連日真夏日になりそうな予感の8月。  
@@ -59,7 +59,7 @@ thumbnail: "http://fabpro.jp/wp-content/uploads/2022/07/871D17F3-ECA8-4646-80C9-
 
 8月の練習メニュー
 
-!\[\](http://fabpro.jp/wp-content/uploads/2022/07/F4C9C036-AA0A-47B6-8F27-97B64E88468B-1024x724.jpeg)
+![\](/images/F4C9C036-AA0A-47B6-8F27-97B64E88468B.jpeg)
 
 こんなに走る練習はやったことがないので不安がいっぱい。  
 とにかく毎日時間をつくって継続させるぞ…！

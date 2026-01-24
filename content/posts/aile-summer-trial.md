@@ -6,14 +6,14 @@ excerpt: "誰でも参加できる！人気タイムトライアルイベント�
 2022.7.24(日)"
 category: race
 tags: ["一般", "中学生", "中距離", "久留米市", "長距離", "高校生"]
-thumbnail: "http://fabpro.jp/wp-content/uploads/2022/06/fab.jp_samne_taikai02-e1656594105362.jpg"
+thumbnail: "/images/fab.jp_samne_taikai02-e1656594105362.jpg"
 ---
 
 ### 誰でも参加できる！人気タイムトライアルイベント！
 
 会場
 
-\[久留米総合スポートセンター補助競技場\](https://fabpro.jp/2022/06/08/久留米総合スポーツセンター陸上競技場/)（久留米市）
+\[久留米総合スポートセンター補助競技場\](/posts/久留米総合スポーツセンター陸上競技場)（久留米市）
 
 日時
 

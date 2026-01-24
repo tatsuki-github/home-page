@@ -10,7 +10,7 @@ export function PostCardArticle({ post }: PostCardArticleProps) {
   const thumbnail = post.thumbnail || '/images/noimage.webp';
   
   return (
-    <article className="w-full md:w-[32%] h-auto ml-[8px] mr-0 mb-5 md:mb-5 shadow-[2px_2px_4px_rgba(0,0,0,0.2)] bg-[#f8faf9] overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
+    <article className="w-full md:w-[32%] h-auto mb-5 md:mb-5 shadow-[2px_2px_4px_rgba(0,0,0,0.2)] bg-[#f8faf9] overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
       <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
         {post.hasAsukiSticker ? (
           <div className="sticker relative w-full">
