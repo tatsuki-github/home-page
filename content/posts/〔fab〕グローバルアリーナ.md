@@ -4,7 +4,7 @@ date: 2022-02-28
 slug: 〔fab〕グローバルアリーナ
 category: training
 tags: ["宗像市"]
-thumbnail: "/images/____________-1-1.png"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/____________-1-1.png"
 ---
 
 こんにちは！
@@ -13,7 +13,7 @@ thumbnail: "/images/____________-1-1.png"
 
 #### 概要
 
-![\](/images/名称未設定のデザイン-15.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-15.png)
 
 「グローバルアリーナ」は宗像市にあります。陸上競技場の他にラグビーやサッカーができるグラウンド、体育館など多くの施設があり、合宿や研修などを行える多目的スポーツ総合施設です！
 
@@ -36,7 +36,7 @@ thumbnail: "/images/____________-1-1.png"
 
 #### アクセス
 
-![\](/images/名称未設定のデザイン-5.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-5.png)
 
 車でのアクセスが基本になります。
 
@@ -55,7 +55,7 @@ thumbnail: "/images/____________-1-1.png"
 
 #### トイレ
 
-![\](/images/名称未設定のデザイン-14.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-14.png)
 
 トイレは隣接する「サニックス グローバルアリーナ スタジアム」のノースサイドトイレが近くにあります！
 
@@ -63,7 +63,7 @@ thumbnail: "/images/____________-1-1.png"
 
 #### トラックの辛口レポート
 
-![\](/images/名称未設定のデザイン-7.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-7.png)
 
 こちらの施設は、前述の通り「陸上競技以外での利用が多い」競技場です。
 
@@ -73,7 +73,7 @@ thumbnail: "/images/____________-1-1.png"
 
 #### その他の施設
 
-![\](/images/名称未設定のデザイン-8.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-8.png)
 
 グローバルアリーナには陸上競技場の他に
 
@@ -84,7 +84,7 @@ thumbnail: "/images/____________-1-1.png"
 
 #### ジョギングコース
 
-![\](/images/名称未設定のデザイン-9.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-9.png)
 
 **ショートコース**と**ロングコース**があり、ふたつを組み合わると2027mの**複合コース**にもなります。
 
@@ -92,7 +92,7 @@ thumbnail: "/images/____________-1-1.png"
 
 **ロングコース**は陸上競技場と人工芝のフィールドを周回するコース。
 
-![\](/images/名称未設定のデザイン-10.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-10.png)
 
 ゴムチップ舗装で緩やかなアップダウンがあり、100mごとに距離表示もあります。
 
@@ -100,7 +100,7 @@ jogはもちろん、ペース走や短いインターバルなどに利用で�
 
 #### クロスカントリーコース
 
-![\](/images/名称未設定のデザイン-11.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-11.png)
 
 全長約1.6kmのクロスカントリーコースですが、利用される方がとても少ないのか、取材時はクモの巣パラダイスでした！笑
 
@@ -108,7 +108,7 @@ jogはもちろん、ペース走や短いインターバルなどに利用で�
 
 #### グルメ情報
 
-![\](/images/名称未設定のデザイン-12.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-12.png)
 
 腹が減ってはいくさは出来ぬ！  
 FABPRO一押しのご近所グルメはこちら！
@@ -144,7 +144,7 @@ FABPRO一押しのご近所グルメはこちら！
 
 #### まとめ
 
-![\](/images/名称未設定のデザイン-13.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-13.png)
 
 今回はグローバルアリーナの陸上競技場を紹介させていただきました、参考になったでしょうか？
 

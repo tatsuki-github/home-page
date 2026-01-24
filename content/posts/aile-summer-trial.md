@@ -6,7 +6,7 @@ excerpt: "誰でも参加できる！人気タイムトライアルイベント�
 2022.7.24(日)"
 category: race
 tags: ["一般", "中学生", "中距離", "久留米市", "長距離", "高校生"]
-thumbnail: "/images/fab.jp_samne_taikai02-e1656594105362.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/fab.jp_samne_taikai02-e1656594105362.jpg"
 ---
 
 ### 誰でも参加できる！人気タイムトライアルイベント！

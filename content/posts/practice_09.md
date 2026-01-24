@@ -4,7 +4,7 @@ date: 2022-12-05
 slug: practice_09
 category: training
 tags: ["一般", "中学生", "中距離", "広域公園", "短距離", "筑後市", "筑後広域公園", "長距離", "高校生"]
-thumbnail: "/images/LINE_ALBUM_221121.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121.jpg"
 ---
 
 こんにちは！  
@@ -21,7 +21,7 @@ thumbnail: "/images/LINE_ALBUM_221121.jpg"
 
 筑後広域公園は筑後市とみやま市にある県営公園です。テニスコート、球技場、体育館などのスポーツ施設をはじめ、九州芸文館や野外ステージなどの文化施設、物産館や大きな芝生広場もあり、リレーマラソンなどのイベントもよく行われている施設になります。  
 
-![](/images/LINE_ALBUM_221121_0.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_0.jpg)
 
 取材した日は「福岡駅伝」の前日でした！そのため、園内至る所で大会の準備が行われていました。
 
@@ -48,14 +48,14 @@ HP：\[筑後広域公園\](https://www.ajpark.jp)
 
 #### ランニングコース
 
-![](/images/IMG_4598.jpeg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_4598.jpeg)
 
 筑後広域公園は前述の通り**非常に広大**な公園です。  
 5つのエリア(エントランス・体験・スポーツ・中ノ島・フィットネス)に区分することができます。  
 各エリアにランニングができるスポットがあり、広い園内を1周するコースもあります！  
 一つ一つ紹介していきます！
 
-![](/images/LINE_ALBUM_221121_1.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_1.jpg)
 
 **① エントランスエリア**
 
@@ -70,13 +70,13 @@ HP：\[筑後広域公園\](https://www.ajpark.jp)
 筑後船小屋駅や九州芸文館があるこのエリアですが、練習ができそうなスポットは特にありません。  
 ですがエリアを横断する舗装路は、後ほどご紹介する「公園周回コース」の一部になっており、いい風景の中を走ることができます。
 
-![](/images/LINE_ALBUM_221121_2.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_2.jpg)
 
 **③ スポーツエリア**
 
 園の西側にあたるこのエリアは、練習のしやすいスポットが2ヶ所あります！  
 
-![](/images/LINE_ALBUM_221121_3.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_3.jpg)
 
   
 \-**多目的広場**  
@@ -86,7 +86,7 @@ HP：\[筑後広域公園\](https://www.ajpark.jp)
   
 多目的広場は少年サッカーのコートを４面取れる大きなグランドで、休日はサッカーなどで利用されている場合が多い施設となっていますが、比較的利用される方が少ないエリアとなっており、芝生広場に比べると練習しやすい環境となっています。
 
-![](/images/LINE_ALBUM_221121_4.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_4.jpg)
 
 **\-多目的運動場**
 
@@ -94,30 +94,30 @@ HP：\[筑後広域公園\](https://www.ajpark.jp)
 1周750mのコースで、ゴムチップ舗装になっています。  
 程よくアップダウンのあるコースになっていますが、細かいカーブが多く雨の後は非常に滑りやすいので早いペースには不向きです。
 
-![](/images/LINE_ALBUM_221121_5.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_5.jpg)
 
 **④ フィットネスエリア**  
 
 園の南側に新しくできたこのエリア、2022年夏に全面オープンしたばかりの新しい施設になります。  
 こちらのエリアは編集者激推し！非常にいい施設になってますよー！
 
-![](/images/IMG_4602.jpeg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_4602.jpeg)
 
 このエリアには、２パターンの周回コースと屋根付大広場、遊具や球技場があります。
 
-![](/images/LINE_ALBUM_221121_6.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_6.jpg)
 
 周回コースは大回り800m、内回りは約500mあり、ほぼ全面ゴムチップ舗装になっています。
 
-![](/images/LINE_ALBUM_221121_7.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_7.jpg)
 
 コース脇には遊具が並んでいるため走る時には注意が必要ですが、利用者が少なく安全な時には強度の高い練習もできそうです！
 
-![](/images/LINE_ALBUM_221121_8.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_8.jpg)
 
 屋根付大広場には人工芝のグランドがあります。フリーな広場として利用ができ一部時間帯は占用利用も可能で1時間690円と格安！補強やレクリエーションでも利用できそうです！
 
-![](/images/LINE_ALBUM_221121_9.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221121_9.jpg)
 
 ちなみに、BBQができるエリアもありました。最高！
 
@@ -127,7 +127,7 @@ HP：\[筑後広域公園\](https://www.ajpark.jp)
 エントランスエリアの大芝生広場にスタート地点があり、一周約5kmという長いコースになっています。  
 一つの公園内でこれほどの距離を取れるのは広域公園ならでは！
 
-![](/images/LINE_ALBUM_221125_1.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125_1.jpg)
 
 コースの詳細は後日動画でアップしたいと思います、お楽しみに！
 
@@ -136,12 +136,12 @@ HP：\[筑後広域公園\](https://www.ajpark.jp)
 この公園はほぼ平坦なので坂ダッシュスポットはあまりありませんが...  
 強いて言うならここ、という坂をご紹介します！
 
-![](/images/LINE_ALBUM_221125.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125.jpg)
 
 先ほどご紹介したフィットネスエリアにあるこの坂、傾斜の緩やかな100mほどの坂になります！  
 トレーニングにも使えると思いますが、どちらかといえば**いいフォームで走る練習**に使えそうです！
 
-![](/images/LINE_ALBUM_221125_0.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125_0.jpg)
 
 下りもおすすめですよ！
 

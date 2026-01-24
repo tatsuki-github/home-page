@@ -4,7 +4,7 @@ date: 2023-01-31
 slug: tonari_555
 category: article
 tags: ["555", "クラブ紹介", "マラソン", "ランニング", "一般", "大濠555", "大濠公園", "福岡ランニング", "福岡市", "長距離"]
-thumbnail: "/images/S__50987023.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/S__50987023.jpg"
 ---
 
 ―こんにちは！編集長のおかべです！
@@ -16,7 +16,7 @@ thumbnail: "/images/S__50987023.jpg"
 
 ※このインタビューは1/15に実施しました
 
-![](/images/S__50987021.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/S__50987021.jpg)
 
 * * *
 

@@ -4,7 +4,7 @@ date: 2022-03-10
 slug: 〔fab〕-天拝湖筑紫野総合公園
 category: training
 tags: ["あすきのイチオシ"]
-thumbnail: "/images/IMG_2489.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/IMG_2489.jpg"
 hasAsukiSticker: true
 ---
 
@@ -16,7 +16,7 @@ hasAsukiSticker: true
 
 #### 概要
 
-![\](/images/名称未設定のデザイン-29.png)
+![\](https://fukuokarunning.blob.core.windows.net/images/名称未設定のデザイン-29.png)
 
 天拝山のふもとにある筑紫野総合公園は、小高い丘にある大きな船の遊具が有名です。山口調整池（通称：天拝湖）に面しており、湖の周りは周回できるようになっています。1周2.5kmのうち、約半分は一般車が侵入できなくなっており、散歩やサイクリングで利用されています。
 

@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
         hostname: 'fabpro.jp',
         pathname: '/wp-content/uploads/**',
       },
+      {
+        protocol: 'https',
+        hostname: '*.blob.core.windows.net',
+        pathname: '/images/**',
+      },
     ],
   },
   async redirects() {

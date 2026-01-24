@@ -4,7 +4,7 @@ date: 2022-11-25
 slug: practice_10
 category: training
 tags: ["クロスカントリー", "一般", "中央区", "中学生", "中距離", "南公園", "桜坂", "短距離", "福岡市", "長距離", "高校生"]
-thumbnail: "/images/LINE_ALBUM_221125_7.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125_7.jpg"
 ---
 
 こんにちは！  
@@ -50,7 +50,7 @@ HP：\[南公園\](https://www.midorimachi.jp/park/detail.php?code=302003)
 
 #### ランニングコース
 
-![](/images/LINE_ALBUM_221125_2.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125_2.jpg)
 
 8の字コース  
 1周約600mの8の字のコースがあります。路面が一部がアスファルトで整備されていますが、その他は山道のような感じでトレイルコースみたいになっている場所もあります。  
@@ -69,11 +69,11 @@ HP：\[南公園\](https://www.midorimachi.jp/park/detail.php?code=302003)
 地下鉄桜坂駅から南公園に向かっていく道が坂ダッシュに利用できます。  
 車が入ってこないので安心して乳酸地獄を体験できますよー！
 
-![](/images/LINE_ALBUM_221125_5.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125_5.jpg)
 
 #### トイレ
 
-![](/images/LINE_ALBUM_221125_6.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/LINE_ALBUM_221125_6.jpg)
 
 8の字コースのスタート地点に1つトイレがあります。  
 ただ、そこまで衛生的とは言えず、山の中のトイレという感じです。

@@ -62,4 +62,4 @@ tags: ["一般", "中学生", "小学生", "短距離", "長崎県", "長距離"
 
 ※当日受付にてお支払い
 
-[![](/images/DB4D4B43-806F-465A-9ABF-2471D15E1D5E.jpg)](https://lin.ee/2XxlQuu)
+[![](https://fukuokarunning.blob.core.windows.net/images/DB4D4B43-806F-465A-9ABF-2471D15E1D5E.jpg)](https://lin.ee/2XxlQuu)

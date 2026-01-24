@@ -6,7 +6,7 @@ excerpt: "vol.1 サブ4達成に向けた成長物語
 （主人公はまさかの後ろの方！）"
 category: article
 tags: ["FABPROマラソン部"]
-thumbnail: "/images/__-2022-03-06-21-18-57.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/__-2022-03-06-21-18-57.jpg"
 ---
 
 #### 主人公はまさかの後ろ！
@@ -19,7 +19,7 @@ thumbnail: "/images/__-2022-03-06-21-18-57.jpg"
 
 ### 登場人物
 
-![](/images/IMG_2947_Original.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_2947_Original.jpg)
 
 部員  
 みずき  
@@ -32,7 +32,7 @@ thumbnail: "/images/__-2022-03-06-21-18-57.jpg"
 フルマラソン記録  
 4時間45分23秒（2022.03）
 
-![](/images/DSC00379_Original.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/DSC00379_Original.jpg)
 
 スーパーコーチ  
 おかべ  

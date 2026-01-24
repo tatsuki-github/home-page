@@ -4,7 +4,7 @@ date: 2023-03-03
 slug: marathon_2302_03
 category: article
 tags: ["14分台", "3分台", "FABPROマラソン部", "一般", "中学生", "中距離", "福岡市", "長距離", "高校生"]
-thumbnail: "/images/DSC05952.jpg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/DSC05952.jpg"
 ---
 
 九州北部は春一番が吹き、日中は暑いくらいの春らしい日差しも感じられるようになってきました。  
@@ -46,7 +46,7 @@ thumbnail: "/images/DSC05952.jpg"
 と、このような感じでシンプルに。それ以上に重視したのがjogでした。体に効率的な走りを思い出させるために、合間で10km前後のjogを重ねます、調子がいい日は20kmほど。  
 jogって苦手なんですよね、日々の積み重ねが大切！と分かっていてもなかなか続かないのが現在でも課題になっています。
 
-![](/images/IMG_5944.jpg) ![](/images/IMG_5241.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_5944.jpg) ![](https://fukuokarunning.blob.core.windows.net/images/IMG_5241.jpg)
 
 自分に甘いことは重々承知の上ですが、、、  
 まずは週に2回しっかり練習する。これはほぼ欠かさずにやってきました。
@@ -56,17 +56,17 @@ jogって苦手なんですよね、日々の積み重ねが大切！と分か�
 
 幸運なことに、記録は徐々に上がっていきました、よかった、、、
 
-![](/images/IMG_3281.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_3281.jpg)
 
 5月、大牟田での記録会で3000mに出場  
 結果は8分53秒、思った数倍よくてびっくりでした！あすきとのレース楽しかったなぁ
 
-![](/images/IMG_4667.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_4667.jpg)
 
 11月、佐賀での記録会で5000mに出場  
 結果は15分27秒、20秒ギリを狙っていたので悔しかったけど、年間目標は達成できました！
 
-![](/images/IMG_5400.jpg)
+![](https://fukuokarunning.blob.core.windows.net/images/IMG_5400.jpg)
 
 今年1月、久留米ロードレース(10km)に出場  
 結果は32分30秒、後半脚が攣りかけたので、長い距離には課題アリ、ですね、、、

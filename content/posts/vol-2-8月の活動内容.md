@@ -6,7 +6,7 @@ excerpt: "vol.2 8月の活動内容
 （暑さに負けず体力づくり）"
 category: article
 tags: ["FABPROマラソン部"]
-thumbnail: "/images/871D17F3-ECA8-4646-80C9-F2B9DAD7A0FE-scaled.jpeg"
+thumbnail: "https://fukuokarunning.blob.core.windows.net/images/871D17F3-ECA8-4646-80C9-F2B9DAD7A0FE-scaled.jpeg"
 ---
 
 連日真夏日になりそうな予感の8月。  
@@ -59,7 +59,7 @@ thumbnail: "/images/871D17F3-ECA8-4646-80C9-F2B9DAD7A0FE-scaled.jpeg"
 
 8月の練習メニュー
 
-![\](/images/F4C9C036-AA0A-47B6-8F27-97B64E88468B.jpeg)
+![\](https://fukuokarunning.blob.core.windows.net/images/F4C9C036-AA0A-47B6-8F27-97B64E88468B.jpeg)
 
 こんなに走る練習はやったことがないので不安がいっぱい。  
 とにかく毎日時間をつくって継続させるぞ…！
