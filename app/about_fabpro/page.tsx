@@ -38,7 +38,7 @@ const htmlContent = `
 
 <div class="wp-block-media-text alignwide is-stacked-on-mobile" style="grid-template-columns:30% auto; display: grid; gap: 24px; margin: 24px 0; align-items: center;">
   <figure class="wp-block-media-text__media" style="margin: 0;">
-    <img src="/images/DSC04135_edited-300x256.jpg" alt="" class="wp-image-873 size-medium" style="width: 100%; height: auto;" />
+    <img src="https://fukuokarunning.blob.core.windows.net/images/DSC04135_edited-300x256.jpg" alt="" class="wp-image-873 size-medium" style="width: 100%; height: auto;" />
   </figure>
   <div class="wp-block-media-text__content">
     <p class="has-medium-font-size" style="font-size: 1.125rem; margin-bottom: 12px;"><strong>まきし</strong><br>サイトプロジェクトリーダー</p>
@@ -50,7 +50,7 @@ const htmlContent = `
 
 <div class="wp-block-media-text alignwide is-stacked-on-mobile" style="grid-template-columns:30% auto; display: grid; gap: 24px; margin: 24px 0; align-items: center;">
   <figure class="wp-block-media-text__media" style="margin: 0;">
-    <img src="/images/IMG_3796-e1656307603132.jpg" alt="" class="wp-image-935 size-medium" style="width: 100%; height: auto;" />
+    <img src="https://fukuokarunning.blob.core.windows.net/images/IMG_3796-e1656307603132.jpg" alt="" class="wp-image-935 size-medium" style="width: 100%; height: auto;" />
   </figure>
   <div class="wp-block-media-text__content">
     <p class="has-medium-font-size" style="font-size: 1.125rem; margin-bottom: 12px;"><strong>たつき</strong><br>サイトプログラマー</p>
@@ -62,7 +62,7 @@ const htmlContent = `
 
 <div class="wp-block-media-text alignwide is-stacked-on-mobile" style="grid-template-columns:30% auto; display: grid; gap: 24px; margin: 24px 0; align-items: center;">
   <figure class="wp-block-media-text__media" style="margin: 0;">
-    <img src="/images/S__39387164_edited.jpg" alt="" class="wp-image-876 size-medium" style="width: 100%; height: auto;" />
+    <img src="https://fukuokarunning.blob.core.windows.net/images/S__39387164_edited.jpg" alt="" class="wp-image-876 size-medium" style="width: 100%; height: auto;" />
   </figure>
   <div class="wp-block-media-text__content">
     <p class="has-medium-font-size" style="font-size: 1.125rem; margin-bottom: 12px;"><strong>みずき</strong><br>サイトデザイナー</p>
@@ -74,7 +74,7 @@ const htmlContent = `
 
 <div class="wp-block-media-text alignwide is-stacked-on-mobile" style="grid-template-columns:30% auto; display: grid; gap: 24px; margin: 24px 0; align-items: center;">
   <figure class="wp-block-media-text__media" style="margin: 0;">
-    <img src="/images/DSC06585-1-1024x1024.jpg" alt="" class="wp-image-881 size-medium" style="width: 100%; height: auto;" />
+    <img src="https://fukuokarunning.blob.core.windows.net/images/DSC06585-1-1024x1024.jpg" alt="" class="wp-image-881 size-medium" style="width: 100%; height: auto;" />
   </figure>
   <div class="wp-block-media-text__content">
     <p class="has-medium-font-size" style="font-size: 1.125rem; margin-bottom: 12px;"><strong>おかべ</strong><br>ライターリーダー</p>
@@ -86,7 +86,7 @@ const htmlContent = `
 
 <div class="wp-block-media-text alignwide is-stacked-on-mobile" style="grid-template-columns:30% auto; display: grid; gap: 24px; margin: 24px 0; align-items: center;">
   <figure class="wp-block-media-text__media" style="margin: 0;">
-    <img src="/images/DSC06475-1-1024x1024.jpg" alt="" class="wp-image-880 size-medium" style="width: 100%; height: auto;" />
+    <img src="https://fukuokarunning.blob.core.windows.net/images/DSC06475-1-1024x1024.jpg" alt="" class="wp-image-880 size-medium" style="width: 100%; height: auto;" />
   </figure>
   <div class="wp-block-media-text__content">
     <p class="has-medium-font-size" style="font-size: 1.125rem; margin-bottom: 12px;"><strong>あすき</strong><br>Withlete代表</p>
@@ -102,7 +102,7 @@ const htmlContent = `
 
 <div class="wp-block-media-text alignwide is-stacked-on-mobile" style="grid-template-columns:30% auto; display: grid; gap: 24px; margin: 24px 0; align-items: center;">
   <figure class="wp-block-media-text__media" style="margin: 0;">
-    <img src="/images/fab_newlogo_02-300x300.jpg" alt="" class="wp-image-884 size-medium" style="width: 100%; height: auto;" />
+    <img src="https://fukuokarunning.blob.core.windows.net/images/fab_newlogo_02-300x300.jpg" alt="" class="wp-image-884 size-medium" style="width: 100%; height: auto;" />
   </figure>
   <div class="wp-block-media-text__content">
     <p class="has-medium-font-size" style="font-size: 1.125rem; margin-bottom: 12px;">陸上団体「Withlete」が運営するプロジェクト<br><strong>FABPRO（福岡アスリートビックバンプロジェクト）</strong></p>
@@ -131,7 +131,7 @@ export default async function AboutFabproPage() {
           
           <div className="main__article--thumbnail text-center">
             <Image
-              src="/images/fab_logo.jpg"
+              src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
               alt="FABPRO"
               width={400}
               height={400}

@@ -89,7 +89,7 @@ export default async function PostPage({ params }: PostPageProps) {
               />
             ) : (
               <Image
-                src="/images/fab_logo.jpg"
+                src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
                 alt="FABPRO"
                 width={400}
                 height={400}

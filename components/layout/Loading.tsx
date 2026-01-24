@@ -26,7 +26,7 @@ export function Loading() {
       }`}
     >
       <Image
-        src="/images/fab_logo.webp"
+        src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
         alt="FABPRO"
         width={400}
         height={400}
