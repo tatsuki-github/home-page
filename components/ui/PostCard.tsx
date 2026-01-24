@@ -13,7 +13,7 @@ export function PostCard({ post }: PostCardProps) {
   return (
     <article className="group border-b border-zinc-200 dark:border-zinc-800 py-8 first:pt-0">
       <Link
-        href={`/posts/${post.slug}`}
+        href={`/posts/${encodeURIComponent(post.slug)}`}
         className="block transition-all duration-200 hover:translate-x-1"
       >
         {/* 近接: タイトルと日付をグループ化 */}

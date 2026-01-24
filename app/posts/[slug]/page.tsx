@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { format } from 'date-fns';
-import { getPostBySlug, getAllPosts } from '@/lib/posts/repository';
+import Image from 'next/image';
+import { getPostBySlug, getAllPosts, getPreviousPost, getNextPost } from '@/lib/posts/repository';
 import type { Metadata } from 'next';
 
 interface PostPageProps {
@@ -11,7 +11,7 @@ interface PostPageProps {
 export async function generateStaticParams() {
   const posts = await getAllPosts();
   return posts.map((post) => ({
-    slug: post.slug,
+    slug: encodeURIComponent(String(post.slug)),
   }));
 }
 
@@ -20,7 +20,8 @@ export async function generateMetadata({
 }: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
-    const post = await getPostBySlug(slug);
+    const decodedSlug = decodeURIComponent(slug);
+    const post = await getPostBySlug(decodedSlug);
     return {
       title: post.title,
       description: post.excerpt || post.title,
@@ -34,71 +35,101 @@ export async function generateMetadata({
 
 export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
   
   let post;
   try {
-    post = await getPostBySlug(slug);
+    post = await getPostBySlug(decodedSlug);
   } catch {
     notFound();
   }
 
+  const previousPost = await getPreviousPost(decodedSlug, post.category);
+  const nextPost = await getNextPost(decodedSlug, post.category);
+
+  const categoryLabels: Record<string, string> = {
+    race: '大会情報',
+    stadium: '競技場情報',
+    training: '練習場所',
+    article: '記事',
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-black dark:to-zinc-950 font-sans">
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        {/* 整列: ナビゲーションを左揃え */}
-        <nav className="mb-12">
-          <Link
-            href="/"
-            className="inline-flex items-center text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-50 transition-colors group"
-          >
-            <span className="mr-2 group-hover:-translate-x-1 transition-transform">←</span>
-            記事一覧に戻る
-          </Link>
-        </nav>
+    <div className="container mx-auto flex justify-between flex-col md:flex-row mt-5 mb-0 px-4 md:px-6 lg:px-8">
+      <main className="main w-full md:w-auto">
+        <article className="main__article bg-[#f8faf9] mt-5 shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
+          {/* タイトルセクション */}
+          <div className="main__article--title p-4 md:p-6 lg:p-8">
+            {post.category && (
+              <ul className="flex mb-3">
+                <li className="mr-2">
+                  <a
+                    href={`/${post.category === 'training' ? 'trainingpage' : post.category}`}
+                    className="text-xs md:text-sm px-2 py-2 bg-[#e6bb34] text-[#f8faf9] rounded min-h-[32px] md:min-h-[36px] inline-flex items-center"
+                  >
+                    {categoryLabels[post.category] || post.category}
+                  </a>
+                </li>
+              </ul>
+            )}
+            <h1 className="mt-3 text-xl md:text-2xl lg:text-3xl font-bold">{post.title}</h1>
+          </div>
 
-        <article>
-          {/* 近接: ヘッダー情報をグループ化 */}
-          <header className="mb-12 pb-8 border-b border-zinc-200 dark:border-zinc-800">
-            {/* コントラスト: タイトルを大きく強調 - ベストプラクティス: h1は2rem-2.25rem */}
-            <h1 className="text-3xl sm:text-4xl font-bold text-black dark:text-zinc-50 mb-6 leading-tight tracking-tight">
-              {post.title}
-            </h1>
-            
-            {/* 近接: メタ情報をグループ化 */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              {/* ベストプラクティス: 大きい本文は1.125rem-1.25rem */}
-              {post.excerpt && (
-                <p className="text-lg sm:text-xl leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {post.excerpt}
-                </p>
-              )}
-              {/* 整列: 日付を右揃え（デスクトップ） - ベストプラクティス: 小さいテキストは0.875rem */}
-              <time
-                dateTime={post.date}
-                className="text-sm font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide flex-shrink-0"
-              >
-                {format(new Date(post.date), 'yyyy年MM月dd日')}
-              </time>
-            </div>
-          </header>
+          {/* サムネイル */}
+          <div className="main__article--thumbnail text-center px-4 md:px-6 lg:px-8">
+            {post.thumbnail ? (
+              <Image
+                src={post.thumbnail}
+                alt={post.title}
+                width={1200}
+                height={675}
+                className="w-full max-w-4xl h-auto mx-auto"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1200px"
+                priority={false}
+              />
+            ) : (
+              <Image
+                src="/images/fab_logo.jpg"
+                alt="FABPRO"
+                width={400}
+                height={400}
+                className="w-full max-w-md h-auto mx-auto"
+                sizes="(max-width: 768px) 100vw, 80vw"
+                priority={false}
+              />
+            )}
+          </div>
 
-          {/* 反復: 一貫したプローズスタイル - ベストプラクティス: 本文は1rem、行の高さ1.6-1.75 */}
+          {/* 記事内容 */}
           <div
-            className="prose prose-base sm:prose-lg prose-zinc dark:prose-invert max-w-none
-              prose-headings:font-bold prose-headings:text-black dark:prose-headings:text-zinc-50
-              prose-headings:leading-tight
-              prose-p:leading-relaxed prose-p:text-base prose-p:text-zinc-700 dark:prose-p:text-zinc-300
-              prose-a:text-black dark:prose-a:text-zinc-50 prose-a:underline prose-a:decoration-zinc-300 dark:prose-a:decoration-zinc-700
-              prose-strong:text-black dark:prose-strong:text-zinc-50 prose-strong:font-semibold
-              prose-code:text-sm prose-code:text-zinc-800 dark:prose-code:text-zinc-200
-              prose-pre:bg-zinc-100 dark:prose-pre:bg-zinc-900 prose-pre:text-sm
-              prose-blockquote:border-l-zinc-300 dark:prose-blockquote:border-l-zinc-700 prose-blockquote:text-zinc-600 dark:prose-blockquote:text-zinc-400
-              prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800
-              prose-ul:space-y-2 prose-ol:space-y-2
-              prose-li:text-base prose-li:leading-relaxed"
+            className="main__article--contents p-4 md:p-6 lg:p-8 leading-relaxed"
             dangerouslySetInnerHTML={{ __html: post.htmlContent || '' }}
           />
         </article>
+
+        {/* 前後記事ナビゲーション */}
+        <div className="page-link w-full flex justify-around mt-5 py-8 md:py-10 px-4 md:px-5 bg-[#f8faf9] shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
+          {previousPost ? (
+            <Link
+              href={`/posts/${encodeURIComponent(previousPost.slug)}`}
+              className="text-[#423f36] font-bold text-sm md:text-base min-h-[44px] flex items-center"
+            >
+              前の記事へ
+            </Link>
+          ) : (
+            <span className="text-[#423f36] text-sm md:text-base">前の記事へ</span>
+          )}
+          {nextPost ? (
+            <Link
+              href={`/posts/${encodeURIComponent(nextPost.slug)}`}
+              className="text-[#423f36] font-bold text-sm md:text-base min-h-[44px] flex items-center"
+            >
+              次の記事へ
+            </Link>
+          ) : (
+            <span className="text-[#423f36] text-sm md:text-base">次の記事へ</span>
+          )}
+        </div>
       </main>
     </div>
   );

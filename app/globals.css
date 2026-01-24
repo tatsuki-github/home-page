@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8faf9;
+  --foreground: #423f36;
+  
+  /* スペーシングスケール */
+  --spacing-xs: 0.5rem;   /* 8px */
+  --spacing-sm: 1rem;     /* 16px */
+  --spacing-md: 1.5rem;    /* 24px */
+  --spacing-lg: 2rem;      /* 32px */
+  --spacing-xl: 3rem;      /* 48px */
+  --spacing-2xl: 4rem;     /* 64px */
+  --spacing-3xl: 5rem;     /* 80px */
+  
+  /* タイポグラフィスケール */
+  --font-size-h1: 3rem;      /* 48px */
+  --font-size-h2: 2.5rem;     /* 40px */
+  --font-size-h3: 1.125rem;  /* 18px */
+  --font-size-body: 1rem;    /* 16px */
+  --font-size-small: 0.875rem; /* 14px */
 }
 
 @theme inline {
@@ -10,27 +26,103 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  
+  /* FABPROカラーパレット */
+  --color-green: #69ad89;
+  --color-mintgreen: #c6d8cf;
+  --color-darkgray: #423f36;
+  --color-darkgray-darker: #2a2720;
+  --color-gray: #a09fa0;
+  --color-mustard: #e6bb34;
+  --color-white: #f8faf9;
 }
 
 html {
-  font-size: 16px; /* ベースフォントサイズ: 16px (1rem) */
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  font-size: 1rem; /* 16px */
-  line-height: 1.6; /* 読みやすさのための行の高さ */
+  background-color: var(--color-white);
+  color: var(--color-darkgray);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "ヒラギノ角ゴ W3", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 1rem;
+  line-height: 1.625; /* leading-relaxed */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Arialフォントスタイル */
+.arial {
+  font-family: "Arial", sans-serif;
+  font-size: 48px;
+}
+
+@media (max-width: 640px) {
+  .arial {
+    font-size: 24px;
+  }
+}
+
+/* 見出し2 */
+h2 {
+  text-align: center;
+  font-size: var(--font-size-h2);
+  margin: 0 auto 1.5rem auto;
+  line-height: 1.75;
+  color: var(--color-darkgray-darker);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  h2 {
+    font-size: 24px;
+    margin-bottom: 1rem;
+  }
+}
+
+/* 見出し3 */
+h3 {
+  font-size: var(--font-size-h3);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  color: var(--color-darkgray-darker);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  h3 {
+    font-size: var(--font-size-small);
+    line-height: 1.4;
+  }
+}
+
+/* 本文 */
+p {
+  font-size: var(--font-size-body);
+  line-height: 1.625; /* leading-relaxed */
+  margin-bottom: 1rem;
+  color: var(--color-darkgray);
+}
+
+@media (max-width: 768px) {
+  p {
+    font-size: var(--font-size-small);
+  }
+}
+
+/* リンク */
+a {
+  color: var(--color-green);
+  transition: color 0.2s ease;
+}
+
+/* ヘッダー内のリンクは除外 */
+header a {
+  color: inherit;
+}
+
+a:hover {
+  color: var(--color-darkgray);
 }
 
 /* line-clamp utility */
@@ -39,4 +131,59 @@ body {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* 記事内容内の画像は100%幅 */
+.main__article--contents img {
+  width: 100% !important;
+  height: auto;
+}
+
+/* 記事内容内の表 */
+.main__article--contents table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.main__article--contents th,
+.main__article--contents td {
+  border: 1px solid var(--color-darkgray);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.main__article--contents th {
+  background-color: var(--color-mintgreen);
+  font-weight: 600;
+}
+
+/* メディアテキストブロックのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .wp-block-media-text.is-stacked-on-mobile {
+    grid-template-columns: 100% !important;
+  }
+  
+  .wp-block-media-text.is-stacked-on-mobile .wp-block-media-text__media {
+    margin-bottom: 16px;
+  }
+}
+
+/* コンテナの統一スタイル */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem; /* モバイル: 16px */
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 1.5rem; /* タブレット: 24px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 2rem; /* デスクトップ: 32px */
+  }
 }

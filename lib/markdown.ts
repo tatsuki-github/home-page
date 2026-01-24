@@ -1,7 +1,37 @@
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
+import externalLinks from 'remark-external-links';
+import { visit } from 'unist-util-visit';
+import type { Root, Link, Image } from 'mdast';
 import { Post, PostMetadata } from '@/types/post';
+
+// カスタムremarkプラグイン: リンクと画像にタイトル属性を追加
+function remarkLinkTitle() {
+  return function transformer(tree: Root) {
+    // リンクノードを処理
+    visit(tree, 'link', (node: Link) => {
+      // リンクにタイトル属性がない場合、リンクテキストをタイトルとして使用
+      if (!node.title && node.children && node.children.length > 0) {
+        const text = node.children
+          .filter((child) => child.type === 'text')
+          .map((child: any) => child.value)
+          .join('');
+        if (text) {
+          node.title = text;
+        }
+      }
+    });
+    
+    // 画像ノードを処理
+    visit(tree, 'image', (node: Image) => {
+      // 画像にタイトル属性がない場合、altテキストをタイトルとして使用
+      if (!node.title && node.alt) {
+        node.title = node.alt;
+      }
+    });
+  };
+}
 
 export function parseMarkdown(content: string): { metadata: PostMetadata; content: string } {
   const { data, content: markdownContent } = matter(content);
@@ -24,6 +54,10 @@ export function parseMarkdown(content: string): { metadata: PostMetadata; conten
     date: dateString,
     excerpt: data.excerpt || '',
     slug: data.slug || '',
+    category: data.category || undefined,
+    tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : undefined,
+    thumbnail: data.thumbnail || undefined,
+    hasAsukiSticker: data.hasAsukiSticker || false,
   };
 
   return {
@@ -33,7 +67,13 @@ export function parseMarkdown(content: string): { metadata: PostMetadata; conten
 }
 
 export async function markdownToHtml(markdown: string): Promise<string> {
-  const result = await remark().use(html).process(markdown);
+  const result = await remark()
+    // @ts-ignore - remarkプラグインの型定義の不一致を回避
+    .use(externalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] })
+    // @ts-ignore - remarkプラグインの型定義の不一致を回避
+    .use(remarkLinkTitle)
+    .use(html)
+    .process(markdown);
   return result.toString();
 }
 
@@ -50,12 +90,19 @@ export function createMarkdownContent(metadata: PostMetadata, content: string): 
   const title = escapeYamlValue(metadata.title);
   const excerpt = metadata.excerpt ? escapeYamlValue(metadata.excerpt) : '';
   
+  const category = metadata.category ? `category: ${metadata.category}` : '';
+  const tags = metadata.tags && metadata.tags.length > 0 
+    ? `tags: [${metadata.tags.map(t => `"${t}"`).join(', ')}]` 
+    : '';
+  const thumbnail = metadata.thumbnail ? `thumbnail: ${metadata.thumbnail}` : '';
+  const hasAsukiSticker = metadata.hasAsukiSticker ? `hasAsukiSticker: true` : '';
+
   const frontmatter = `---
 title: ${title}
 date: ${metadata.date}
 ${excerpt ? `excerpt: ${excerpt}` : ''}
 slug: ${metadata.slug}
----
+${category ? `${category}\n` : ''}${tags ? `${tags}\n` : ''}${thumbnail ? `${thumbnail}\n` : ''}${hasAsukiSticker ? `${hasAsukiSticker}\n` : ''}---
 
 ${content}`;
 
