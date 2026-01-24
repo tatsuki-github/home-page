@@ -19,19 +19,19 @@ interface ArticleSection {
 const sections: ArticleSection[] = [
   {
     tag: 'クラブ紹介',
-    thumbnail: '/images/club.jpg',
+    thumbnail: 'https://fukuokarunning.blob.core.windows.net/images/club.jpg',
     link: '/club_introduce',
     title: 'クラブ紹介',
   },
   {
     tag: 'FABPROマラソン部',
-    thumbnail: '/images/marathon.jpg',
+    thumbnail: 'https://fukuokarunning.blob.core.windows.net/images/marathon.jpg',
     link: '/fabpro_marathon',
     title: 'FABPROマラソン',
   },
   {
     tag: 'まきしの部屋',
-    thumbnail: '/images/article.webp',
+    thumbnail: 'https://fukuokarunning.blob.core.windows.net/images/article.webp',
     link: '/makishi_room',
     title: 'まきしの部屋',
   },
@@ -71,7 +71,7 @@ export default async function ArticlePage() {
                   <Link key={post.slug} href={`/posts/${encodeURIComponent(post.slug)}`}>
                     <div className="main__articlecontents--overview flex justify-center items-center py-3">
                       <Image
-                        src={post.thumbnail || '/images/noimage.webp'}
+                        src={post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp'}
                         alt={post.title}
                         width={120}
                         height={120}

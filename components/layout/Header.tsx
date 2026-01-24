@@ -45,7 +45,7 @@ export function Header() {
         <div className="w-[120px] md:w-[140px] h-auto">
           <Link href="/" className="block">
             <Image
-              src="/images/fab_logo.webp"
+              src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
               alt="FABPRO ロゴ"
               width={140}
               height={80}

@@ -7,7 +7,7 @@ interface PostCardProps {
 }
 
 export function PostCardCategory({ post }: PostCardProps) {
-  const thumbnail = post.thumbnail || '/images/noimage.webp';
+  const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
   
   return (
     <article className="w-full md:w-[32%] h-auto shadow-[0_4px_12px_rgba(0,0,0,0.15)] bg-[var(--color-white)] overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
@@ -21,7 +21,7 @@ export function PostCardCategory({ post }: PostCardProps) {
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 ease-out z-10" />
               <Image
-                src="/images/asuoshi.webp"
+                src="https://fukuokarunning.blob.core.windows.net/images/asuoshi.webp"
                 alt="asuki"
                 width={80}
                 height={80}

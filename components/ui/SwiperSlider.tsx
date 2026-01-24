@@ -41,7 +41,7 @@ export function SwiperSlider({ posts }: SwiperSliderProps) {
         className="w-full h-full"
       >
         {posts.map((post, index) => {
-          const thumbnail = post.thumbnail || '/images/noimage.webp';
+          const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
           const isExternalUrl = thumbnail.startsWith('http');
           
           return (

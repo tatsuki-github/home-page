@@ -40,7 +40,7 @@ export default async function Home() {
               rel="noopener noreferrer"
             >
               <Image
-                src="/images/stadiumVacancyInfo.jpg"
+                src="https://fukuokarunning.blob.core.windows.net/images/stadiumVacancyInfo.jpg"
                 alt="競技場空き情報"
                 width={800}
                 height={400}
@@ -59,22 +59,22 @@ export default async function Home() {
           <section className="main__contents w-full flex flex-wrap justify-between gap-4 md:gap-6">
             <CategoryCard
               href="/race"
-              image="/images/race.webp"
+              image="https://fukuokarunning.blob.core.windows.net/images/race.webp"
               alt="大会情報"
             />
             <CategoryCard
               href="/stadium"
-              image="/images/field_info.webp"
+              image="https://fukuokarunning.blob.core.windows.net/images/field_info.webp"
               alt="競技場情報"
             />
             <CategoryCard
               href="/trainingpage"
-              image="/images/practice_place.webp"
+              image="https://fukuokarunning.blob.core.windows.net/images/practice_place.webp"
               alt="練習場所"
             />
             <CategoryCard
               href="/article"
-              image="/images/article.webp"
+              image="https://fukuokarunning.blob.core.windows.net/images/article.webp"
               alt="記事"
             />
           </section>
@@ -88,7 +88,7 @@ export default async function Home() {
           <div className="main__about flex mx-auto md:flex-row flex-col gap-6 md:gap-8">
             <div className="w-full md:w-1/2">
               <Image
-                src="/images/fab_logo.webp"
+                src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
                 alt="FABPRO ロゴ"
                 width={400}
                 height={400}
