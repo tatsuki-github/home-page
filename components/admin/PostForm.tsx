@@ -1,12 +1,15 @@
 'use client';
 
-import { useActionState } from 'react';
+import React, { useActionState, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { PostFormData } from '@/types/post';
 import { createPost, updatePost } from '@/app/actions/posts';
 import { FormField } from '@/components/ui/FormField';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Button } from '@/components/ui/Button';
+import { attachImagePasteListener } from '@/components/admin/ImagePasteArea';
+import { markdownToHtml } from '@/lib/markdown';
+import { ImagePicker } from '@/components/admin/ImagePicker';
 
 interface PostFormProps {
   initialData?: PostFormData;
@@ -15,6 +18,13 @@ interface PostFormProps {
 
 export function PostForm({ initialData, originalSlug }: PostFormProps) {
   const isEdit = !!initialData && !!originalSlug;
+  const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const [uploadStatus, setUploadStatus] = React.useState<string>('');
+  const [activeTab, setActiveTab] = useState<'edit' | 'preview'>('edit');
+  const [content, setContent] = useState<string>(initialData?.content || '');
+  const [previewHtml, setPreviewHtml] = useState<string>('');
+  const [isPreviewLoading, setIsPreviewLoading] = useState<boolean>(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   // useActionState用にアクション関数をラップ
   const createAction = async (
@@ -34,6 +44,46 @@ export function PostForm({ initialData, originalSlug }: PostFormProps) {
   const action = isEdit ? updateAction : createAction;
 
   const [state, formAction, isPending] = useActionState(action, undefined);
+
+  // 画像ペースト機能を設定
+  useEffect(() => {
+    const textarea = contentTextareaRef.current;
+    if (!textarea) return;
+
+    const cleanup = attachImagePasteListener(textarea, (markdownUrl) => {
+      // カーソル位置に Markdown を挿入して state を更新
+      const start = textarea.selectionStart ?? content.length;
+      const end = textarea.selectionEnd ?? content.length;
+      const before = content.substring(0, start);
+      const after = content.substring(end);
+      const next = `${before}\n${markdownUrl}\n${after}`;
+      setContent(next);
+
+      setUploadStatus(`✅ アップロード完了`);
+      setTimeout(() => setUploadStatus(''), 3000);
+    });
+
+    return cleanup;
+  }, []);
+
+  // プレビュー生成
+  useEffect(() => {
+    let isMounted = true;
+    const generate = async () => {
+      if (activeTab !== 'preview') return;
+      setIsPreviewLoading(true);
+      try {
+        const html = await markdownToHtml(content || '');
+        if (isMounted) setPreviewHtml(html);
+      } finally {
+        if (isMounted) setIsPreviewLoading(false);
+      }
+    };
+    generate();
+    return () => {
+      isMounted = false;
+    };
+  }, [activeTab, content]);
 
   return (
     <form action={formAction} className="space-y-8">
@@ -88,15 +138,95 @@ export function PostForm({ initialData, originalSlug }: PostFormProps) {
         />
       </div>
 
-      <FormField
-        label="本文 (Markdown)"
-        name="content"
-        type="textarea"
-        required
-        rows={24}
-        defaultValue={initialData?.content}
-        disabled={isPending}
-        inputClassName="font-mono text-sm resize-y"
+      {/* タブ切り替え */}
+      <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800">
+        <button
+          type="button"
+          onClick={() => setActiveTab('edit')}
+          className={`px-3 py-2 text-sm font-medium rounded-t-md ${
+            activeTab === 'edit'
+              ? 'bg-zinc-100 dark:bg-zinc-800 text-black dark:text-zinc-50'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-100'
+          }`}
+        >
+          編集
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('preview')}
+          className={`px-3 py-2 text-sm font-medium rounded-t-md ${
+            activeTab === 'preview'
+              ? 'bg-zinc-100 dark:bg-zinc-800 text-black dark:text-zinc-50'
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-100'
+          }`}
+        >
+          プレビュー
+        </button>
+      </div>
+
+      {activeTab === 'edit' ? (
+        <div className="space-y-2">
+          <FormField
+          label="本文 (Markdown)"
+          name="content"
+          type="textarea"
+          required
+          rows={24}
+          value={content}
+          disabled={isPending}
+          inputClassName="font-mono text-sm resize-y"
+          ref={contentTextareaRef}
+          onChange={(e) => setContent((e.target as HTMLTextAreaElement).value)}
+        >
+          <div className="mt-2 space-y-2">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              💡 画像をコピペして挿入できます
+            </p>
+            <div className="flex justify-end">
+              <Button type="button" size="sm" onClick={() => setPickerOpen(true)}>
+                画像を選択して挿入
+              </Button>
+            </div>
+            {uploadStatus && (
+              <p className="text-xs font-medium text-green-600 dark:text-green-400">
+                {uploadStatus}
+              </p>
+            )}
+          </div>
+        </FormField>
+        </div>
+      ) : (
+        <div className="rounded-md border border-zinc-200 dark:border-zinc-800 p-4 bg-white dark:bg-zinc-900">
+          {isPreviewLoading ? (
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">プレビュー生成中...</p>
+          ) : (
+            <div
+              className="prose dark:prose-invert max-w-none"
+              dangerouslySetInnerHTML={{ __html: previewHtml }}
+            />
+          )}
+          {/* フォーム送信用のhidden入力 */}
+          <input type="hidden" name="content" value={content} />
+        </div>
+      )}
+
+      <ImagePicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        onSelect={(markdownUrl) => {
+          const textarea = contentTextareaRef.current;
+          if (textarea) {
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const before = content.substring(0, start);
+            const after = content.substring(end);
+            const next = `${before}\n${markdownUrl}\n${after}`;
+            setContent(next);
+          } else {
+            setContent((prev) => `${prev}\n${markdownUrl}`);
+          }
+          setPickerOpen(false);
+        }}
       />
 
       {/* 整列: ボタンを右揃え */}

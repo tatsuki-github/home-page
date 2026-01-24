@@ -9,6 +9,8 @@ interface FormFieldProps {
   error?: string;
   disabled?: boolean;
   defaultValue?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   placeholder?: string;
   pattern?: string;
   rows?: number;
@@ -32,6 +34,8 @@ export const FormField = forwardRef<
       error,
       disabled = false,
       defaultValue,
+      value,
+      onChange,
       placeholder,
       pattern,
       rows,
@@ -69,7 +73,9 @@ export const FormField = forwardRef<
             name={name}
             required={required}
             disabled={disabled}
-            defaultValue={defaultValue}
+            value={typeof value !== 'undefined' ? value : undefined}
+            defaultValue={typeof value === 'undefined' ? defaultValue : undefined}
+            onChange={onChange}
             placeholder={placeholder}
             rows={rows}
             className={inputClasses}
@@ -82,7 +88,9 @@ export const FormField = forwardRef<
             type={type}
             required={required}
             disabled={disabled}
-            defaultValue={defaultValue}
+            value={typeof value !== 'undefined' ? value : undefined}
+            defaultValue={typeof value === 'undefined' ? defaultValue : undefined}
+            onChange={onChange}
             placeholder={placeholder}
             pattern={pattern}
             autoComplete={autoComplete}
