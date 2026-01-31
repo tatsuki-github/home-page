@@ -201,6 +201,17 @@ a:hover {
   margin: 2rem 0;
 }
 
+/* Ensure text on mustard (黄土色) backgrounds is white for accessibility */
+[class*="bg-[var(--color-mustard)]"],
+[class*="bg-[#e6bb34]"] {
+  color: var(--color-white) !important;
+}
+
+[class*="bg-[var(--color-mustard)]"] *,
+[class*="bg-[#e6bb34]"] * {
+  color: var(--color-white) !important;
+}
+
 /* 記事内容内のcode */
 .main__article--contents code {
   background-color: #f5f5f5;

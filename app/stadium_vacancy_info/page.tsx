@@ -43,8 +43,8 @@ export default function StadiumVacancyInfoPage() {
               onClick={() => setSelectedStadium(key)}
               className={`studium_switch mt-6 mr-2 px-4 py-2 rounded-[20px] text-sm font-semibold shadow-[2px_2px_4px_rgba(0,0,0,0.2)] transition-all ${
                 selectedStadium === key
-                  ? 'bg-[var(--color-mustard)] text-[#555555]'
-                  : 'bg-[var(--color-mustard)] text-[#555555] hover:opacity-90'
+                  ? 'bg-[var(--color-mustard)] text-[var(--color-white)]'
+                    : 'bg-[var(--color-mustard)] text-[var(--color-white)] hover:opacity-90'
               }`}
             >
               {STADIUMS[key].name}
@@ -66,7 +66,7 @@ export default function StadiumVacancyInfoPage() {
           />
         </div>
         
-        <button className="mt-6 px-4 py-2 bg-[var(--color-mustard)] text-[#555555] rounded-[20px] text-sm font-semibold shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
+        <button className="mt-6 px-4 py-2 bg-[var(--color-mustard)] text-[var(--color-white)] rounded-[20px] text-sm font-semibold shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
           <a
             href="https://drive.google.com/file/d/12Z-pHHT5F_RIzIsw9EcxbKIDocdTXwoO/view?usp=share_link"
             download=""
