@@ -11,10 +11,13 @@ export function PostCardCategory({ post }: PostCardProps) {
   
   return (
     <article className="w-full md:w-[32%] h-auto shadow-[0_4px_12px_rgba(0,0,0,0.15)] bg-[var(--color-white)] overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
-      <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
+          <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
         {post.hasAsukiSticker ? (
           <div className="sticker relative w-full">
-            <div className="relative w-full before:content-[''] before:block before:pt-[75%] overflow-hidden">
+            <div
+              className="relative w-full overflow-hidden"
+              style={{ aspectRatio: '1200/630', maxHeight: 630 }}
+            >
               <div
                 className="absolute inset-0 bg-cover bg-center transition-all duration-300 ease-out"
                 style={{ backgroundImage: `url(${thumbnail})` }}
@@ -30,7 +33,10 @@ export function PostCardCategory({ post }: PostCardProps) {
             </div>
           </div>
         ) : (
-          <div className="relative w-full before:content-[''] before:block before:pt-[75%] overflow-hidden">
+          <div
+            className="relative w-full overflow-hidden"
+            style={{ aspectRatio: '1200/630', maxHeight: 630 }}
+          >
             <div
               className="absolute inset-0 bg-cover bg-center transition-all duration-300 ease-out"
               style={{ backgroundImage: `url(${thumbnail})` }}

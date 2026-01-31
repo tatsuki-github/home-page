@@ -14,7 +14,7 @@ interface SwiperSliderProps {
 
 export function SwiperSlider({ posts }: SwiperSliderProps) {
   return (
-    <div className="w-full h-[240px] sm:h-[300px] md:h-[400px] lg:h-[24vw] max-h-[600px] min-h-[240px]">
+    <div className="w-full">
       <Swiper
         modules={[Navigation, Autoplay]}
         spaceBetween={16}
@@ -48,7 +48,8 @@ export function SwiperSlider({ posts }: SwiperSliderProps) {
             <SwiperSlide key={`${post.slug}-${index}`} className="relative">
               <Link
                 href={`/posts/${encodeURIComponent(post.slug)}`}
-                className="block w-full h-[80%] mt-[1%] relative overflow-hidden"
+                className="block w-full relative overflow-hidden"
+                style={{ aspectRatio: '1200/630', maxHeight: 630 }}
               >
                 {isExternalUrl ? (
                   <Image

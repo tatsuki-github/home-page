@@ -4,6 +4,7 @@ import { SessionProvider } from "@/components/auth/SessionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
+import OpenLinksNewTab from '@/components/layout/OpenLinksNewTab';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const geistSans = Geist({
@@ -36,6 +37,7 @@ export default function RootLayout({
       >
         <SessionProvider>
           <Header />
+          <OpenLinksNewTab />
           {children}
           <Footer />
         </SessionProvider>

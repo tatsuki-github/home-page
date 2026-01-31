@@ -77,27 +77,29 @@ export default async function PostPage({ params }: PostPageProps) {
 
           {/* サムネイル */}
           <div className="main__article--thumbnail text-center px-4 md:px-6 lg:px-8">
-            {post.thumbnail ? (
-              <Image
-                src={post.thumbnail}
-                alt={post.title}
-                width={1200}
-                height={675}
-                className="w-4/5 h-auto mx-auto"
-                sizes="(max-width: 768px) 80vw, 80vw"
-                priority={false}
-              />
-            ) : (
-              <Image
-                src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
-                alt="FABPRO"
-                width={400}
-                height={400}
-                className="w-4/5 max-w-md h-auto mx-auto"
-                sizes="(max-width: 768px) 80vw, 80vw"
-                priority={false}
-              />
-            )}
+            <div style={{ aspectRatio: '1200/630', maxHeight: 630 }} className="w-full mx-auto overflow-hidden">
+              {post.thumbnail ? (
+                <Image
+                  src={post.thumbnail}
+                  alt={post.title}
+                  width={1200}
+                  height={630}
+                  className="w-full h-full object-cover"
+                  sizes="(max-width: 768px) 80vw, 80vw"
+                  priority={false}
+                />
+              ) : (
+                <Image
+                  src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
+                  alt="FABPRO"
+                  width={1200}
+                  height={630}
+                  className="w-full h-full object-cover"
+                  sizes="(max-width: 768px) 80vw, 80vw"
+                  priority={false}
+                />
+              )}
+            </div>
           </div>
 
           {/* 記事内容 */}
