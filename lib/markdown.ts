@@ -34,6 +34,28 @@ function remarkLinkTitle() {
   };
 }
 
+// remark plugin to set all links to open in a new tab with safe rel attrs
+function remarkTargetBlankAll() {
+  return function transformer(tree: Root) {
+    visit(tree, 'link', (node: Link) => {
+      const url = (node.url || '').toString();
+      // Only set target for external links (http(s) or protocol-relative)
+      if (!/^https?:\/\//i.test(url) && !/^\/\//.test(url)) {
+        return;
+      }
+
+      // ensure data and hProperties exist for rehype-html output
+      // @ts-ignore
+      node.data = node.data || {};
+      // @ts-ignore
+      node.data.hProperties = Object.assign({}, node.data.hProperties || {}, {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      });
+    });
+  };
+}
+
 export function parseMarkdown(content: string): { metadata: PostMetadata; content: string } {
   const { data, content: markdownContent } = matter(content);
   
@@ -71,7 +93,10 @@ export async function markdownToHtml(markdown: string): Promise<string> {
   const result = await remark()
     .use(remarkGfm) // GFMサポート（表を含む）
     // @ts-ignore - remarkプラグインの型定義の不一致を回避
+    // keep existing external-links behaviour for safety, then force all links
     .use(externalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] })
+    // set target/rel on all links (including internal)
+    .use(remarkTargetBlankAll)
     // @ts-ignore - remarkプラグインの型定義の不一致を回避
     .use(remarkLinkTitle)
     .use(html)
