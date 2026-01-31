@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/posts/repository';
-import { PostCard } from '@/components/ui/PostCard';
+// Inline post preview here to keep markup deterministic and avoid
+// hydration mismatches from nested/grouped wrappers.
 import { requireAuth } from '@/lib/auth/session';
 import type { Metadata } from 'next';
 
@@ -30,7 +31,7 @@ export default async function AdminPage() {
             {/* コントラスト: 主要アクションを強調 */}
             <Link
               href="/admin/new"
-              className="inline-flex items-center px-5 py-2.5 bg-black dark:bg-white text-white dark:text-black rounded-lg font-medium hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 text-sm"
+              className="inline-flex items-center px-5 py-2.5 bg-black dark:bg-black text-white rounded-lg font-medium hover:bg-zinc-800 dark:hover:bg-zinc-800 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 text-sm force-white"
             >
               + 新規作成
             </Link>
@@ -46,7 +47,7 @@ export default async function AdminPage() {
             {/* コントラスト: CTAボタンを強調 */}
             <Link
               href="/admin/new"
-              className="inline-flex items-center px-6 py-3 bg-black dark:bg-white text-white dark:text-black rounded-lg font-medium text-base hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              className="inline-flex items-center px-6 py-3 bg-black dark:bg-black text-white rounded-lg font-medium text-base hover:bg-zinc-800 dark:hover:bg-zinc-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 force-white"
             >
               最初の記事を作成
             </Link>
@@ -54,17 +55,40 @@ export default async function AdminPage() {
         ) : (
           <div className="space-y-0">
             {posts.map((post) => (
-              <div
+              <article
                 key={post.slug}
                 className="group border-b border-zinc-200 dark:border-zinc-800 py-8 first:pt-0"
               >
-                {/* 整列: フレックスボックスで整列 */}
                 <div className="flex items-start justify-between gap-6">
-                  {/* 近接: 記事情報をグループ化 */}
                   <div className="flex-1 min-w-0">
-                    <PostCard post={post} />
+                    <Link
+                      href={`/posts/${encodeURIComponent(post.slug)}`}
+                      className="block transition-all duration-200 hover:translate-x-1"
+                    >
+                      <div className="mb-3">
+                        <h2 className="text-xl sm:text-2xl font-bold text-black dark:text-zinc-50 mb-2 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors leading-tight">
+                          {post.title}
+                        </h2>
+                        <time
+                          dateTime={post.date}
+                          className="text-xs font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide"
+                        >
+                          {post.date}
+                        </time>
+                      </div>
+
+                      {post.excerpt && (
+                        <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                          {post.excerpt}
+                        </p>
+                      )}
+
+                      <div className="mt-4 text-sm font-medium text-zinc-700 dark:text-zinc-300 opacity-0 group-hover:opacity-100 transition-opacity">
+                        続きを読む →
+                      </div>
+                    </Link>
                   </div>
-                  {/* 整列: アクションボタンを右揃え */}
+
                   <div className="flex gap-2 flex-shrink-0">
                     <Link
                       href={`/admin/edit/${post.slug}`}
@@ -74,7 +98,7 @@ export default async function AdminPage() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}

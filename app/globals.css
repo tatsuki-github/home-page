@@ -212,6 +212,14 @@ a:hover {
   color: var(--color-white) !important;
 }
 
+/* Utility: force element text to white (useful for buttons/links) */
+.force-white {
+  color: var(--color-white) !important;
+}
+.force-white * {
+  color: var(--color-white) !important;
+}
+
 /* 記事内容内のcode */
 .main__article--contents code {
   background-color: #f5f5f5;
