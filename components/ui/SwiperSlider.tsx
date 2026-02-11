@@ -75,9 +75,7 @@ export function SwiperSlider({ posts }: SwiperSliderProps) {
                 {/* カテゴリバッジ */}
                 {post.category && (
                   <span className="absolute top-0 left-0 bg-[var(--color-mustard)] text-white px-2 py-1 md:py-2 text-xs md:text-sm font-semibold rounded-br z-10">
-                    {post.category === 'race' && '大会情報'}
-                    {post.category === 'stadium' && '競技場情報'}
-                    {post.category === 'training' && '練習場所'}
+                    {post.category === 'training' && 'ランスポット'}
                     {post.category === 'article' && '記事'}
                   </span>
                 )}

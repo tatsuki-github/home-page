@@ -5,34 +5,37 @@ import type { NextRequest } from 'next/server';
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Azure Static Web Appsのヘルスチェック用パスを除外
-  if (pathname.startsWith('/.swa')) {
-    return NextResponse.next();
+  // 除外リスト: ビルド資産、API、認証エンドポイント、ログインページ、SWAヘルスチェック
+  const allowList = [
+    '/.swa',
+    '/_next',
+    '/api',
+    '/static',
+    '/favicon.ico',
+    '/login',
+    '/api/auth',
+    '/images',
+    '/robots.txt',
+    '/sitemap.xml',
+  ];
+
+  for (const prefix of allowList) {
+    if (pathname.startsWith(prefix)) {
+      return NextResponse.next();
+    }
   }
 
-  // 管理画面へのアクセスを保護
-  if (pathname.startsWith('/admin')) {
-    const session = await auth();
-    
-    if (!session) {
-      const loginUrl = new URL('/login', request.url);
-      loginUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(loginUrl);
-    }
+  // ページ全体を保護: セッションがなければログインへリダイレクト
+  const session = await auth();
+  if (!session) {
+    const loginUrl = new URL('/login', request.url);
+    loginUrl.searchParams.set('callbackUrl', pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    /*
-     * 以下のパスをマッチ:
-     * - /admin (管理画面)
-     * - /admin/:path* (管理画面のサブパス)
-     * .swaパスは除外（Azure Static Web Appsのヘルスチェック用）
-     */
-    '/admin/:path*',
-  ],
+  matcher: ['/:path*'],
 };
-

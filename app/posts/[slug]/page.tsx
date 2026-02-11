@@ -48,23 +48,20 @@ export default async function PostPage({ params }: PostPageProps) {
   const nextPost = await getNextPost(decodedSlug, post.category);
 
   const categoryLabels: Record<string, string> = {
-    race: '大会情報',
-    stadium: '競技場情報',
-    training: '練習場所',
+    training: 'ランスポット',
     article: '記事',
   };
-
   return (
     <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 mt-5 mb-0">
       <main className="main w-full">
         <article className="main__article bg-[#f8faf9] mt-5 shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
           {/* タイトルセクション */}
           <div className="main__article--title p-4 md:p-6 lg:p-8">
-            {post.category && (
+            {post.category && (post.category === 'training' || post.category === 'article') && (
               <ul className="flex mb-3">
                 <li className="mr-2">
                   <a
-                    href={`/${post.category === 'training' ? 'trainingpage' : post.category}`}
+                    href={`/${post.category === 'training' ? 'runspot' : post.category}`}
                     className="text-xs md:text-sm px-2 py-2 bg-[#e6bb34] text-[#f8faf9] rounded min-h-[32px] md:min-h-[36px] inline-flex items-center"
                   >
                     {categoryLabels[post.category] || post.category}

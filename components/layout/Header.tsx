@@ -6,9 +6,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 const NAV_ITEMS = [
-  { href: '/race', label: '大会情報' },
-  { href: '/stadium', label: '競技場情報' },
-  { href: '/trainingpage', label: '練習場所' },
+  { href: '/runspot', label: 'ランスポット' },
   { href: '/article', label: '記事' },
 ];
 
@@ -36,7 +34,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-[var(--color-green)] z-10 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
+        className={`fixed top-0 left-0 w-full bg-[var(--color-green)] z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
           isOpen ? 'open' : ''
         }`}
         id="header"
