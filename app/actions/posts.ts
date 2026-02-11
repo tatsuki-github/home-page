@@ -1,12 +1,19 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { savePost, deletePost as deletePostStorage } from '@/lib/posts/storage';
 import { getPostBySlug } from '@/lib/posts/repository';
 import { config } from '@/lib/config';
 import { PostValidationError, PostStorageError } from '@/lib/errors';
 import { PostFormData, PostMetadata } from '@/types/post';
+
+export type ActionResult = {
+  error?: string;
+  success?: boolean;
+  slug?: string;
+  published?: boolean;
+};
 
 function validateSlug(slug: string): void {
   if (!config.validation.slug.pattern.test(slug)) {
@@ -39,15 +46,17 @@ function validateExcerpt(excerpt?: string): void {
 
 // useActionState用のシグネチャ: (prevState, formData) => Promise<{ error?: string }>
 export async function createPost(
-  prevState: { error?: string } | undefined,
+  prevState: ActionResult | null,
   formData: FormData
-): Promise<{ error?: string }> {
+): Promise<ActionResult> {
   try {
     const title = formData.get('title')?.toString() || '';
     const slug = formData.get('slug')?.toString() || '';
     const date = formData.get('date')?.toString() || new Date().toISOString().split('T')[0];
     const excerpt = formData.get('excerpt')?.toString() || '';
     const content = formData.get('content')?.toString() || '';
+    const thumbnail = formData.get('thumbnail')?.toString() || '';
+    const published = formData.get('published')?.toString() === 'true';
 
     validateTitle(title);
     validateSlug(slug);
@@ -62,19 +71,18 @@ export async function createPost(
       slug,
       date,
       excerpt: excerpt || undefined,
+      thumbnail: thumbnail || undefined,
+      published,
     };
 
     await savePost(metadata, content);
+    revalidateTag('posts', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/posts');
     revalidatePath('/admin');
-    redirect(`/posts/${encodeURIComponent(slug)}`);
+    revalidatePath(`/posts/${encodeURIComponent(slug)}`);
+    return { success: true, slug, published: metadata.published };
   } catch (error) {
-    // redirectエラーは再スロー（Next.jsの仕様）
-    if (error && typeof error === 'object' && 'digest' in error) {
-      // Next.jsのredirectエラー
-      throw error;
-    }
     
     if (error instanceof PostValidationError || error instanceof PostStorageError) {
       return { error: error.message };
@@ -94,18 +102,20 @@ export async function createPost(
   }
 }
 
-// useActionState用のシグネチャ: (prevState, formData) => Promise<{ error?: string }>
+// useActionState用のシグネチャ: (prevState, formData) => Promise<ActionResult>
 export async function updatePost(
   originalSlug: string,
-  prevState: { error?: string } | undefined,
+  prevState: ActionResult | null,
   formData: FormData
-): Promise<{ error?: string }> {
+): Promise<ActionResult> {
   try {
     const title = formData.get('title')?.toString() || '';
     const slug = formData.get('slug')?.toString() || '';
     const date = formData.get('date')?.toString() || new Date().toISOString().split('T')[0];
     const excerpt = formData.get('excerpt')?.toString() || '';
     const content = formData.get('content')?.toString() || '';
+    const thumbnail = formData.get('thumbnail')?.toString() || '';
+    const published = formData.get('published')?.toString() === 'true';
 
     validateTitle(title);
     validateSlug(slug);
@@ -120,6 +130,8 @@ export async function updatePost(
       slug,
       date,
       excerpt: excerpt || undefined,
+      thumbnail: thumbnail || undefined,
+      published,
     };
 
     // slugが変更された場合は古いファイルを削除
@@ -128,19 +140,15 @@ export async function updatePost(
     }
 
     await savePost(metadata, content);
+    revalidateTag('posts', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/posts');
     revalidatePath('/admin');
+    revalidatePath(`/admin/edit/${encodeURIComponent(originalSlug)}`);
     revalidatePath(`/posts/${encodeURIComponent(originalSlug)}`);
     revalidatePath(`/posts/${encodeURIComponent(slug)}`);
-    
-    redirect(`/posts/${encodeURIComponent(slug)}`);
+    return { success: true, slug, published: metadata.published };
   } catch (error) {
-    // redirectエラーは再スロー（Next.jsの仕様）
-    if (error && typeof error === 'object' && 'digest' in error) {
-      // Next.jsのredirectエラー
-      throw error;
-    }
     
     if (error instanceof PostValidationError || error instanceof PostStorageError) {
       return { error: error.message };
@@ -170,6 +178,7 @@ export async function deletePostAction(formData: FormData): Promise<void> {
   try {
     validateSlug(slug);
     await deletePostStorage(slug);
+    revalidateTag('posts', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/posts');
     revalidatePath('/admin');

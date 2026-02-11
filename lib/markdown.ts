@@ -57,8 +57,36 @@ function remarkTargetBlankAll() {
 }
 
 export function parseMarkdown(content: string): { metadata: PostMetadata; content: string } {
-  const { data, content: markdownContent } = matter(content);
-  
+  let data: any = {};
+  let markdownContent: string = content;
+
+  try {
+    const parsed = matter(content);
+    data = parsed.data || {};
+    markdownContent = parsed.content || '';
+  } catch (err) {
+    // YAML parse error (malformed frontmatter). Fallback: strip leading frontmatter block if present and continue with defaults.
+    try {
+      const trimmed = content.trimStart();
+      if (trimmed.startsWith('---')) {
+        const parts = trimmed.split(/^---\s*$/m);
+        // parts[0] is empty before first ---, parts[1] is frontmatter, parts[2+] is rest
+        if (parts.length >= 3) {
+          markdownContent = parts.slice(2).join('---').trim();
+        } else {
+          // couldn't split, use whole content as markdown
+          markdownContent = content;
+        }
+      } else {
+        markdownContent = content;
+      }
+    } catch (e) {
+      markdownContent = content;
+    }
+    console.warn('parseMarkdown: failed to parse frontmatter YAML, falling back to defaults.', err);
+    data = {};
+  }
+
   // dateを文字列に変換（gray-matterがDateオブジェクトとして解析する場合があるため）
   let dateString: string;
   if (data.date instanceof Date) {
@@ -71,7 +99,7 @@ export function parseMarkdown(content: string): { metadata: PostMetadata; conten
     // デフォルト値
     dateString = new Date().toISOString().split('T')[0];
   }
-  
+
   const metadata: PostMetadata = {
     title: data.title || '',
     date: dateString,
@@ -81,6 +109,7 @@ export function parseMarkdown(content: string): { metadata: PostMetadata; conten
     tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : undefined,
     thumbnail: data.thumbnail || undefined,
     hasAsukiSticker: data.hasAsukiSticker || false,
+    published: data.published !== undefined ? Boolean(data.published) : undefined,
   };
 
   return {
@@ -107,8 +136,17 @@ export async function markdownToHtml(markdown: string): Promise<string> {
 export function createMarkdownContent(metadata: PostMetadata, content: string): string {
   // YAMLの値をエスケープ（改行や特殊文字を処理）
   const escapeYamlValue = (value: string): string => {
-    // 改行、コロン、引用符が含まれる場合は引用符で囲む
-    if (value.includes('\n') || value.includes(':') || value.includes('"') || value.includes("'")) {
+    // 改行、コロン、引用符、角括弧などYAMLで特別扱いされる文字が含まれる場合は引用符で囲む
+    if (
+      value.includes('\n') ||
+      value.includes(':') ||
+      value.includes('"') ||
+      value.includes("'") ||
+      value.includes('[') ||
+      value.includes(']') ||
+      value.includes('{') ||
+      value.includes('}')
+    ) {
       return `"${value.replace(/"/g, '\\"')}"`;
     }
     return value;
@@ -123,13 +161,14 @@ export function createMarkdownContent(metadata: PostMetadata, content: string): 
     : '';
   const thumbnail = metadata.thumbnail ? `thumbnail: ${metadata.thumbnail}` : '';
   const hasAsukiSticker = metadata.hasAsukiSticker ? `hasAsukiSticker: true` : '';
+  const publishedLine = metadata.published !== undefined ? `published: ${metadata.published}` : '';
 
   const frontmatter = `---
 title: ${title}
 date: ${metadata.date}
 ${excerpt ? `excerpt: ${excerpt}` : ''}
 slug: ${metadata.slug}
-${category ? `${category}\n` : ''}${tags ? `${tags}\n` : ''}${thumbnail ? `${thumbnail}\n` : ''}${hasAsukiSticker ? `${hasAsukiSticker}\n` : ''}---
+${category ? `${category}\n` : ''}${tags ? `${tags}\n` : ''}${thumbnail ? `${thumbnail}\n` : ''}${hasAsukiSticker ? `${hasAsukiSticker}\n` : ''}${publishedLine ? `${publishedLine}\n` : ''}---
 
 ${content}`;
 

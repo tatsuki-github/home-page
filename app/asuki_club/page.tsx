@@ -1,4 +1,4 @@
-import { getAllPosts } from '@/lib/posts/repository';
+import { getAllPublishedPosts } from '@/lib/posts/repository';
 import { PostCardCategory } from '@/components/ui/PostCardCategory';
 import { Pagination } from '@/components/ui/Pagination';
 import type { Metadata } from 'next';
@@ -17,7 +17,7 @@ export default async function AsukiClubPage({ searchParams }: AsukiClubPageProps
   const currentPage = Number(params.page) || 1;
   const postsPerPage = 9;
   
-  const allPosts = await getAllPosts();
+  const allPosts = await getAllPublishedPosts();
   // articleカテゴリ、asuki_clubタグの記事をフィルタリング
   const filteredPosts = allPosts.filter(
     post => post.category === 'article' && post.tags?.includes('asuki_club')

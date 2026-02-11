@@ -39,6 +39,7 @@
 
 html {
   font-size: 16px;
+  color-scheme: light;
 }
 
 body {
@@ -354,3 +355,287 @@ a:hover {
     padding: 0 2rem; /* デスクトップ: 32px */
   }
 }
+
+/* Force light theme colors even when system is in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root, html {
+    color-scheme: light;
+    --background: #f8faf9;
+    --foreground: #423f36;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-white: #f8faf9;
+    --color-darkgray: #423f36;
+    --color-darkgray-darker: #2a2720;
+    --color-gray: #a09fa0;
+    --color-green: #69ad89;
+    --color-mintgreen: #c6d8cf;
+    --color-mustard: #e6bb34;
+  }
+
+  body {
+    background-color: var(--color-white) !important;
+    color: var(--color-darkgray) !important;
+  }
+
+  /* Prevent automatic dark-mode image/filter adjustments */
+  img, svg, video {
+    filter: none !important;
+    background-color: transparent !important;
+  }
+}
+
+/* ============================================================
+   Note-style Editor
+   ============================================================ */
+
+.note-editor-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+  color: #1a1a1a;
+}
+
+.note-editor-textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+
+.note-editor-textarea:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Override any global h2/h3 styles inside the editor */
+.note-editor-root h2,
+.note-editor-root h3 {
+  text-align: left;
+  font-size: inherit;
+  margin: 0;
+  line-height: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* Scrollbar styling for the editor */
+.note-editor-root ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.note-editor-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.note-editor-root ::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 3px;
+}
+
+.note-editor-root ::-webkit-scrollbar-thumb:hover {
+  background: #ccc;
+}
+
+/* ============================================================
+   TipTap Rich Editor (WYSIWYG)
+   ============================================================ */
+
+/* Main editor area */
+.note-rich-editor {
+  outline: none;
+  min-height: 50vh;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #333;
+}
+
+.note-rich-editor:focus {
+  outline: none;
+}
+
+/* Placeholder */
+.note-placeholder::before {
+  content: attr(data-placeholder);
+  color: #d1d5db;
+  pointer-events: none;
+  position: absolute;
+  height: 0;
+  float: left;
+}
+
+/* Headings */
+.note-rich-editor h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 2em 0 0.6em;
+  color: #1a1a1a;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #eee;
+}
+
+.note-rich-editor h2:first-child {
+  margin-top: 0;
+}
+
+.note-rich-editor h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.6em 0 0.5em;
+  color: #1a1a1a;
+}
+
+.note-rich-editor h3:first-child {
+  margin-top: 0;
+}
+
+/* Paragraphs */
+.note-rich-editor p {
+  margin: 0 0 0.8em;
+  line-height: 1.9;
+}
+
+/* Bold & Strike */
+.note-rich-editor strong {
+  font-weight: 700;
+}
+
+.note-rich-editor s {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* Links */
+.note-rich-editor a,
+.note-rich-editor .note-link {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.note-rich-editor a:hover {
+  color: #2563eb;
+}
+
+/* Images */
+.note-rich-editor .note-image,
+.note-rich-editor img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  border-radius: 8px;
+}
+
+/* Blockquote */
+.note-rich-editor .note-blockquote,
+.note-rich-editor blockquote {
+  border-left: 3px solid #d1d5db;
+  padding: 0.4em 0 0.4em 1.2em;
+  margin: 1.2em 0;
+  color: #666;
+  font-style: normal;
+}
+
+.note-rich-editor blockquote p {
+  margin: 0;
+}
+
+/* Lists */
+.note-rich-editor .note-bullet-list,
+.note-rich-editor ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin: 0.8em 0;
+}
+
+.note-rich-editor .note-ordered-list,
+.note-rich-editor ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+  margin: 0.8em 0;
+}
+
+.note-rich-editor li {
+  margin: 0.2em 0;
+  line-height: 1.8;
+}
+
+.note-rich-editor li p {
+  margin: 0;
+}
+
+/* Code (inline) */
+.note-rich-editor code {
+  background: #f3f4f6;
+  border-radius: 3px;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  color: #e11d48;
+}
+
+/* Code block */
+.note-rich-editor .note-code-block,
+.note-rich-editor pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 8px;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note-rich-editor pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* Horizontal rule */
+.note-rich-editor hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 2em 0;
+}
+
+/* Tables (GFM) */
+.note-rich-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+}
+
+.note-rich-editor th,
+.note-rich-editor td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+
+.note-rich-editor th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+/* Selection highlight */
+.note-rich-editor ::selection {
+  background: #bfdbfe;
+}
+

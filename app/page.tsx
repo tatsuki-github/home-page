@@ -1,4 +1,4 @@
-import { getAllPosts } from '@/lib/posts/repository';
+import { getAllPublishedPosts } from '@/lib/posts/repository';
 import { Loading } from '@/components/layout/Loading';
 import { SwiperSlider } from '@/components/ui/SwiperSlider';
 import { CategoryCard } from '@/components/ui/CategoryCard';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const allPosts = await getAllPosts();
+  const allPosts = await getAllPublishedPosts();
   // 最新6件の記事を取得
   const newsPosts = allPosts.slice(0, 6);
 
