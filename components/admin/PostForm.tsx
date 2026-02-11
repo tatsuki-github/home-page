@@ -4,6 +4,7 @@ import React, { useActionState, useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { PostFormData } from '@/types/post';
 import { createPost, updatePost } from '@/app/actions/posts';
+import type { ActionResult } from '@/app/actions/posts';
 import { FormField } from '@/components/ui/FormField';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { Button } from '@/components/ui/Button';
@@ -28,22 +29,22 @@ export function PostForm({ initialData, originalSlug }: PostFormProps) {
 
   // useActionState用にアクション関数をラップ
   const createAction = async (
-    prevState: { error?: string } | undefined,
+    prevState: ActionResult | null,
     formData: FormData
-  ) => {
+  ): Promise<ActionResult> => {
     return createPost(prevState, formData);
   };
 
   const updateAction = async (
-    prevState: { error?: string } | undefined,
+    prevState: ActionResult | null,
     formData: FormData
-  ) => {
+  ): Promise<ActionResult> => {
     return updatePost(originalSlug!, prevState, formData);
   };
 
   const action = isEdit ? updateAction : createAction;
 
-  const [state, formAction, isPending] = useActionState(action, undefined);
+  const [state, formAction, isPending] = useActionState<ActionResult | null, FormData>(action, null);
 
   // 画像ペースト機能を設定
   useEffect(() => {

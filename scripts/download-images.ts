@@ -27,16 +27,33 @@ function extractImageUrlsFromMarkdown(content: string): string[] {
   const urls: string[] = [];
   
   // thumbnailフィールドから抽出
-  const thumbnailMatch = content.match(/^thumbnail:\s*["']?(https?:\/\/fabpro\.jp\/wp-content\/uploads\/[^"'\s]+)["']?/m);
+  // thumbnail フィールド（任意の外部URL）を抽出
+  const thumbnailMatch = content.match(/^thumbnail:\s*["']?(https?:\/\/[^"'\s]+)["']?/m);
   if (thumbnailMatch) {
     urls.push(thumbnailMatch[1]);
   }
-  
-  // Markdown画像記法から抽出: ![](url) または ![alt](url)
-  const markdownImageRegex = /!\[.*?\]\((https?:\/\/fabpro\.jp\/wp-content\/uploads\/[^)]+)\)/g;
+
+  // Markdown画像記法から抽出: ![](url) または ![alt](url) - 任意のホストを許可
+  const markdownImageRegex = /!\[.*?\]\((https?:\/\/[^)]+)\)/g;
   let match;
   while ((match = markdownImageRegex.exec(content)) !== null) {
     urls.push(match[1]);
+  }
+
+  // HTMLの<img>タグからsrcを抽出
+  const htmlImgRegex = /<img[^>]+src=["'](https?:\/\/[^"']+)["']/g;
+  while ((match = htmlImgRegex.exec(content)) !== null) {
+    urls.push(match[1]);
+  }
+
+  // 行単位で裸のURLが書かれているケースも拾う（例: http://fabpro.jp/...）
+  const urlLineRegex = /^(https?:\/\/[^\s)]+)/gm;
+  while ((match = urlLineRegex.exec(content)) !== null) {
+    const u = match[1];
+    // 画像らしいURLか、wp-uploadsやblobストレージを含むURLのみ追加
+    if (/\.(jpe?g|png|gif|webp|svg)(\?.*)?$/i.test(u) || u.includes('/wp-content/uploads/') || u.includes('blob.core.windows.net')) {
+      urls.push(u);
+    }
   }
   
   return urls;

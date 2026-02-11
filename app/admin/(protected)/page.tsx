@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { getAllPosts } from '@/lib/posts/repository';
+import { getAllPostsFresh } from '@/lib/posts/repository';
 // Inline post preview here to keep markup deterministic and avoid
 // hydration mismatches from nested/grouped wrappers.
 import { requireAuth } from '@/lib/auth/session';
 import type { Metadata } from 'next';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: '管理画面',
@@ -14,7 +16,7 @@ export default async function AdminPage() {
   // セッション確認（未認証の場合は自動リダイレクト）
   await requireAuth();
   
-  const posts = await getAllPosts();
+  const posts = await getAllPostsFresh();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-black dark:to-zinc-950 font-sans">
@@ -54,52 +56,69 @@ export default async function AdminPage() {
           </div>
         ) : (
           <div className="space-y-0">
-            {posts.map((post) => (
-              <article
-                key={post.slug}
-                className="group border-b border-zinc-200 dark:border-zinc-800 py-8 first:pt-0"
-              >
-                <div className="flex items-start justify-between gap-6">
-                  <div className="flex-1 min-w-0">
-                    <Link
-                      href={`/posts/${encodeURIComponent(post.slug)}`}
-                      className="block transition-all duration-200 hover:translate-x-1"
-                    >
-                      <div className="mb-3">
-                        <h2 className="text-xl sm:text-2xl font-bold text-black dark:text-zinc-50 mb-2 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors leading-tight">
-                          {post.title}
-                        </h2>
-                        <time
-                          dateTime={post.date}
-                          className="text-xs font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide"
-                        >
-                          {post.date}
-                        </time>
-                      </div>
+            {posts.map((post) => {
+              const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
+              return (
+                <article
+                  key={post.slug}
+                  className="group border-b border-zinc-200 dark:border-zinc-800 py-8 first:pt-0"
+                >
+                  <div className="flex items-start justify-between gap-6">
+                    <div className="flex-1 min-w-0">
+                      <Link
+                        href={`/posts/${encodeURIComponent(post.slug)}`}
+                        className="block transition-all duration-200 hover:translate-x-1"
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="w-[140px] h-[80px] rounded-md overflow-hidden flex-shrink-0">
+                            <div
+                              className="w-full h-full bg-cover bg-center"
+                              style={{ backgroundImage: `url(${thumbnail})` }}
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <h2 className="text-lg font-bold text-black dark:text-zinc-50 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors leading-tight">
+                                {post.title}
+                              </h2>
+                              {post.published === false ? (
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-200 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                                  下書き
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300 whitespace-nowrap">
+                                  公開
+                                </span>
+                              )}
+                            </div>
+                            <time
+                              dateTime={post.date}
+                              className="text-xs font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide"
+                            >
+                              {post.date}
+                            </time>
+                            {post.excerpt && (
+                              <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-2">
+                                {post.excerpt}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
 
-                      {post.excerpt && (
-                        <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                          {post.excerpt}
-                        </p>
-                      )}
-
-                      <div className="mt-4 text-sm font-medium text-zinc-700 dark:text-zinc-300 opacity-0 group-hover:opacity-100 transition-opacity">
-                        続きを読む →
-                      </div>
-                    </Link>
+                    <div className="flex gap-2 flex-shrink-0">
+                      <Link
+                        href={`/admin/edit/${post.slug}`}
+                        className="px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg font-medium text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-200 opacity-0 group-hover:opacity-100"
+                      >
+                        編集
+                      </Link>
+                    </div>
                   </div>
-
-                  <div className="flex gap-2 flex-shrink-0">
-                    <Link
-                      href={`/admin/edit/${post.slug}`}
-                      className="px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg font-medium text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all duration-200 opacity-0 group-hover:opacity-100"
-                    >
-                      編集
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
       </main>

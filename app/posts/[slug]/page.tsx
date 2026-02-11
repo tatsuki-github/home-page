@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getPostBySlug, getAllPosts, getPreviousPost, getNextPost } from '@/lib/posts/repository';
+import { getPostBySlug, getAllPublishedPosts, getPreviousPost, getNextPost } from '@/lib/posts/repository';
 import type { Metadata } from 'next';
 
 interface PostPageProps {
@@ -9,7 +9,7 @@ interface PostPageProps {
 }
 
 export async function generateStaticParams() {
-  const posts = await getAllPosts();
+  const posts = await getAllPublishedPosts();
   return posts.map((post) => ({
     slug: encodeURIComponent(String(post.slug)),
   }));

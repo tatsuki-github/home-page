@@ -9,6 +9,7 @@ export interface PostMetadata {
   tags?: string[];
   thumbnail?: string;
   hasAsukiSticker?: boolean;
+  published?: boolean;
 }
 
 export interface Post extends PostMetadata {
@@ -26,6 +27,7 @@ export interface PostFormData {
   tags?: string[];
   thumbnail?: string;
   hasAsukiSticker?: boolean;
+  published?: boolean;
 }
 
 export interface SearchFilters {
