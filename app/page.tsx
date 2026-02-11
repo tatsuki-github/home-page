@@ -42,19 +42,9 @@ export default async function Home() {
           <h2 className="main__title arial text-center text-3xl sm:text-4xl md:text-5xl lg:text-[48px] mb-8 md:mb-12 lg:mb-16">CONTENTS</h2>
           <section className="main__contents w-full flex flex-wrap justify-between gap-4 md:gap-6">
             <CategoryCard
-              href="/race"
-              image="https://fukuokarunning.blob.core.windows.net/images/race.webp"
-              alt="大会情報"
-            />
-            <CategoryCard
-              href="/stadium"
-              image="https://fukuokarunning.blob.core.windows.net/images/field_info.webp"
-              alt="競技場情報"
-            />
-            <CategoryCard
-              href="/trainingpage"
+              href="/runspot"
               image="https://fukuokarunning.blob.core.windows.net/images/practice_place.webp"
-              alt="練習場所"
+              alt="ランスポット・競技場情報"
             />
             <CategoryCard
               href="/article"

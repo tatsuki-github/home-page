@@ -35,7 +35,7 @@ export function SearchForm({ category, tags }: SearchFormProps) {
     if (selectedTags02.length > 0) {
       params.set('check02', selectedTags02.join(','));
     }
-    router.push(`/${category === 'training' ? 'trainingpage' : category}?${params.toString()}`);
+    router.push(`/${category === 'training' ? 'runspot' : category}?${params.toString()}`);
   };
 
   const handleTagChange01 = (tag: string) => {

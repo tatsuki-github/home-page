@@ -8,12 +8,13 @@ export function Footer() {
           <ul className="flex justify-center gap-3 md:gap-4">
             <li>
               <Link
-                href="https://twitter.com/FABproject"
+                href="https://x.com/FABproject"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="X (formerly Twitter)"
                 className="text-white font-bold hover:text-[var(--color-darkgray)] transition-colors inline-flex items-center justify-center w-11 h-11 md:w-12 md:h-12 min-w-[44px] min-h-[44px]"
               >
-                <i className="fab fa-twitter text-2xl md:text-[40px] text-white" />
+                <span className="text-2xl md:text-[40px] text-white font-bold">X</span>
               </Link>
             </li>
             <li>
