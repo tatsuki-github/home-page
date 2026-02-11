@@ -7,6 +7,18 @@ import { visit } from 'unist-util-visit';
 import type { Root, Link, Image } from 'mdast';
 import { Post, PostMetadata } from '@/types/post';
 
+function normalizeImageUrlsInContent(markdown: string): string {
+  let result = markdown;
+
+  // Convert bare image URLs into markdown image syntax
+  result = result.replace(
+    /^(https?:\/\/[^\s]+\.(?:png|jpe?g|gif|webp|svg))(\s*)$/gim,
+    '![]($1)$2'
+  );
+
+  return result;
+}
+
 // カスタムremarkプラグイン: リンクと画像にタイトル属性を追加
 function remarkLinkTitle() {
   return function transformer(tree: Root) {
@@ -114,7 +126,7 @@ export function parseMarkdown(content: string): { metadata: PostMetadata; conten
 
   return {
     metadata,
-    content: markdownContent.trim(),
+    content: normalizeImageUrlsInContent(markdownContent.trim()),
   };
 }
 
