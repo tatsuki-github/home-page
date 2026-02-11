@@ -1,71 +1,62 @@
 import { NextAuthConfig } from 'next-auth';
-import Credentials from 'next-auth/providers/credentials';
-import bcrypt from 'bcryptjs';
+import Google from 'next-auth/providers/google';
 
 export const authConfig: NextAuthConfig = {
   providers: [
-    Credentials({
-      name: 'Credentials',
-      credentials: {
-        email: { label: 'Email', type: 'email' },
-        password: { label: 'Password', type: 'password' },
-      },
-      async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
-          return null;
-        }
-
-        // 許可されたメールアドレスのリストを取得
-        const adminEmailsEnv = process.env.ADMIN_EMAILS || 'admin@example.com';
-        const adminEmails = adminEmailsEnv
-          .split(',')
-          .map(email => email.trim())
-          .filter(email => email.length > 0)
-          .map(email => email.toLowerCase());
-
-        const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-        const hashedPassword = process.env.ADMIN_PASSWORD_HASH;
-
-        // メールアドレスの確認（大文字小文字を区別しない）
-        const inputEmail = (credentials.email as string).toLowerCase();
-        if (!adminEmails.includes(inputEmail)) {
-          return null;
-        }
-
-        // パスワードの確認
-        let isValid = false;
-        if (hashedPassword) {
-          // ハッシュ化されたパスワードと比較
-          isValid = await bcrypt.compare(credentials.password as string, hashedPassword);
-        } else {
-          // プレーンテキストのパスワードと比較（開発用）
-          isValid = credentials.password === adminPassword;
-        }
-
-        if (!isValid) {
-          return null;
-        }
-
-        return {
-          id: '1',
-          email: credentials.email as string,
-        };
-      },
+    Google({
+      clientId: process.env.GOOGLE_CLIENT_ID || '',
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
     }),
   ],
   pages: {
     signIn: '/login',
   },
   callbacks: {
+    // OAuth サインイン時に許可されたメールのみログインを許可する
+    async signIn({ user, account, profile }) {
+      const adminEmailsEnv = process.env.ADMIN_EMAILS || 'admin@example.com';
+      const adminEmails = adminEmailsEnv
+        .split(',')
+        .map(email => email.trim())
+        .filter(email => email.length > 0)
+        .map(email => email.toLowerCase());
+
+      const email = (profile?.email || user?.email || '').toString().toLowerCase();
+      if (!email) return false;
+      return adminEmails.includes(email);
+    },
+    async jwt({ token, user }) {
+      if (user?.email) token.email = user.email;
+      return token;
+    },
+    async session({ session, token }) {
+      if (token?.email) session.user = { ...(session.user || {}), email: token.email } as any;
+      return session;
+    },
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isOnAdmin = nextUrl.pathname.startsWith('/admin');
-      
-      if (isOnAdmin) {
-        if (isLoggedIn) return true;
-        return false; // 未認証ユーザーはリダイレクト
+      const pathname = nextUrl.pathname;
+
+      // サイト保護の例外パス（ログインページや静的資産など）
+      const allowList = [
+        '/.swa',
+        '/_next',
+        '/api',
+        '/static',
+        '/favicon.ico',
+        '/login',
+        '/api/auth',
+        '/images',
+        '/robots.txt',
+        '/sitemap.xml',
+      ];
+
+      for (const prefix of allowList) {
+        if (pathname.startsWith(prefix)) return true;
       }
-      return true;
+
+      // それ以外はログインが必要
+      return isLoggedIn;
     },
   },
   session: {
