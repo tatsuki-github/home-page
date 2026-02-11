@@ -7,7 +7,7 @@ import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
 import TextAlign from '@tiptap/extension-text-align';
-import { useEffect, useImperativeHandle, forwardRef, useCallback } from 'react';
+import { useEffect, useImperativeHandle, forwardRef, useCallback, useRef } from 'react';
 
 // ============================================================
 // Public API
@@ -37,35 +37,46 @@ interface RichEditorProps {
 
 export const RichEditor = forwardRef<RichEditorRef, RichEditorProps>(
   ({ initialContent = '', placeholder = '最近、調子はどうですか？', onChange, onCharCountChange, className }, ref) => {
+    // Build extensions and dedupe by name to avoid duplicate-extension warnings
+    const rawExtensions = [
+      StarterKit.configure({
+        heading: { levels: [2, 3] },
+        codeBlock: { HTMLAttributes: { class: 'note-code-block' } },
+        blockquote: { HTMLAttributes: { class: 'note-blockquote' } },
+        horizontalRule: {},
+        bulletList: { HTMLAttributes: { class: 'note-bullet-list' } },
+        orderedList: { HTMLAttributes: { class: 'note-ordered-list' } },
+      }),
+      Image.configure({
+        inline: false,
+        HTMLAttributes: { class: 'note-image' },
+      }),
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: { class: 'note-link', target: '_blank', rel: 'noopener noreferrer' },
+      }),
+      Underline,
+      TextAlign.configure({
+        types: ['heading', 'paragraph'],
+      }),
+      Placeholder.configure({
+        placeholder,
+        emptyNodeClass: 'note-placeholder',
+      }),
+    ];
+
+    const seen = new Set<string>();
+    const extensions = rawExtensions.filter((ext: any) => {
+      const name = (ext && (ext as any).name) || (ext && (ext as any).options && (ext as any).options.name) || String(ext);
+      if (seen.has(name)) return false;
+      seen.add(name);
+      return true;
+    });
+
     const editor = useEditor({
       immediatelyRender: false,
-      extensions: [
-        StarterKit.configure({
-          heading: { levels: [2, 3] },
-          codeBlock: { HTMLAttributes: { class: 'note-code-block' } },
-          blockquote: { HTMLAttributes: { class: 'note-blockquote' } },
-          horizontalRule: {},
-          bulletList: { HTMLAttributes: { class: 'note-bullet-list' } },
-          orderedList: { HTMLAttributes: { class: 'note-ordered-list' } },
-        }),
-        Image.configure({
-          inline: false,
-          HTMLAttributes: { class: 'note-image' },
-        }),
-        Link.configure({
-          openOnClick: false,
-          HTMLAttributes: { class: 'note-link', target: '_blank', rel: 'noopener noreferrer' },
-        }),
-        Underline,
-        TextAlign.configure({
-          types: ['heading', 'paragraph'],
-        }),
-        Placeholder.configure({
-          placeholder,
-          emptyNodeClass: 'note-placeholder',
-        }),
-      ],
-      content: initialContent,
+      extensions,
+      content: '',
       editorProps: {
         attributes: {
           class: `note-rich-editor ${className || ''}`,
@@ -120,11 +131,121 @@ export const RichEditor = forwardRef<RichEditorRef, RichEditorProps>(
           return false;
         },
       },
+      onCreate: ({ editor: e }) => {
+        // Editor created
+      },
       onUpdate: ({ editor: e }) => {
         onChange?.(e.getHTML());
         onCharCountChange?.(e.state.doc.textContent.length);
       },
     });
+
+    // Set initial content once after the editor instance is ready.
+    const hasSetInitialRef = useRef(false);
+    useEffect(() => {
+      if (!editor || !initialContent || hasSetInitialRef.current) return;
+      hasSetInitialRef.current = true;
+
+      const applyChunkedContent = () => {
+        try {
+          // Parse HTML into top-level nodes to insert them in chunks
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(initialContent, 'text/html');
+          const nodes = Array.from(doc.body.childNodes);
+
+          if (nodes.length === 0) {
+            editor.commands.setContent(initialContent, { emitUpdate: false });
+            onChange?.(editor.getHTML());
+            onCharCountChange?.(editor.state.doc.textContent.length);
+            return;
+          }
+
+          // Insert the first node with setContent to establish document structure
+          const first = nodes[0];
+          const firstHtml = (first as any).outerHTML || first.textContent || '';
+          editor.commands.setContent(firstHtml, { emitUpdate: false });
+
+          // Insert remaining nodes in small batches using requestIdleCallback when available
+          const remaining = nodes.slice(1);
+          const batchSize = 1; // number of nodes per batch; keep small to avoid blocking
+          let index = 0;
+
+          const processBatch = () => {
+            try {
+              const end = Math.min(index + batchSize, remaining.length);
+              for (; index < end; index++) {
+                const n = remaining[index];
+                const html = (n as any).outerHTML || n.textContent || '';
+                editor.chain().focus().insertContent(html).run();
+              }
+
+              if (index < remaining.length) {
+                if (typeof (window as any).requestIdleCallback === 'function') {
+                  (window as any).requestIdleCallback(processBatch, { timeout: 1000 });
+                } else {
+                  setTimeout(processBatch, 50);
+                }
+              } else {
+                // All chunks inserted — trigger update callbacks
+                onChange?.(editor.getHTML());
+                onCharCountChange?.(editor.state.doc.textContent.length);
+              }
+            } catch (err) {
+              console.warn('RichEditor: failed to insert chunk batch', err);
+              // Fallback: try to set full content
+              try {
+                editor.commands.setContent(initialContent, { emitUpdate: false });
+                onChange?.(editor.getHTML());
+                onCharCountChange?.(editor.state.doc.textContent.length);
+              } catch (e) {}
+            }
+          };
+
+          // Schedule initial batch during idle time, but wait until the page has finished loading
+          const scheduleProcess = () => {
+            if (document.readyState !== 'complete') {
+              window.addEventListener(
+                'load',
+                () => {
+                  if (typeof (window as any).requestIdleCallback === 'function') {
+                    (window as any).requestIdleCallback(processBatch, { timeout: 2000 });
+                  } else {
+                    setTimeout(processBatch, 300);
+                  }
+                },
+                { once: true }
+              );
+            } else {
+              if (typeof (window as any).requestIdleCallback === 'function') {
+                (window as any).requestIdleCallback(processBatch, { timeout: 2000 });
+              } else {
+                setTimeout(processBatch, 300);
+              }
+            }
+          };
+
+          scheduleProcess();
+        } catch (err) {
+          // Fallback to single setContent if parsing fails
+          try {
+            editor.commands.setContent(initialContent, { emitUpdate: false });
+            onChange?.(editor.getHTML());
+            onCharCountChange?.(editor.state.doc.textContent.length);
+          } catch (e) {
+            console.warn('RichEditor: failed to set initial content', e);
+          }
+        }
+      };
+
+      // Schedule insertion in idle time if available, otherwise next tick
+      if (typeof (window as any).requestIdleCallback === 'function') {
+        (window as any).requestIdleCallback(() => applyChunkedContent(), { timeout: 2000 });
+      } else {
+        setTimeout(() => applyChunkedContent(), 0);
+      }
+
+      return undefined;
+    }, [editor, initialContent]);
 
     // Image upload helper
     const handleImageUpload = useCallback(
