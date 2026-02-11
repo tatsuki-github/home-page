@@ -32,23 +32,7 @@ export default async function Home() {
             </div>
           )}
           
-          {/* 競技場空き情報 */}
-          <div className="stadiumVacancyInfo my-12 md:my-16 lg:my-20 text-center">
-            <Link
-              href="https://drive.google.com/file/d/12Z-pHHT5F_RIzIsw9EcxbKIDocdTXwoO/view?usp=share_link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Image
-                src="https://fukuokarunning.blob.core.windows.net/images/stadiumVacancyInfo.jpg"
-                alt="競技場空き情報"
-                width={800}
-                height={400}
-                className="w-full h-auto max-w-full"
-                sizes="(max-width: 768px) 100vw, 800px"
-              />
-            </Link>
-          </div>
+          {/* 競技場空き情報：非表示 */}
         </div>
       </main>
 
