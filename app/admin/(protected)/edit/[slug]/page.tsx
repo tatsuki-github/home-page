@@ -52,8 +52,9 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     published: post.published,
   };
 
-  // Convert markdown to HTML for the WYSIWYG editor
-  const initialHtml = await markdownToHtml(post.content);
+  // Convert markdown to HTML for the WYSIWYG editor.
+  // Prefer precomputed HTML from the repository if available to avoid double-processing.
+  const initialHtml = post.htmlContent || (post.content ? await markdownToHtml(post.content) : '');
 
   return <NoteStyleEditor initialData={formData} initialHtml={initialHtml} originalSlug={slug} />;
 }

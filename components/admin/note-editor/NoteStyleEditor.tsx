@@ -389,6 +389,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const [uploadStatus, setUploadStatus] = useState('');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [charCount, setCharCount] = useState(0);
+  // editor initial HTML is passed directly to the editor
 
   // Platform detection for displaying shortcuts
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|MacIntel/.test(navigator.platform || '');
@@ -708,6 +709,12 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 <div className="absolute right-4 sm:right-0 top-8 sm:top-12">
                   <span className="text-[12px] text-gray-400">{charCount} 文字</span>
                 </div>
+
+                {/* initialHtml info removed (debug) */}
+
+                {/* Editor content loads immediately */}
+
+                {/* debug dump removed */}
 
                 {/* Cover image area */}
                 <div className="mb-8">
