@@ -6,6 +6,14 @@ export const authConfig: NextAuthConfig = {
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID || '',
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+      authorization: {
+        params: {
+          // Google の認証ページ表示言語を日本語に指定
+          hl: 'ja',
+          // OpenID の ui_locales も念のため指定
+          ui_locales: 'ja',
+        },
+      },
     }),
   ],
   pages: {
