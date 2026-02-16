@@ -6,6 +6,7 @@ import { savePost, deletePost as deletePostStorage } from '@/lib/posts/storage';
 import { getPostBySlug } from '@/lib/posts/repository';
 import { config } from '@/lib/config';
 import { PostValidationError, PostStorageError } from '@/lib/errors';
+import { markdownToHtml } from '@/lib/markdown';
 import { PostFormData, PostMetadata } from '@/types/post';
 
 export type ActionResult = {
@@ -75,7 +76,10 @@ export async function createPost(
       published,
     };
 
-    await savePost(metadata, content);
+    // Generate HTML from markdown content
+    const htmlContent = content ? await markdownToHtml(content) : '';
+
+    await savePost(metadata, content, htmlContent);
     revalidateTag('posts', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/posts');
@@ -139,7 +143,10 @@ export async function updatePost(
       await deletePostStorage(originalSlug);
     }
 
-    await savePost(metadata, content);
+    // Generate HTML from markdown content
+    const htmlContent = content ? await markdownToHtml(content) : '';
+
+    await savePost(metadata, content, htmlContent);
     revalidateTag('posts', { expire: 0 });
     revalidatePath('/');
     revalidatePath('/posts');
