@@ -8,8 +8,7 @@ import { createPost, updatePost, deletePostAction } from '@/app/actions/posts';
 import type { ActionResult } from '@/app/actions/posts';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { ImagePicker } from '@/components/admin/ImagePicker';
-import { RichEditor, RichEditorRef } from './RichEditor';
-import { htmlToMarkdown } from './htmlToMarkdown';
+import { markdownToHtml } from '@/lib/markdown';
 
 // ============================================================
 // Icon Components
@@ -369,8 +368,8 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const isEdit = !!initialData && !!originalSlug;
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
-  const editorRef = useRef<RichEditorRef>(null);
   const titleRef = useRef<HTMLTextAreaElement>(null);
+  const markdownTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   // State
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -379,8 +378,10 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerMode, setPickerMode] = useState<'cover' | 'content'>('content'); // track picker usage mode
   const [showAddMenu, setShowAddMenu] = useState(false);
+  const [editorTab, setEditorTab] = useState<'markdown' | 'html'>('markdown'); // New: tab state
   const [title, setTitle] = useState(initialData?.title || '');
   const [markdownContent, setMarkdownContent] = useState(initialData?.content || '');
+  const [htmlPreview, setHtmlPreview] = useState(''); // New: HTML preview
   const [slug, setSlug] = useState(initialData?.slug || `draft-${Date.now()}`);
   const [date, setDate] = useState(initialData?.date || new Date().toISOString().split('T')[0]);
   const [excerpt, setExcerpt] = useState(initialData?.excerpt || '');
@@ -389,7 +390,6 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const [uploadStatus, setUploadStatus] = useState('');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [charCount, setCharCount] = useState(0);
-  // editor initial HTML is passed directly to the editor
 
   // Platform detection for displaying shortcuts
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|MacIntel/.test(navigator.platform || '');
@@ -408,11 +408,19 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const action = isEdit ? updateAction : createAction;
   const [state, formAction, isPending] = useActionState<ActionResult | null, FormData>(action, null);
 
-  // Convert HTML → Markdown whenever the TipTap content changes
-  const handleEditorChange = useCallback((html: string) => {
-    const md = htmlToMarkdown(html);
-    setMarkdownContent(md);
-  }, []);
+  // Update character count when markdown content changes
+  useEffect(() => {
+    setCharCount(markdownContent.length);
+  }, [markdownContent]);
+
+  // Update HTML preview when switching to HTML tab
+  useEffect(() => {
+    if (editorTab === 'html') {
+      markdownToHtml(markdownContent).then(html => {
+        setHtmlPreview(html);
+      });
+    }
+  }, [editorTab, markdownContent]);
 
   // Auto-resize title textarea
   const autoResizeTitle = useCallback(() => {
@@ -422,9 +430,21 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     el.style.height = `${el.scrollHeight}px`;
   }, []);
 
+  // Auto-resize markdown textarea
+  const autoResizeMarkdown = useCallback(() => {
+    const el = markdownTextareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }, []);
+
   useEffect(() => {
     autoResizeTitle();
   }, [title, autoResizeTitle]);
+
+  useEffect(() => {
+    autoResizeMarkdown();
+  }, [markdownContent, autoResizeMarkdown]);
 
   // Global keyboard shortcut: ⌘+S to save
   useEffect(() => {
@@ -446,57 +466,78 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     return () => document.removeEventListener('click', handleClick);
   }, [showAddMenu]);
 
-  // Handle toolbar/sidebar actions using the TipTap editor
+  // Insert markdown syntax at cursor position
+  const insertMarkdown = useCallback((before: string, after: string = '') => {
+    const textarea = markdownTextareaRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selectedText = markdownContent.substring(start, end);
+    const newText = markdownContent.substring(0, start) + before + selectedText + after + markdownContent.substring(end);
+    
+    setMarkdownContent(newText);
+    
+    // Set cursor position after insertion
+    setTimeout(() => {
+      textarea.focus();
+      const newPos = start + before.length + selectedText.length;
+      textarea.setSelectionRange(newPos, newPos);
+    }, 0);
+  }, [markdownContent]);
+
+  // Handle toolbar/sidebar actions using markdown syntax
   const handleAction = useCallback(
     (actionName: string) => {
-      const editor = editorRef.current?.getEditor();
-      if (!editor && actionName !== 'add' && actionName !== 'image') return;
+      if (actionName === 'add') {
+        setShowAddMenu((v) => !v);
+        return;
+      }
+      if (actionName === 'image') {
+        setPickerMode('content');
+        setPickerOpen(true);
+        return;
+      }
 
+      // Insert markdown syntax
       switch (actionName) {
-        case 'add':
-          setShowAddMenu((v) => !v);
-          break;
         case 'h2':
-          editor!.chain().focus().toggleHeading({ level: 2 }).run();
+          insertMarkdown('## ', '\n');
           break;
         case 'h3':
-          editor!.chain().focus().toggleHeading({ level: 3 }).run();
+          insertMarkdown('### ', '\n');
           break;
         case 'bold':
-          editor!.chain().focus().toggleBold().run();
+          insertMarkdown('**', '**');
           break;
         case 'strikethrough':
-          editor!.chain().focus().toggleStrike().run();
+          insertMarkdown('~~', '~~');
           break;
         case 'quote':
-          editor!.chain().focus().toggleBlockquote().run();
+          insertMarkdown('> ', '\n');
           break;
         case 'ul':
-          editor!.chain().focus().toggleBulletList().run();
+          insertMarkdown('- ', '\n');
           break;
         case 'ol':
-          editor!.chain().focus().toggleOrderedList().run();
+          insertMarkdown('1. ', '\n');
           break;
         case 'link': {
           const url = prompt('URLを入力してください:');
           if (url) {
-            editor!.chain().focus().setLink({ href: url }).run();
+            insertMarkdown('[', `](${url})`);
           }
           break;
         }
-        case 'image':
-          setPickerMode('content');
-          setPickerOpen(true);
-          break;
         case 'code':
-          editor!.chain().focus().toggleCodeBlock().run();
+          insertMarkdown('```\n', '\n```\n');
           break;
         case 'hr':
-          editor!.chain().focus().setHorizontalRule().run();
+          insertMarkdown('\n---\n', '');
           break;
       }
     },
-    []
+    [insertMarkdown]
   );
 
   // Handle close
@@ -772,7 +813,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                     // Enter in title → focus editor
                     if (e.key === 'Enter') {
                       e.preventDefault();
-                      editorRef.current?.focus();
+                      markdownTextareaRef.current?.focus();
                     }
                   }}
                   placeholder="記事タイトル"
@@ -780,35 +821,77 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                   rows={1}
                 />
 
-                {/* WYSIWYG content area with + button */}
+                {/* Tab switcher */}
+                <div className="flex gap-1 mb-4 border-b border-gray-200">
+                  <button
+                    type="button"
+                    onClick={() => setEditorTab('markdown')}
+                    className={`px-4 py-2 text-[13px] font-medium transition-colors border-b-2 ${
+                      editorTab === 'markdown'
+                        ? 'border-gray-800 text-gray-900'
+                        : 'border-transparent text-gray-400 hover:text-gray-600'
+                    }`}
+                  >
+                    マークダウン
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditorTab('html')}
+                    className={`px-4 py-2 text-[13px] font-medium transition-colors border-b-2 ${
+                      editorTab === 'html'
+                        ? 'border-gray-800 text-gray-900'
+                        : 'border-transparent text-gray-400 hover:text-gray-600'
+                    }`}
+                  >
+                    HTMLプレビュー
+                  </button>
+                </div>
+
+                {/* Editor content area with + button */}
                 <div className="relative">
-                  {/* Add block button */}
-                  <div className="absolute -left-10 top-[4px] hidden sm:block" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      type="button"
-                      onClick={() => setShowAddMenu((v) => !v)}
-                      className="text-gray-300 hover:text-gray-500 transition-colors"
-                      title="ブロックを追加"
-                    >
-                      <PlusCircleIcon />
-                    </button>
+                  {editorTab === 'markdown' && (
+                    <>
+                      {/* Add block button */}
+                      <div className="absolute -left-10 top-[4px] hidden sm:block" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => setShowAddMenu((v) => !v)}
+                          className="text-gray-300 hover:text-gray-500 transition-colors"
+                          title="ブロックを追加"
+                        >
+                          <PlusCircleIcon />
+                        </button>
 
-                    <AddBlockMenu
-                      open={showAddMenu}
-                      onSelect={(action) => {
-                        handleAction(action);
-                        setShowAddMenu(false);
-                      }}
+                        <AddBlockMenu
+                          open={showAddMenu}
+                          onSelect={(action) => {
+                            handleAction(action);
+                            setShowAddMenu(false);
+                          }}
+                        />
+                      </div>
+
+                      {/* Markdown textarea editor */}
+                      <textarea
+                        ref={markdownTextareaRef}
+                        value={markdownContent}
+                        onChange={(e) => {
+                          setMarkdownContent(e.target.value);
+                          autoResizeMarkdown();
+                        }}
+                        placeholder="マークダウンで記事を書いてください..."
+                        className="note-editor-textarea w-full min-h-[400px] text-[15px] text-gray-900 leading-[1.8] placeholder:text-gray-300 overflow-hidden"
+                        style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' }}
+                      />
+                    </>
+                  )}
+
+                  {editorTab === 'html' && (
+                    <div
+                      className="prose prose-sm max-w-none min-h-[400px] p-4 bg-gray-50 rounded-lg border border-gray-200"
+                      dangerouslySetInnerHTML={{ __html: htmlPreview }}
                     />
-                  </div>
-
-                  {/* TipTap WYSIWYG Editor */}
-                  <RichEditor
-                    ref={editorRef}
-                    initialContent={initialHtml || ''}
-                    onChange={handleEditorChange}
-                    onCharCountChange={setCharCount}
-                  />
+                  )}
                 </div>
               </div>
             </div>
@@ -848,14 +931,24 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
           const match = markdownUrl.match(/!\[([^\]]*)\]\(([^)]+)\)/);
           if (match) {
             const imageUrl = match[2];
+            const altText = match[1] || '';
             if (pickerMode === 'cover') {
               // Set as cover/thumbnail image
               setThumbnail(imageUrl);
               setUploadStatus('✅ アイキャッチ画像を設定しました');
             } else {
-              // Insert into editor content
-              if (editorRef.current) {
-                editorRef.current.insertImage(imageUrl, match[1] || '');
+              // Insert markdown image syntax
+              const textarea = markdownTextareaRef.current;
+              if (textarea) {
+                const start = textarea.selectionStart;
+                const imageMarkdown = `![${altText}](${imageUrl})`;
+                const newContent = markdownContent.substring(0, start) + imageMarkdown + markdownContent.substring(start);
+                setMarkdownContent(newContent);
+                setTimeout(() => {
+                  textarea.focus();
+                  const newPos = start + imageMarkdown.length;
+                  textarea.setSelectionRange(newPos, newPos);
+                }, 0);
               }
               setUploadStatus('✅ 画像を挿入しました');
             }
