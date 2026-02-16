@@ -2,9 +2,46 @@ import { readdir, readFile } from 'fs/promises';
 import path from 'path';
 import { unstable_cache } from 'next/cache';
 import { config } from '@/lib/config';
-import { parseMarkdown, markdownToHtml } from '@/lib/markdown';
+import { markdownToHtml } from '@/lib/markdown';
 import { Post, PostMetadata, PostCategory, SearchFilters } from '@/types/post';
 import { PostNotFoundError } from '@/lib/errors';
+
+// ---------------------------------------------------------------------------
+// JSON post helpers
+// ---------------------------------------------------------------------------
+
+interface JsonPost {
+  title: string;
+  date: string;
+  slug: string;
+  excerpt?: string;
+  category?: PostCategory;
+  tags?: string[];
+  thumbnail?: string;
+  hasAsukiSticker?: boolean;
+  published?: boolean;
+  content: string;
+  htmlContent?: string;
+}
+
+function jsonToMetadata(data: JsonPost): PostMetadata {
+  return {
+    title: data.title || '',
+    date: data.date || new Date().toISOString().split('T')[0],
+    slug: String(data.slug || ''),
+    excerpt: data.excerpt || '',
+    category: data.category,
+    tags: data.tags,
+    thumbnail: convertThumbnailToLocalPath(data.thumbnail),
+    hasAsukiSticker: data.hasAsukiSticker || false,
+    published: data.published,
+  };
+}
+
+async function readJsonPost(filePath: string): Promise<JsonPost> {
+  const raw = await readFile(filePath, 'utf-8');
+  return JSON.parse(raw) as JsonPost;
+}
 
 // Reserved slugs that collide with app routes and should never be treated as posts
 const RESERVED_SLUGS = new Set([
@@ -52,18 +89,13 @@ function convertThumbnailToLocalPath(thumbnail: string | undefined): string | un
 async function getAllPostsInternal(): Promise<PostMetadata[]> {
   try {
     const files = await readdir(config.posts.directory);
-    const markdownFiles = files.filter((file) => file.endsWith('.md'));
+    const jsonFiles = files.filter((file) => file.endsWith('.json'));
 
     const posts = await Promise.all(
-      markdownFiles.map(async (file) => {
+      jsonFiles.map(async (file) => {
         const filePath = path.join(config.posts.directory, file);
-        const fileContent = await readFile(filePath, 'utf-8');
-        const { metadata } = parseMarkdown(fileContent);
-        // thumbnailをローカルパスに変換
-        return {
-          ...metadata,
-          thumbnail: convertThumbnailToLocalPath(metadata.thumbnail),
-        };
+        const data = await readJsonPost(filePath);
+        return jsonToMetadata(data);
       })
     );
 
@@ -118,31 +150,27 @@ export const getAllPublishedPosts = unstable_cache(
 
 async function getPostBySlugInternal(slug: string): Promise<Post> {
   try {
-    // Primary: look for file named `${slug}.md`
-    let filePath = path.join(config.posts.directory, `${slug}.md`);
-    let fileContent: string = '';
+    // Primary: look for file named `${slug}.json`
+    let filePath = path.join(config.posts.directory, `${slug}.json`);
+    let data: JsonPost;
     try {
-      fileContent = await readFile(filePath, 'utf-8');
+      data = await readJsonPost(filePath);
     } catch (err: any) {
-      // If file not found, fall back to searching all markdown files for matching frontmatter.slug
+      // If file not found, fall back to searching all JSON files for matching slug
       if (err && err.code === 'ENOENT') {
         const files = await readdir(config.posts.directory).catch(() => [] as string[]);
-        const markdownFiles = files.filter((f) => f.endsWith('.md'));
+        const jsonFiles = files.filter((f) => f.endsWith('.json'));
         let found = false;
-        for (const f of markdownFiles) {
+        for (const f of jsonFiles) {
           const p = path.join(config.posts.directory, f);
-          const txt = await readFile(p, 'utf-8');
-          const { metadata } = parseMarkdown(txt);
-          // skip reserved route slugs
-          if (metadata.slug === slug && !RESERVED_SLUGS.has(metadata.slug)) {
-            filePath = p;
-            fileContent = txt;
+          const candidate = await readJsonPost(p);
+          if (candidate.slug === slug && !RESERVED_SLUGS.has(candidate.slug)) {
+            data = candidate;
             found = true;
             break;
           }
         }
         if (!found) {
-          // Not found by filename or frontmatter
           throw err;
         }
       } else {
@@ -150,14 +178,12 @@ async function getPostBySlugInternal(slug: string): Promise<Post> {
       }
     }
 
-    const { metadata, content } = parseMarkdown(fileContent);
-    
-    const htmlContent = await markdownToHtml(content);
+    // If htmlContent is already stored, use it; otherwise convert on-the-fly
+    const htmlContent = data!.htmlContent || (data!.content ? await markdownToHtml(data!.content) : '');
 
     return {
-      ...metadata,
-      thumbnail: convertThumbnailToLocalPath(metadata.thumbnail),
-      content,
+      ...jsonToMetadata(data!),
+      content: data!.content,
       htmlContent,
     };
   } catch (error) {

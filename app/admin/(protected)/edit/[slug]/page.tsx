@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation';
 import { getPostBySlug, getPostBySlugFresh } from '@/lib/posts/repository';
 import { NoteStyleEditor } from '@/components/admin/note-editor/NoteStyleEditor';
 import { requireAuth } from '@/lib/auth/session';
-import { markdownToHtml } from '@/lib/markdown';
 import type { Metadata } from 'next';
 import { PostFormData } from '@/types/post';
 
@@ -52,9 +51,9 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
     published: post.published,
   };
 
-  // Convert markdown to HTML for the WYSIWYG editor.
-  // Prefer precomputed HTML from the repository if available to avoid double-processing.
-  const initialHtml = post.htmlContent || (post.content ? await markdownToHtml(post.content) : '');
+  // htmlContent is pre-computed and stored in the JSON file.
+  // The repository also provides a fallback via markdownToHtml if missing.
+  const initialHtml = post.htmlContent || '';
 
   return <NoteStyleEditor initialData={formData} initialHtml={initialHtml} originalSlug={slug} />;
 }
