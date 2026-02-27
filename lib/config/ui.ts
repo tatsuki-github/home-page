@@ -12,31 +12,45 @@ export const ANIMATION_DURATION = {
   slow: 500,
 } as const;
 
-// FABPROカラーパレット
+// FABPROカラーパレット（CSS変数参照）
 export const COLORS = {
-  green: '#69ad89',
-  mintgreen: '#c6d8cf',
-  darkgray: '#423f36',
-  darkgrayDarker: '#2a2720',
-  gray: '#a09fa0',
-  mustard: '#e6bb34',
-  white: '#f8faf9',
+  green: 'var(--green-500)',
+  greenLight: 'var(--green-100)',
+  greenDark: 'var(--green-700)',
+  mintgreen: 'var(--mint-200)',
+  darkgray: 'var(--neutral-700)',
+  darkgrayDarker: 'var(--neutral-900)',
+  gray: 'var(--neutral-400)',
+  mustard: 'var(--mustard-500)',
+  mustardLight: 'var(--mustard-100)',
+  white: 'var(--neutral-50)',
+} as const;
+
+// 5段階シャドウエレベーション
+export const SHADOWS = {
+  sm: 'var(--shadow-sm)',
+  md: 'var(--shadow-md)',
+  lg: 'var(--shadow-lg)',
+  xl: 'var(--shadow-xl)',
+  '2xl': 'var(--shadow-2xl)',
 } as const;
 
 // 共通スタイルクラス
 export const COMMON_STYLES = {
   // フォーカスリング
-  focusRing: 'focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:border-transparent',
+  focusRing: 'focus:outline-none focus:ring-2 focus:ring-[var(--green-400)] focus:ring-offset-2',
   // トランジション
   transition: 'transition-all duration-200',
   // ボーダー
-  border: 'border-2 border-zinc-300 dark:border-zinc-700',
+  border: 'border border-[var(--neutral-300)]',
   // 角丸
   rounded: 'rounded-lg',
-  // カードの影
-  cardShadow: 'shadow-[0_4px_12px_rgba(0,0,0,0.15)]',
+  // カードシャドウ（エレベーション md）
+  cardShadow: 'shadow-[var(--shadow-md)]',
+  // ホバー時のシャドウ上昇
+  cardHoverShadow: 'hover:shadow-[var(--shadow-lg)]',
   // ボタンの影
-  buttonShadow: 'shadow-[0_4px_12px_rgba(230,187,52,0.4)]',
-  buttonShadowHover: 'hover:shadow-[0_6px_16px_rgba(230,187,52,0.5)]',
+  buttonShadow: 'shadow-[0_2px_8px_rgba(105,173,137,0.3)]',
+  buttonShadowHover: 'hover:shadow-[0_4px_12px_rgba(105,173,137,0.4)]',
 } as const;
 

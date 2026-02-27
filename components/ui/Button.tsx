@@ -1,8 +1,9 @@
-import { ButtonHTMLAttributes, forwardRef } from 'react';
+import { ButtonHTMLAttributes, AnchorHTMLAttributes, forwardRef } from 'react';
+import Link from 'next/link';
 import { COMMON_STYLES } from '@/lib/config/ui';
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
-type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger' | 'accent';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -11,22 +12,49 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean;
 }
 
+interface ButtonLinkProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  href: string;
+  external?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
+}
+
+/**
+ * ボタンコンポーネント — Refactoring UI アクション階層準拠
+ *
+ * Primary:   塗りつぶし（1 画面 1-2 個）
+ * Secondary: ボーダーボタン
+ * Tertiary:  テキストボタン
+ * Accent:    マスタード塗りつぶし（CTA）
+ * Danger:    赤系（破壊的操作）
+ */
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-black dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-md hover:shadow-lg',
+    'bg-[var(--green-600)] text-white hover:bg-[var(--green-700)] shadow-[0_2px_8px_rgba(105,173,137,0.3)] hover:shadow-[0_4px_12px_rgba(105,173,137,0.4)]',
   secondary:
-    'border-2 border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600',
+    'border-2 border-[var(--neutral-300)] text-[var(--neutral-700)] hover:bg-[var(--neutral-100)] hover:border-[var(--neutral-400)]',
+  tertiary:
+    'text-[var(--green-600)] hover:text-[var(--green-800)] hover:bg-[var(--green-50)]',
+  accent:
+    'bg-[var(--mustard-700)] text-white hover:bg-[var(--mustard-600)] shadow-[0_2px_8px_rgba(180,146,30,0.3)] hover:shadow-[0_4px_12px_rgba(180,146,30,0.4)]',
   danger:
-    'bg-red-600 dark:bg-red-700 text-white hover:bg-red-700 dark:hover:bg-red-800 shadow-md hover:shadow-lg',
-  ghost:
-    'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-50 hover:bg-zinc-100 dark:hover:bg-zinc-800',
+    'bg-[var(--red-500)] text-white hover:bg-[var(--red-600)] shadow-[0_2px_8px_rgba(220,50,50,0.25)] hover:shadow-[0_4px_12px_rgba(220,50,50,0.35)]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-3 py-2 text-xs sm:text-sm',
-  md: 'px-4 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-base',
+  sm: 'px-4 py-2 text-sm min-h-[36px]',
+  md: 'px-5 py-2.5 text-base min-h-[44px]',
+  lg: 'px-8 py-3 text-lg min-h-[48px]',
 };
+
+function getClasses(variant: ButtonVariant, size: ButtonSize, fullWidth: boolean, className: string) {
+  const baseClasses = `inline-flex items-center justify-center font-semibold ${COMMON_STYLES.rounded} ${COMMON_STYLES.transition} transform hover:-translate-y-0.5 active:translate-y-0`;
+  return `${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${fullWidth ? 'w-full' : ''} ${className}`;
+}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -42,9 +70,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const baseClasses = `inline-flex items-center justify-center font-medium ${COMMON_STYLES.rounded} ${COMMON_STYLES.transition} transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none`;
-    
-    const classes = `${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${fullWidth ? 'w-full' : ''} ${className}`;
+    const classes = `${getClasses(variant, size, fullWidth, className)} disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none`;
 
     return (
       <button
@@ -60,4 +86,41 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 );
 
 Button.displayName = 'Button';
+
+/**
+ * リンクボタンコンポーネント — <a> として描画（ボタンと同じ見た目）
+ * 内部リンクは Next.js Link、外部リンクは <a target="_blank">
+ */
+export function ButtonLink({
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  href,
+  external = false,
+  className = '',
+  style,
+  children,
+}: ButtonLinkProps) {
+  const classes = getClasses(variant, size, fullWidth, className);
+
+  if (external) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={classes}
+        style={style}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={classes} style={style}>
+      {children}
+    </Link>
+  );
+}
 

@@ -4,50 +4,46 @@ import { PostMetadata } from '@/types/post';
 
 interface PostCardProps {
   post: PostMetadata;
+  /** タイトルを2行でクランプするか（デフォルト: true） */
+  clampTitle?: boolean;
 }
 
-export function PostCardCategory({ post }: PostCardProps) {
+export function PostCardCategory({ post, clampTitle = true }: PostCardProps) {
   const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
-  
+
   return (
-    <article className="w-full md:w-[32%] h-auto shadow-[0_4px_12px_rgba(0,0,0,0.15)] bg-[var(--color-white)] overflow-hidden rounded-lg hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
-          <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
-        {post.hasAsukiSticker ? (
-          <div className="sticker relative w-full">
-            <div
-              className="relative w-full overflow-hidden"
-              style={{ aspectRatio: '1200/630', maxHeight: 630 }}
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-all duration-300 ease-out"
-                style={{ backgroundImage: `url(${thumbnail})` }}
-              />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 ease-out z-10" />
-              <Image
-                src="https://fukuokarunning.blob.core.windows.net/images/asuoshi.webp"
-                alt="asuki"
-                width={80}
-                height={80}
-                className="absolute bottom-0 right-0 w-20 h-auto z-[15]"
-              />
-            </div>
-          </div>
-        ) : (
-          <div
-            className="relative w-full overflow-hidden"
-            style={{ aspectRatio: '1200/630', maxHeight: 630 }}
-          >
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-all duration-300 ease-out"
-              style={{ backgroundImage: `url(${thumbnail})` }}
+    <article
+      className="w-full bg-[var(--neutral-50)] overflow-hidden rounded-lg border-t-4 border-[var(--green-500)] hover:-translate-y-1 transition-all duration-300 ease-out"
+      style={{ boxShadow: 'var(--shadow-md)' }}
+    >
+      <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
+        <div className="relative w-full overflow-hidden" style={{ aspectRatio: '1200/630', maxHeight: 630 }}>
+          <Image
+            src={thumbnail}
+            alt={post.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 32vw"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 ease-out z-10" />
+          {post.hasAsukiSticker && (
+            <Image
+              src="https://fukuokarunning.blob.core.windows.net/images/asuoshi.webp"
+              alt="asuki"
+              width={80}
+              height={80}
+              className="absolute bottom-0 right-0 w-20 h-auto z-[15]"
             />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 ease-out z-10" />
-          </div>
-        )}
-        <div className="detail p-6 text-[var(--color-darkgray)] bg-[var(--color-white)]">
-          <h3 className="text-xl md:text-xl mb-4 font-semibold group-hover:text-[var(--color-green)] transition-colors duration-300">{post.title}</h3>
+          )}
+        </div>
+        <div className="p-5">
+          {/* Primary: タイトル */}
+          <h3 className={`text-lg font-semibold text-[var(--neutral-900)] mb-2 group-hover:text-[var(--green-600)] transition-colors duration-300${clampTitle ? ' line-clamp-2' : ''}`}>
+            {post.title}
+          </h3>
+          {/* Secondary: 抜粋 */}
           {post.excerpt && (
-            <p className="text-base md:text-base line-clamp-2 leading-relaxed">{post.excerpt}</p>
+            <p className="text-sm text-[var(--neutral-500)] line-clamp-2 leading-relaxed">{post.excerpt}</p>
           )}
         </div>
       </Link>

@@ -41,11 +41,12 @@ export default function StadiumVacancyInfoPage() {
               key={key}
               type="button"
               onClick={() => setSelectedStadium(key)}
-              className={`studium_switch mt-6 mr-2 px-4 py-2 rounded-[20px] text-sm font-semibold shadow-[2px_2px_4px_rgba(0,0,0,0.2)] transition-all ${
+              className={`mt-4 mr-2 px-5 py-2.5 rounded-lg text-sm font-semibold min-h-[44px] transition-all duration-200 ${
                 selectedStadium === key
-                  ? 'bg-[var(--color-mustard)] text-[var(--color-white)]'
-                    : 'bg-[var(--color-mustard)] text-[var(--color-white)] hover:opacity-90'
+                  ? 'bg-[var(--green-600)] text-white'
+                  : 'bg-[var(--neutral-100)] text-[var(--neutral-700)] hover:bg-[var(--neutral-200)]'
               }`}
+              style={{ boxShadow: selectedStadium === key ? 'var(--shadow-md)' : 'var(--shadow-sm)' }}
             >
               {STADIUMS[key].name}
             </button>
@@ -57,24 +58,22 @@ export default function StadiumVacancyInfoPage() {
         <div className="googleCalendar mb-8">
           <iframe
             src={`https://calendar.google.com/calendar/embed?src=${stadium.calendarId}&ctz=Asia%2FTokyo`}
+            title={`${stadium.name}の空き情報カレンダー`}
             style={{ border: 0 }}
             width="100%"
             height="600"
-            frameBorder="0"
-            scrolling="no"
             className="w-full h-[400px] md:h-[600px]"
           />
         </div>
         
-        <button className="mt-6 px-4 py-2 bg-[var(--color-mustard)] text-[var(--color-white)] rounded-[20px] text-sm font-semibold shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
-          <a
-            href="https://drive.google.com/file/d/12Z-pHHT5F_RIzIsw9EcxbKIDocdTXwoO/view?usp=share_link"
-            download=""
-            className="text-inherit no-underline"
-          >
-            PDFのダウンロード
-          </a>
-        </button>
+        <a
+          href="https://drive.google.com/file/d/12Z-pHHT5F_RIzIsw9EcxbKIDocdTXwoO/view?usp=share_link"
+          download
+          className="inline-flex items-center justify-center mt-6 px-6 py-3 bg-[var(--mustard-500)] text-white rounded-lg text-sm font-semibold min-h-[44px] transition-all duration-200 hover:bg-[var(--mustard-600)] hover:-translate-y-0.5 active:translate-y-0"
+          style={{ boxShadow: 'var(--shadow-sm)' }}
+        >
+          PDFのダウンロード
+        </a>
       </main>
     </div>
   );

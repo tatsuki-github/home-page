@@ -2,6 +2,7 @@ import { getPostsByCategory } from '@/lib/posts/repository';
 import { PostCardCategory } from '@/components/ui/PostCardCategory';
 import { SearchForm } from '@/components/ui/SearchForm';
 import { Pagination } from '@/components/ui/Pagination';
+import { EmptyState } from '@/components/ui/EmptyState';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -68,19 +69,14 @@ export default async function RacePage({ searchParams }: RacePageProps) {
   };
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row mt-5">
+    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row pt-8 md:pt-12">
       <main className="main w-full md:w-auto">
-        {/* Googleカレンダー */}
-        <div className="googleCalendar mb-6 md:mb-8">
-          <iframe
-            src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_ID&ctz=Asia%2FTokyo"
-            style={{ border: 0 }}
-            width="100%"
-            height="400"
-            className="md:h-[600px]"
-            frameBorder="0"
-            scrolling="no"
-          />
+        <h1 className="section-heading arial mb-8 md:mb-12">大会情報</h1>
+        {/* Googleカレンダー — カレンダーID設定後に有効化 */}
+        <div className="mb-6 md:mb-8 rounded-lg border border-[var(--neutral-200)] bg-[var(--neutral-50)] p-8 md:p-12 text-center">
+          <div className="text-4xl mb-4" role="img" aria-label="カレンダー">📅</div>
+          <p className="text-lg font-semibold text-[var(--neutral-700)] mb-2">大会カレンダー準備中</p>
+          <p className="text-sm text-[var(--neutral-400)]">大会スケジュールは近日公開予定です</p>
         </div>
 
         {/* 検索フォーム */}
@@ -89,7 +85,7 @@ export default async function RacePage({ searchParams }: RacePageProps) {
         {/* 記事一覧 */}
         {paginatedPosts.length > 0 ? (
           <>
-            <section className="main__contents w-full flex flex-wrap justify-between gap-4 md:gap-6">
+            <section className="main__contents w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {paginatedPosts.map((post) => (
                 <PostCardCategory key={post.slug} post={post} />
               ))}
@@ -101,7 +97,11 @@ export default async function RacePage({ searchParams }: RacePageProps) {
             />
           </>
         ) : (
-          <p className="text-center py-10">記事がありません</p>
+          <EmptyState
+            emoji="🔍"
+            heading="該当する記事が見つかりません"
+            description="検索条件を変更して再度お試しください"
+          />
         )}
       </main>
     </div>

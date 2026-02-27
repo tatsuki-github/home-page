@@ -47,7 +47,7 @@ export const FormField = forwardRef<
     },
     ref
   ) => {
-    const baseInputClasses = `w-full px-4 py-3 ${COMMON_STYLES.border} ${COMMON_STYLES.rounded} bg-white dark:bg-zinc-900 text-black dark:text-zinc-50 ${COMMON_STYLES.focusRing} ${COMMON_STYLES.transition} ${inputClassName}`;
+    const baseInputClasses = `w-full px-4 py-3 ${COMMON_STYLES.border} ${COMMON_STYLES.rounded} bg-white text-[var(--neutral-900)] ${COMMON_STYLES.focusRing} ${COMMON_STYLES.transition} ${inputClassName}`;
 
     const inputClasses =
       type === 'textarea'
@@ -60,10 +60,10 @@ export const FormField = forwardRef<
       <div className={`space-y-2 ${className}`}>
         <label
           htmlFor={name}
-          className={`block text-sm font-semibold text-black dark:text-zinc-50 uppercase tracking-wide ${labelClassName}`}
+          className={`block text-sm font-semibold text-[var(--neutral-900)] uppercase tracking-wide ${labelClassName}`}
         >
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="text-[var(--red-500)] ml-1">*</span>}
           {children}
         </label>
 
@@ -100,7 +100,7 @@ export const FormField = forwardRef<
         )}
 
         {error && (
-          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+          <p className="text-sm text-[var(--red-500)]">{error}</p>
         )}
       </div>
     );

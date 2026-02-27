@@ -22,10 +22,10 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-black dark:to-zinc-950 font-sans flex items-center justify-center">
+    <div className="min-h-screen bg-gradient-to-b from-[var(--neutral-50)] to-white font-sans flex items-center justify-center">
       <main className="max-w-md w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white dark:bg-zinc-900 rounded-lg shadow-lg p-8 border border-zinc-200 dark:border-zinc-800">
-          <h1 className="text-3xl font-bold text-black dark:text-zinc-50 mb-6 text-center">
+        <div className="bg-white rounded-lg p-8 border border-[var(--neutral-200)]" style={{ boxShadow: 'var(--shadow-lg)' }}>
+          <h1 className="text-3xl font-bold text-[var(--neutral-900)] mb-6 text-center">
             ログイン
           </h1>
           <LoginForm callbackUrl={params.callbackUrl} />
