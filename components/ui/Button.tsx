@@ -40,7 +40,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   tertiary:
     'text-[var(--green-600)] hover:text-[var(--green-800)] hover:bg-[var(--green-50)]',
   accent:
-    'bg-[var(--mustard-700)] text-white hover:bg-[var(--mustard-600)] shadow-[0_2px_8px_rgba(180,146,30,0.3)] hover:shadow-[0_4px_12px_rgba(180,146,30,0.4)]',
+    'bg-[var(--mustard-500)] text-white hover:bg-[var(--mustard-600)] shadow-[0_2px_8px_rgba(180,146,30,0.3)] hover:shadow-[0_4px_12px_rgba(180,146,30,0.4)]',
   danger:
     'bg-[var(--red-500)] text-white hover:bg-[var(--red-600)] shadow-[0_2px_8px_rgba(220,50,50,0.25)] hover:shadow-[0_4px_12px_rgba(220,50,50,0.35)]',
 };
