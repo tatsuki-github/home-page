@@ -45,7 +45,7 @@ const STAFF = [
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <h3
-      className="text-base md:text-lg font-bold text-white py-3 px-5 rounded-lg mb-8 border-l-4"
+      className="text-base md:text-lg font-bold text-white py-3 px-6 rounded-lg mb-8 border-l-4"
       style={{
         backgroundColor: 'var(--green-500)',
         borderLeftColor: 'var(--green-800)',
@@ -80,12 +80,12 @@ export default async function AboutFabproPage() {
           </div>
 
           {/* ─── コンテンツ ─── */}
-          <div className="px-6 md:px-10 lg:px-12 pb-10 md:pb-14 space-y-16">
+          <div className="px-6 md:px-8 lg:px-12 pb-12 md:pb-16 space-y-12 md:space-y-16">
             {/* ─── コンセプト — 引用風の強調表現 ─── */}
             <section>
               <SectionHeading>コンセプト</SectionHeading>
               <blockquote
-                className="relative text-center px-6 md:px-10 py-8 rounded-lg"
+                className="relative text-center px-6 md:px-8 py-8 rounded-lg"
                 style={{ backgroundColor: 'var(--green-50)' }}
               >
                 <span
@@ -113,7 +113,7 @@ export default async function AboutFabproPage() {
             {/* ─── このサイトを作った理由 ─── */}
             <section>
               <SectionHeading>このサイトを作った理由</SectionHeading>
-              <div className="space-y-5 text-base leading-[1.9] text-[var(--neutral-700)]">
+              <div className="space-y-6 text-base leading-[1.9] text-[var(--neutral-700)]">
                 <p>
                   陸上競技協会のサイトやSNSでたくさんの陸上競技・ランニングに関する情報を日々入手することができるようになりました。
                   それは本当に便利で、たくさんの有名アスリートや違う県に住むランナーを身近に感じることができるようになっています。
@@ -121,7 +121,7 @@ export default async function AboutFabproPage() {
                 </p>
                 {/* 強調ブロック — アクセントボーダーカード (Step 8: ボーダー代替) */}
                 <div
-                  className="rounded-lg px-6 py-5 border-l-4"
+                  className="rounded-lg px-6 py-6 border-l-4"
                   style={{
                     backgroundColor: 'var(--green-50)',
                     borderLeftColor: 'var(--green-400)',
@@ -153,7 +153,7 @@ export default async function AboutFabproPage() {
                 {STAFF.map((member) => (
                   <div
                     key={member.name}
-                    className="group grid grid-cols-1 md:grid-cols-[clamp(100px,25%,160px)_1fr] gap-5 md:gap-6 items-center rounded-lg p-5 md:p-6 border-l-4 transition-shadow duration-200"
+                    className="group grid grid-cols-1 md:grid-cols-[clamp(100px,25%,160px)_1fr] gap-4 md:gap-6 items-center rounded-lg p-4 md:p-6 border-l-4 transition-shadow duration-200"
                     style={{
                       backgroundColor: 'var(--neutral-50)',
                       borderLeftColor: 'var(--green-400)',
@@ -196,7 +196,7 @@ export default async function AboutFabproPage() {
             <section>
               <SectionHeading>FABPROについて</SectionHeading>
               <div
-                className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] gap-5 md:gap-8 items-center rounded-lg p-6 md:p-8"
+                className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] gap-4 md:gap-8 items-center rounded-lg p-6 md:p-8"
                 style={{
                   backgroundColor: 'var(--green-50)',
                   boxShadow: 'var(--shadow-sm)',

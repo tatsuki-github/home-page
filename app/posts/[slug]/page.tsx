@@ -54,7 +54,7 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 pt-8 md:pt-12 mb-0">
       <main className="main w-full">
-        <article className="main__article bg-[var(--neutral-50)] mt-5 rounded-lg overflow-hidden" style={{ boxShadow: 'var(--shadow-md)' }}>
+        <article className="main__article bg-[var(--neutral-50)] mt-6 rounded-lg overflow-hidden" style={{ boxShadow: 'var(--shadow-md)' }}>
           {/* タイトルセクション */}
           <div className="main__article--title p-4 md:p-6 lg:p-8">
             {post.category && (post.category === 'training' || post.category === 'article') && (
@@ -62,7 +62,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 <li className="mr-2">
                   <a
                     href={`/${post.category === 'training' ? 'runspot' : post.category}`}
-                    className="text-xs md:text-sm px-3 py-1.5 bg-[var(--mustard-500)] text-white rounded-md min-h-[32px] md:min-h-[36px] inline-flex items-center font-medium"
+                    className="text-xs md:text-sm px-3 py-1 bg-[var(--mustard-500)] text-white rounded-md min-h-[32px] md:min-h-[36px] inline-flex items-center font-medium"
                   >
                     {categoryLabels[post.category] || post.category}
                   </a>
@@ -101,13 +101,13 @@ export default async function PostPage({ params }: PostPageProps) {
 
           {/* 記事内容 */}
           <div
-            className="main__article--contents p-4 md:p-6 lg:p-8 leading-relaxed"
+            className="main__article--contents max-w-3xl mx-auto p-4 md:p-6 lg:p-8 leading-relaxed"
             dangerouslySetInnerHTML={{ __html: post.htmlContent || '' }}
           />
         </article>
 
         {/* 前後記事ナビゲーション */}
-        <div className="page-link w-full flex justify-around mt-5 py-8 md:py-10 px-4 md:px-5 bg-[var(--neutral-50)] rounded-lg" style={{ boxShadow: 'var(--shadow-md)' }}>
+        <div className="page-link w-full flex justify-around mt-6 py-8 md:py-12 px-4 md:px-6 bg-[var(--neutral-50)] rounded-lg" style={{ boxShadow: 'var(--shadow-md)' }}>
           {previousPost ? (
             <Link
               href={`/posts/${encodeURIComponent(previousPost.slug)}`}

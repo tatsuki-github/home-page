@@ -44,7 +44,7 @@ export function Pagination({ currentPage, totalPages, baseUrl }: PaginationProps
   const visiblePages = getVisiblePages();
 
   return (
-    <nav className="flex justify-center my-12" aria-label="ページネーション">
+    <nav className="flex justify-center my-8 md:my-12" aria-label="ページネーション">
       <ul className="flex items-center gap-2">
         {/* 前へ */}
         {currentPage > 1 && (

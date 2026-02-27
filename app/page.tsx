@@ -67,7 +67,7 @@ export default async function Home() {
       </section>
 
       {/* ─── NEWS セクション ─── */}
-      <section className="pt-16 md:pt-20 px-4 md:px-6 lg:px-8 pb-0">
+      <section className="pt-16 md:pt-24 px-4 md:px-6 lg:px-8 pb-0">
         <div className="max-w-7xl mx-auto">
           <h2 className="section-heading arial mb-8 md:mb-12">
             NEWS
@@ -87,7 +87,7 @@ export default async function Home() {
         </section>
 
         {/* ─── CONTENTS セクション ─── */}
-        <section className="mt-24 px-4 md:px-6 lg:px-8">
+        <section className="mt-16 md:mt-24 px-4 md:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <h2 className="section-heading arial mb-8 md:mb-12">
               CONTENTS
@@ -108,7 +108,7 @@ export default async function Home() {
         </section>
 
         {/* ─── ABOUT セクション ─── */}
-        <section className="mt-24 px-4 md:px-6 lg:px-8 mb-16 md:mb-24">
+        <section className="mt-16 md:mt-24 px-4 md:px-6 lg:px-8 mb-16 md:mb-24">
           <div className="max-w-7xl mx-auto">
             <h2 className="section-heading arial mb-8 md:mb-12">
               ABOUT
