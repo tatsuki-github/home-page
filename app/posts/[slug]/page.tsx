@@ -52,9 +52,9 @@ export default async function PostPage({ params }: PostPageProps) {
     article: '記事',
   };
   return (
-    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 mt-5 mb-0">
+    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 pt-8 md:pt-12 mb-0">
       <main className="main w-full">
-        <article className="main__article bg-[#f8faf9] mt-5 shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
+        <article className="main__article bg-[var(--neutral-50)] mt-5 rounded-lg overflow-hidden" style={{ boxShadow: 'var(--shadow-md)' }}>
           {/* タイトルセクション */}
           <div className="main__article--title p-4 md:p-6 lg:p-8">
             {post.category && (post.category === 'training' || post.category === 'article') && (
@@ -62,7 +62,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 <li className="mr-2">
                   <a
                     href={`/${post.category === 'training' ? 'runspot' : post.category}`}
-                    className="text-xs md:text-sm px-2 py-2 bg-[#e6bb34] text-[#f8faf9] rounded min-h-[32px] md:min-h-[36px] inline-flex items-center"
+                    className="text-xs md:text-sm px-3 py-1.5 bg-[var(--mustard-500)] text-white rounded-md min-h-[32px] md:min-h-[36px] inline-flex items-center font-medium"
                   >
                     {categoryLabels[post.category] || post.category}
                   </a>
@@ -107,26 +107,26 @@ export default async function PostPage({ params }: PostPageProps) {
         </article>
 
         {/* 前後記事ナビゲーション */}
-        <div className="page-link w-full flex justify-around mt-5 py-8 md:py-10 px-4 md:px-5 bg-[#f8faf9] shadow-[2px_2px_4px_rgba(0,0,0,0.2)]">
+        <div className="page-link w-full flex justify-around mt-5 py-8 md:py-10 px-4 md:px-5 bg-[var(--neutral-50)] rounded-lg" style={{ boxShadow: 'var(--shadow-md)' }}>
           {previousPost ? (
             <Link
               href={`/posts/${encodeURIComponent(previousPost.slug)}`}
-              className="text-[#423f36] font-bold text-sm md:text-base min-h-[44px] flex items-center"
+              className="text-[var(--green-600)] font-bold text-sm md:text-base min-h-[44px] flex items-center hover:text-[var(--green-700)] transition-colors"
             >
-              前の記事へ
+              ← 前の記事へ
             </Link>
           ) : (
-            <span className="text-[#423f36] text-sm md:text-base">前の記事へ</span>
+            <span className="text-[var(--neutral-300)] text-sm md:text-base min-h-[44px] flex items-center cursor-default" aria-disabled="true">← 前の記事へ</span>
           )}
           {nextPost ? (
             <Link
               href={`/posts/${encodeURIComponent(nextPost.slug)}`}
-              className="text-[#423f36] font-bold text-sm md:text-base min-h-[44px] flex items-center"
+              className="text-[var(--green-600)] font-bold text-sm md:text-base min-h-[44px] flex items-center hover:text-[var(--green-700)] transition-colors"
             >
-              次の記事へ
+              次の記事へ →
             </Link>
           ) : (
-            <span className="text-[#423f36] text-sm md:text-base">次の記事へ</span>
+            <span className="text-[var(--neutral-300)] text-sm md:text-base min-h-[44px] flex items-center cursor-default" aria-disabled="true">次の記事へ →</span>
           )}
         </div>
       </main>

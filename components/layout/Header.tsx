@@ -2,8 +2,10 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 
 const NAV_ITEMS = [
   { href: '/runspot', label: 'ランスポット' },
@@ -14,6 +16,10 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const mobileMenuRef = useRef<HTMLElement>(null);
+
+  useFocusTrap(mobileMenuRef);
+  useLockBodyScroll(isOpen);
 
   useEffect(() => {
     setMounted(true);
@@ -34,10 +40,11 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-[var(--color-green)] z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
+        className={`fixed top-0 left-0 w-full bg-[var(--green-600)] z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
           isOpen ? 'open' : ''
         }`}
         id="header"
+        style={{ boxShadow: 'var(--shadow-md)' }}
       >
         {/* ロゴ */}
         <div className="w-[120px] md:w-[140px] h-auto">
@@ -60,7 +67,7 @@ export function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-white text-base lg:text-lg font-bold hover:text-[var(--color-darkgray)] transition-colors py-2 px-2 min-h-[44px] flex items-center"
+                  className="text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10"
                   style={{ color: 'white' }}
                 >
                   {item.label}
@@ -70,15 +77,15 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* モバイルメニューボタン（メニューが閉じている時のみ表示） */}
+        {/* モバイルメニューボタン */}
         {!isOpen && (
           <button
             type="button"
             id="hamburger"
             onClick={toggleMenu}
-            className="md:hidden block w-11 h-11 relative z-40 flex items-center justify-center"
+            className="md:hidden w-11 h-11 relative z-40 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors"
             aria-label="メニュー"
-            aria-expanded={false}
+            aria-expanded={isOpen}
           >
             <span className="block w-6 h-0.5 bg-white absolute top-3 transition-all duration-300" />
             <span className="block w-6 h-0.5 bg-white absolute top-5 transition-all duration-300" />
@@ -86,7 +93,7 @@ export function Header() {
           </button>
         )}
 
-        {/* モバイルメニューとオーバーレイ（メニューが開いている時のみ表示） */}
+        {/* モバイルメニューとオーバーレイ */}
         {mounted && isOpen && (
           <>
             {/* オーバーレイ */}
@@ -95,10 +102,12 @@ export function Header() {
               onClick={closeMenu}
               className="fixed top-0 left-0 w-screen h-screen bg-black/30 z-[35] transition-opacity duration-500"
             />
-            
+
             {/* メニュー */}
             <nav
-              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--color-green)] z-[40] transition-all duration-500 shadow-lg"
+              ref={mobileMenuRef}
+              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--green-600)] z-[40] transition-all duration-500"
+              style={{ boxShadow: 'var(--shadow-xl)' }}
             >
               {/* 閉じるボタン */}
               <button
@@ -114,7 +123,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={closeMenu}
-                      className="text-white text-lg font-bold hover:text-[var(--color-darkgray)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10"
+                      className="text-white text-lg font-bold hover:text-[var(--green-100)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10"
                       style={{ color: 'white' }}
                     >
                       {item.label}

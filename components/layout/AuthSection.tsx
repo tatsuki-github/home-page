@@ -22,12 +22,12 @@ export function AuthSection({ session }: AuthSectionProps) {
     return (
       <div className="flex items-center gap-2 sm:gap-3">
         {/* メールアドレスはデスクトップのみ表示 */}
-        <span className="hidden lg:inline text-sm text-zinc-600 dark:text-zinc-400 truncate max-w-[200px]">
+        <span className="hidden lg:inline text-sm text-[var(--neutral-500)] truncate max-w-[200px]">
           {session.user?.email}
         </span>
         <button
           onClick={handleLogout}
-          className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-50 transition-colors border border-zinc-300 dark:border-zinc-700 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-800 whitespace-nowrap"
+          className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-[var(--neutral-600)] hover:text-[var(--neutral-900)] transition-colors border border-[var(--neutral-300)] rounded-lg hover:bg-[var(--neutral-100)] whitespace-nowrap"
         >
           ログアウト
         </button>
@@ -38,7 +38,7 @@ export function AuthSection({ session }: AuthSectionProps) {
   return (
     <Link
       href="/login"
-      className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white dark:text-black bg-black dark:bg-white rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors whitespace-nowrap"
+      className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[var(--green-600)] rounded-lg hover:bg-[var(--green-700)] transition-colors whitespace-nowrap"
     >
       ログイン
     </Link>

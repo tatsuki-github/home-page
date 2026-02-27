@@ -29,7 +29,7 @@ export function Modal({ open, onClose, title, children, initialFocusSelector }: 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-6 sm:p-10" onClick={onClose}>
       <div
-        className="w-full max-w-5xl rounded-lg bg-white dark:bg-zinc-900 shadow-xl max-h-[80vh] overflow-y-auto"
+        className="w-full max-w-5xl rounded-lg bg-white shadow-[var(--shadow-xl)] max-h-[80vh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -37,9 +37,9 @@ export function Modal({ open, onClose, title, children, initialFocusSelector }: 
         onClick={(e) => e.stopPropagation()}
       >
         {title && (
-          <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800">
-            <h2 className="text-sm font-semibold">{title}</h2>
-            <button className="text-sm text-zinc-600 dark:text-zinc-400" onClick={onClose}>
+          <div className="flex items-center justify-between p-4 border-b border-[var(--neutral-200)]">
+            <h2 className="text-sm font-semibold text-[var(--neutral-900)]">{title}</h2>
+            <button className="text-sm text-[var(--neutral-500)] hover:text-[var(--neutral-700)] transition-colors" onClick={onClose}>
               閉じる
             </button>
           </div>

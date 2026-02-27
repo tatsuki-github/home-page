@@ -1,24 +1,113 @@
 @import "tailwindcss";
 
+/* =============================================
+   FABPRO Design System — Refactoring UI 準拠
+   ============================================= */
+
 :root {
   --background: #f8faf9;
   --foreground: #423f36;
-  
-  /* スペーシングスケール */
-  --spacing-xs: 0.5rem;   /* 8px */
-  --spacing-sm: 1rem;     /* 16px */
-  --spacing-md: 1.5rem;    /* 24px */
-  --spacing-lg: 2rem;      /* 32px */
-  --spacing-xl: 3rem;      /* 48px */
-  --spacing-2xl: 4rem;     /* 64px */
-  --spacing-3xl: 5rem;     /* 80px */
-  
-  /* タイポグラフィスケール */
-  --font-size-h1: 3rem;      /* 48px */
-  --font-size-h2: 2.5rem;     /* 40px */
-  --font-size-h3: 1.125rem;  /* 18px */
-  --font-size-body: 1rem;    /* 16px */
-  --font-size-small: 0.875rem; /* 14px */
+
+  /* ─── Primary カラー (Green) ─── */
+  --green-50:  hsl(147, 30%, 96%);
+  --green-100: hsl(147, 30%, 90%);
+  --green-200: hsl(147, 28%, 80%);
+  --green-300: hsl(147, 26%, 70%);
+  --green-400: hsl(147, 24%, 60%);
+  --green-500: hsl(147, 26%, 55%);  /* #69ad89 — Base */
+  --green-600: hsl(147, 28%, 45%);
+  --green-700: hsl(147, 32%, 36%);
+  --green-800: hsl(147, 34%, 26%);
+  --green-900: hsl(147, 36%, 18%);
+
+  /* ─── Accent カラー (Mustard) ─── */
+  --mustard-50:  hsl(44, 80%, 96%);
+  --mustard-100: hsl(44, 78%, 88%);
+  --mustard-200: hsl(44, 76%, 78%);
+  --mustard-300: hsl(44, 74%, 68%);
+  --mustard-400: hsl(44, 72%, 60%);
+  --mustard-500: hsl(44, 76%, 55%);  /* #e6bb34 — Base */
+  --mustard-600: hsl(44, 78%, 46%);
+  --mustard-700: hsl(44, 80%, 36%);
+  --mustard-800: hsl(44, 82%, 26%);
+  --mustard-900: hsl(44, 84%, 18%);
+
+  /* ─── Neutrals ─── */
+  --neutral-50:  hsl(50, 8%, 97%);   /* #f8faf9 — 背景 */
+  --neutral-100: hsl(50, 6%, 92%);
+  --neutral-200: hsl(48, 5%, 84%);
+  --neutral-300: hsl(46, 4%, 72%);   /* ボーダー */
+  --neutral-400: hsl(44, 2%, 62%);   /* #a09fa0 — サブテキスト */
+  --neutral-500: hsl(42, 3%, 50%);
+  --neutral-600: hsl(42, 5%, 38%);
+  --neutral-700: hsl(44, 8%, 28%);   /* #423f36 — テキスト */
+  --neutral-800: hsl(44, 12%, 20%);
+  --neutral-900: hsl(44, 15%, 15%);  /* #2a2720 — 最暗テキスト */
+
+  /* ─── Supporting: Red (エラー/危険) ─── */
+  --red-50:  hsl(0, 80%, 97%);
+  --red-100: hsl(0, 76%, 90%);
+  --red-200: hsl(0, 72%, 80%);
+  --red-300: hsl(0, 68%, 68%);
+  --red-400: hsl(0, 70%, 58%);
+  --red-500: hsl(0, 72%, 50%);
+  --red-600: hsl(0, 74%, 42%);
+  --red-700: hsl(0, 76%, 34%);
+  --red-800: hsl(0, 78%, 26%);
+  --red-900: hsl(0, 80%, 18%);
+
+  /* ─── Supporting: Blue (情報) ─── */
+  --blue-50:  hsl(210, 70%, 96%);
+  --blue-100: hsl(210, 68%, 88%);
+  --blue-500: hsl(210, 70%, 50%);
+  --blue-700: hsl(210, 72%, 36%);
+
+  /* ─── Mint (サブカラー) ─── */
+  --mint-100: hsl(150, 18%, 90%);
+  --mint-200: hsl(150, 18%, 84%);  /* #c6d8cf */
+  --mint-300: hsl(150, 16%, 76%);
+
+  /* ─── スペーシングスケール (制約ベース) ─── */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  /* ─── タイポグラフィスケール (Fluid) ─── */
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18→20px */
+  --text-2xl:  clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);      /* 20→24px */
+  --text-3xl:  clamp(1.5rem, 1.25rem + 0.65vw, 1.875rem);   /* 24→30px */
+  --text-4xl:  clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);     /* 28→36px */
+  --text-5xl:  clamp(2rem, 1.5rem + 1.3vw, 3rem);           /* 32→48px */
+
+  /* ─── シャドウ 5 段階エレベーション (二重シャドウ) ─── */
+  --shadow-sm:  0 1px 2px hsla(0, 0%, 0%, 0.06),
+                0 1px 3px hsla(0, 0%, 0%, 0.1);
+  --shadow-md:  0 2px 4px hsla(0, 0%, 0%, 0.06),
+                0 4px 6px hsla(0, 0%, 0%, 0.1);
+  --shadow-lg:  0 4px 6px hsla(0, 0%, 0%, 0.07),
+                0 5px 15px hsla(0, 0%, 0%, 0.1);
+  --shadow-xl:  0 10px 15px hsla(0, 0%, 0%, 0.08),
+                0 15px 35px hsla(0, 0%, 0%, 0.15);
+  --shadow-2xl: 0 10px 10px hsla(0, 0%, 0%, 0.04),
+                0 20px 25px hsla(0, 0%, 0%, 0.15);
+
+  /* ─── レガシー互換エイリアス ─── */
+  --font-size-h1: var(--text-5xl);
+  --font-size-h2: var(--text-3xl);
+  --font-size-h3: var(--text-xl);
+  --font-size-body: var(--text-base);
+  --font-size-small: var(--text-sm);
 }
 
 @theme inline {
@@ -26,107 +115,117 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
-  /* FABPROカラーパレット */
-  --color-green: #69ad89;
-  --color-mintgreen: #c6d8cf;
-  --color-darkgray: #423f36;
-  --color-darkgray-darker: #2a2720;
-  --color-gray: #a09fa0;
-  --color-mustard: #e6bb34;
-  --color-white: #f8faf9;
+
+  /* FABPROカラーパレット — テーマ変数 */
+  --color-green: var(--green-500);
+  --color-green-light: var(--green-100);
+  --color-green-dark: var(--green-700);
+  --color-mintgreen: var(--mint-200);
+  --color-darkgray: var(--neutral-700);
+  --color-darkgray-darker: var(--neutral-900);
+  --color-gray: var(--neutral-400);
+  --color-mustard: var(--mustard-500);
+  --color-mustard-light: var(--mustard-100);
+  --color-mustard-dark: var(--mustard-700);
+  --color-white: var(--neutral-50);
 }
 
-html {
-  font-size: 16px;
-  color-scheme: light;
-}
-
-body {
-  background-color: var(--color-white);
-  color: var(--color-darkgray);
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "ヒラギノ角ゴ W3", "Yu Gothic", "Meiryo", sans-serif;
-  font-size: 1rem;
-  line-height: 1.625; /* leading-relaxed */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Arialフォントスタイル */
-.arial {
-  font-family: "Arial", sans-serif;
-  font-size: 48px;
-}
-
-@media (max-width: 640px) {
-  .arial {
-    font-size: 24px;
+/* ─── Base element styles ─── */
+/* @layer base → Tailwind utilities が常にオーバーライド可能 */
+@layer base {
+  html {
+    font-size: 16px;
+    color-scheme: light;
   }
-}
 
-/* 見出し2 */
-h2 {
-  text-align: center;
-  font-size: var(--font-size-h2);
-  margin: 0 auto 1.5rem auto;
-  line-height: 1.75;
-  color: var(--color-darkgray-darker);
-  font-weight: 700;
-}
+  body {
+    background-color: var(--neutral-50);
+    color: var(--neutral-700);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "ヒラギノ角ゴ W3", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.625;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-@media (max-width: 640px) {
   h2 {
-    font-size: 24px;
-    margin-bottom: 1rem;
-  }
-}
-
-/* 見出し3 */
-h3 {
-  font-size: var(--font-size-h3);
-  line-height: 1.75;
-  margin-bottom: 1rem;
-  color: var(--color-darkgray-darker);
-  font-weight: 600;
-}
-
-@media (max-width: 640px) {
-  h3 {
-    font-size: var(--font-size-small);
+    text-align: center;
+    font-size: var(--text-3xl);
+    margin: 0 auto var(--space-6) auto;
     line-height: 1.4;
+    color: var(--neutral-900);
+    font-weight: 700;
   }
-}
 
-/* 本文 */
-p {
-  font-size: var(--font-size-body);
-  line-height: 1.625; /* leading-relaxed */
-  margin-bottom: 1rem;
-  color: var(--color-darkgray);
-}
+  h3 {
+    font-size: var(--text-xl);
+    line-height: 1.5;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-900);
+    font-weight: 600;
+  }
 
-@media (max-width: 768px) {
   p {
-    font-size: var(--font-size-small);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-700);
+  }
+
+  @media (max-width: 768px) {
+    p {
+      font-size: var(--text-sm);
+    }
+  }
+
+  /* リンク — color は各コンポーネントで明示指定。グローバル color 指定を削除し
+     Tailwind utilities (text-white 等) とのカスケード競合を根本解決 */
+  a {
+    transition: color 0.2s ease;
+  }
+
+  /* フォーカスリング — キーボードナビゲーション可視化 (WCAG 2.4.7) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--green-400);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-/* リンク */
-a {
-  color: var(--color-green);
-  transition: color 0.2s ease;
+/* ─── Component styles ─── */
+@layer components {
+  .section-heading {
+    font-family: "Arial", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: center;
+    color: var(--neutral-900);
+    position: relative;
+    padding-bottom: var(--space-3);
+  }
+
+  .section-heading::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background-color: var(--green-500);
+    margin: var(--space-3) auto 0;
+    border-radius: 2px;
+  }
+
+  .arial {
+    font-family: "Arial", sans-serif;
+    font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem);
+  }
 }
 
-/* ヘッダー内のリンクは除外 */
-header a {
-  color: inherit;
-}
-
-a:hover {
-  color: var(--color-darkgray);
-}
-
-/* line-clamp utility */
+/* ─── Utility ─── */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -134,40 +233,50 @@ a:hover {
   overflow: hidden;
 }
 
-/* 記事内容内の段落 */
+.prose-width {
+  max-width: 65ch;
+}
+
+/* ─── Footer リンク (SNSアイコン白色保証) ─── */
+footer a {
+  color: var(--neutral-50);
+}
+footer a:hover {
+  color: var(--green-100);
+}
+
+/* ─── 記事内容内の段落 ─── */
 .main__article--contents p {
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   line-height: 2;
 }
 
-/* 記事内容内のリンク */
 .main__article--contents a {
-  color: var(--color-green);
+  color: var(--green-600);
   text-decoration: underline;
+  text-underline-offset: 2px;
   transition: color 0.2s ease;
 }
 
 .main__article--contents a:hover {
-  color: var(--color-darkgray-darker);
+  color: var(--green-800);
 }
 
-/* 記事内容内のリスト */
 .main__article--contents ul,
 .main__article--contents ol {
-  margin: 1rem 0;
-  padding-left: 2rem;
+  margin: var(--space-4) 0;
+  padding-left: var(--space-8);
 }
 
 .main__article--contents li {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
   line-height: 2;
 }
 
-/* 記事内容内の強調テキスト */
 .main__article--contents strong,
 .main__article--contents b {
   font-weight: 600;
-  color: var(--color-darkgray-darker);
+  color: var(--neutral-900);
 }
 
 .main__article--contents em,
@@ -175,67 +284,64 @@ a:hover {
   font-style: italic;
 }
 
-/* 記事内容内の見出し */
 .main__article--contents h3 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
 }
 
 .main__article--contents h4 {
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
 }
 
-/* 記事内容内のblockquote */
+/* ─── 記事内容: blockquote (アクセントボーダー) ─── */
 .main__article--contents blockquote {
-  border-left: 4px solid var(--color-mintgreen);
-  padding-left: 1rem;
-  margin: 1.5rem 0;
-  color: var(--color-gray);
+  border-left: 4px solid var(--green-300);
+  padding-left: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--neutral-500);
   font-style: italic;
 }
 
-/* 記事内容内のhr */
 .main__article--contents hr {
   border: none;
-  border-top: 1px solid var(--color-mintgreen);
-  margin: 2rem 0;
+  border-top: 1px solid var(--neutral-200);
+  margin: var(--space-8) 0;
 }
 
-/* Ensure text on mustard (黄土色) backgrounds is white for accessibility */
+/* ─── Mustard 背景のテキスト保証 ─── */
 [class*="bg-[var(--color-mustard)]"],
 [class*="bg-[#e6bb34]"] {
-  color: var(--color-white) !important;
+  color: var(--neutral-50) !important;
 }
 
 [class*="bg-[var(--color-mustard)]"] *,
 [class*="bg-[#e6bb34]"] * {
-  color: var(--color-white) !important;
+  color: var(--neutral-50) !important;
 }
 
-/* Utility: force element text to white (useful for buttons/links) */
 .force-white {
-  color: var(--color-white) !important;
+  color: var(--neutral-50) !important;
 }
 .force-white * {
-  color: var(--color-white) !important;
+  color: var(--neutral-50) !important;
 }
 
-/* 記事内容内のcode */
+/* ─── 記事内容: code ─── */
 .main__article--contents code {
-  background-color: #f5f5f5;
+  background-color: var(--neutral-100);
   padding: 0.2rem 0.4rem;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: monospace;
   font-size: 0.9em;
 }
 
 .main__article--contents pre {
-  background-color: #f5f5f5;
-  padding: 1rem;
-  border-radius: 5px;
+  background-color: var(--neutral-100);
+  padding: var(--space-4);
+  border-radius: 8px;
   overflow-x: auto;
-  margin: 1rem 0;
+  margin: var(--space-4) 0;
 }
 
 .main__article--contents pre code {
@@ -243,15 +349,15 @@ a:hover {
   padding: 0;
 }
 
-/* 記事内容内の画像は100%幅 */
+/* ─── 記事内容: 画像 ─── */
 .main__article--contents img {
   width: 100% !important;
   height: auto !important;
   display: block !important;
-  margin: 1rem auto !important;
+  margin: var(--space-4) auto !important;
+  border-radius: 8px;
 }
 
-/* 画像リンクのスタイル */
 .main__article--contents a img {
   transition: opacity 0.3s ease;
 }
@@ -260,31 +366,33 @@ a:hover {
   opacity: 0.8;
 }
 
-/* 記事内容内の表 */
+/* ─── 記事内容: テーブル ─── */
 .main__article--contents table {
   width: 100% !important;
   border-collapse: collapse !important;
   border-spacing: 0 !important;
-  margin: 1.5rem 0 !important;
-  border: 1px solid var(--color-darkgray) !important; /* 表の外枠 */
+  margin: var(--space-6) 0 !important;
+  border: 1px solid var(--neutral-300) !important;
   display: table !important;
-  background-color: #fff !important;
+  background-color: var(--neutral-50) !important;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .main__article--contents th,
 .main__article--contents td {
-  border: 1px solid var(--color-darkgray) !important;
-  padding: 0.75rem !important;
+  border: 1px solid var(--neutral-300) !important;
+  padding: var(--space-3) !important;
   text-align: center !important;
   vertical-align: middle !important;
   display: table-cell !important;
 }
 
 .main__article--contents th {
-  background-color: #d3d3d3 !important;
+  background-color: var(--neutral-100) !important;
   font-weight: 600 !important;
-  border: 1px solid var(--color-darkgray) !important;
-  color: var(--color-darkgray-darker) !important;
+  border: 1px solid var(--neutral-300) !important;
+  color: var(--neutral-900) !important;
 }
 
 .main__article--contents tr {
@@ -299,24 +407,22 @@ a:hover {
   display: table-row-group !important;
 }
 
-/* 表の最初の行と最後の行の境界線を強調 */
 .main__article--contents thead th {
-  border-bottom: 2px solid var(--color-darkgray) !important;
+  border-bottom: 2px solid var(--neutral-400) !important;
 }
 
 .main__article--contents tbody tr:last-child td {
-  border-bottom: 1px solid var(--color-darkgray) !important;
+  border-bottom: 1px solid var(--neutral-300) !important;
 }
 
-/* テーブルのレスポンシブ対応 */
 @media (max-width: 768px) {
   .main__article--contents table {
-    font-size: 0.875rem !important;
+    font-size: var(--text-sm) !important;
   }
-  
+
   .main__article--contents th,
   .main__article--contents td {
-    padding: 0.5rem !important;
+    padding: var(--space-2) !important;
   }
 }
 
@@ -331,54 +437,73 @@ a:hover {
   }
 }
 
-/* NEWSセクションのスライダー内のタイトル */
+/* ─── NEWS スライダー内タイトル ─── */
 .news .swiper-slide .swiper-slide-contents,
 .news .swiper-slide [class*="bg-black"] p {
   color: white !important;
 }
 
-/* コンテナの統一スタイル */
+/* ─── Swiper テーマカラー上書き (デフォルト青 → FABPRO グリーン) ─── */
+/* Swiper CSS はコンポーネント import 経由で globals.css 後に読み込まれるため
+   !important で強制上書きが必要 */
+
+/* ページネーションドット */
+.swiper-pagination-bullet {
+  background: var(--neutral-300) !important;
+  opacity: 0.5 !important;
+  width: 10px !important;
+  height: 10px !important;
+}
+.swiper-pagination-bullet-active {
+  background: var(--green-500) !important;
+  opacity: 1 !important;
+}
+
+/* ナビゲーション矢印 — 白 + ドロップシャドウで視認性確保 */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--neutral-50) !important;
+  --swiper-navigation-size: 28px;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  color: var(--neutral-50) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  font-size: 28px !important;
+}
+
+/* ─── コンテナ統一 ─── */
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1rem; /* モバイル: 16px */
+  padding: 0 var(--space-4);
 }
 
 @media (min-width: 768px) {
   .container {
-    padding: 0 1.5rem; /* タブレット: 24px */
+    padding: 0 var(--space-6);
   }
 }
 
 @media (min-width: 1024px) {
   .container {
-    padding: 0 2rem; /* デスクトップ: 32px */
+    padding: 0 var(--space-8);
   }
 }
 
-/* Force light theme colors even when system is in dark mode */
+/* ─── ライトモード強制 ─── */
 @media (prefers-color-scheme: dark) {
   :root, html {
     color-scheme: light;
     --background: #f8faf9;
     --foreground: #423f36;
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-white: #f8faf9;
-    --color-darkgray: #423f36;
-    --color-darkgray-darker: #2a2720;
-    --color-gray: #a09fa0;
-    --color-green: #69ad89;
-    --color-mintgreen: #c6d8cf;
-    --color-mustard: #e6bb34;
   }
 
   body {
-    background-color: var(--color-white) !important;
-    color: var(--color-darkgray) !important;
+    background-color: var(--neutral-50) !important;
+    color: var(--neutral-700) !important;
   }
 
-  /* Prevent automatic dark-mode image/filter adjustments */
   img, svg, video {
     filter: none !important;
     background-color: transparent !important;
@@ -637,5 +762,25 @@ a:hover {
 /* Selection highlight */
 .note-rich-editor ::selection {
   background: #bfdbfe;
+}
+
+/* ─── <details> / <summary> ─── */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ─── Reduced Motion (Postel's Law) ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
