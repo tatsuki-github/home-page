@@ -52,7 +52,7 @@ export default async function ArticlePage() {
       return (
         <section
           key={section.tag}
-          className="w-full flex flex-wrap justify-center mb-12 md:mb-20 gap-0"
+          className="w-full flex flex-wrap justify-center mb-12 md:mb-24 gap-0"
         >
           <article
             className="w-full md:w-1/2 h-auto p-4 md:p-6 bg-[var(--neutral-50)] overflow-hidden rounded-l-lg"

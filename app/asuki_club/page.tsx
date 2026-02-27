@@ -33,7 +33,7 @@ export default async function AsukiClubPage({ searchParams }: AsukiClubPageProps
   return (
     <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row pt-8 md:pt-12">
       <main className="main w-full md:w-auto">
-        <h2 className="main__title text-xl md:text-2xl lg:text-3xl mb-4">飛貴倶楽部</h2>
+        <h2 className="main__title text-xl md:text-2xl lg:text-3xl mb-6">飛貴倶楽部</h2>
         <p className="text-lg md:text-xl text-[var(--neutral-400)] italic mb-6">coming soon...</p>
         {paginatedPosts.length > 0 ? (
           <>

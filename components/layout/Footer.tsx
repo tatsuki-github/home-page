@@ -16,7 +16,7 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 md:mt-24 bg-[var(--green-600)] pt-10 md:pt-14 px-4 md:px-6 lg:px-8 pb-8">
+    <footer className="mt-16 md:mt-24 bg-[var(--green-600)] pt-12 md:pt-16 px-4 md:px-6 lg:px-8 pb-8">
       {/* サイトナビゲーション */}
       <nav aria-label="フッターナビゲーション" className="max-w-3xl mx-auto mb-8">
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
