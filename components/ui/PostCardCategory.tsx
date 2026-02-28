@@ -13,7 +13,7 @@ export function PostCardCategory({ post, clampTitle = true }: PostCardProps) {
 
   return (
     <article
-      className="w-full bg-[var(--neutral-50)] overflow-hidden rounded-lg border-t-4 border-[var(--green-500)] hover:-translate-y-1 transition-all duration-300 ease-out"
+      className="w-full bg-[var(--neutral-50)] overflow-hidden rounded-xl border-t-[3px] border-[var(--green-500)] hover:-translate-y-1.5 transition-all duration-300 ease-out hover:shadow-[var(--shadow-lg)]"
       style={{ boxShadow: 'var(--shadow-md)' }}
     >
       <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
@@ -23,7 +23,7 @@ export function PostCardCategory({ post, clampTitle = true }: PostCardProps) {
             alt={post.title}
             fill
             sizes="(max-width: 768px) 100vw, 32vw"
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 ease-out z-10" />
           {post.hasAsukiSticker && (

@@ -46,7 +46,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row pt-8 md:pt-12" id="search">
-      <main className="main w-full md:w-auto">
+      <main id="main" className="main w-full md:w-auto">
         <h1 className="section-heading arial mb-8 md:mb-12">検索結果</h1>
         {/* 検索フォーム */}
         {category && category !== 'article' && (

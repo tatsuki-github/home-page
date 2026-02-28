@@ -2,11 +2,13 @@ import { getPostsByCategory } from '@/lib/posts/repository';
 import { PostCardArticle } from '@/components/ui/PostCardArticle';
 import { Pagination } from '@/components/ui/Pagination';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'レポート | FABPRO',
-  description: 'まきしの部屋のレポート記事一覧',
+  title: 'まきしの部屋 | FABPRO',
+  description: 'まきしによるランニングコラム・エッセイ。レポート記事一覧。',
 };
 
 interface MakishiRoomPageProps {
@@ -17,25 +19,42 @@ export default async function MakishiRoomPage({ searchParams }: MakishiRoomPageP
   const params = await searchParams;
   const currentPage = Number(params.page) || 1;
   const postsPerPage = 9;
-  
+
   const allPosts = await getPostsByCategory('article');
-  const filteredPosts = allPosts.filter(post => post.tags?.includes('まきしの部屋'));
-  
+  const filteredPosts = allPosts.filter((post) =>
+    post.tags?.includes('まきしの部屋'),
+  );
+
   const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
   const paginatedPosts = filteredPosts.slice(
     (currentPage - 1) * postsPerPage,
-    currentPage * postsPerPage
+    currentPage * postsPerPage,
   );
-  
+
   return (
-    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row pt-8 md:pt-12">
-      <main className="main w-full md:w-auto">
-        <h2 className="main__title text-xl md:text-2xl lg:text-3xl mb-6">レポート</h2>
+    <div
+      className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-center flex-col md:flex-row"
+      style={{ paddingTop: 'var(--space-8)', paddingBottom: 'var(--space-16)' }}
+    >
+      <main id="main" className="w-full">
+        <Breadcrumbs
+          items={[
+            { label: 'ホーム', href: '/' },
+            { label: 'ブログ', href: '/article' },
+            { label: 'まきしの部屋' },
+          ]}
+        />
+        <h1 className="section-heading arial" style={{ marginBottom: 'var(--space-8)' }}>
+          まきしの部屋
+        </h1>
+
         {paginatedPosts.length > 0 ? (
           <>
-            <section className="main__contents w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-              {paginatedPosts.map((post) => (
-                <PostCardArticle key={post.slug} post={post} />
+            <section className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+              {paginatedPosts.map((post, i) => (
+                <ScrollReveal key={post.slug} delay={i <= 2 ? (i as 0 | 1 | 2) : 0}>
+                  <PostCardArticle post={post} />
+                </ScrollReveal>
               ))}
             </section>
             {totalPages > 1 && (

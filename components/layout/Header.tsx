@@ -6,11 +6,163 @@ import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
+import { HEADER_NAV_ITEMS, isNavParent } from '@/lib/config/navigation';
+import type { NavItem, NavParentItem } from '@/lib/config/navigation';
 
-const NAV_ITEMS = [
-  { href: '/runspot', label: 'ランスポット' },
-  { href: '/article', label: '記事' },
-];
+// ─── アクティブ判定ヘルパー ───
+// pathname が item.href に前方一致する場合にアクティブとみなす
+function isActive(pathname: string, href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href + '/');
+}
+
+// ─── デスクトップ用ドロップダウンメニュー ───
+// Effective TypeScript 項目29: タグ付きユニオンで分岐
+function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+  const active = isActive(pathname, item.href);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  return (
+    <li
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <Link
+        href={item.href}
+        className={`text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 relative ${active ? 'bg-white/10' : ''}`}
+        style={{ color: 'white' }}
+        aria-current={active ? 'page' : undefined}
+      >
+        {item.label}
+        <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+        {/* アクティブインジケーター — 下部アクセントバー */}
+        {active && (
+          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-white rounded-full" />
+        )}
+      </Link>
+      {open && (
+        <ul className="absolute top-full left-0 mt-1 min-w-[200px] bg-white/95 backdrop-blur-md rounded-xl overflow-hidden z-50 border border-[var(--neutral-200)]" style={{ boxShadow: 'var(--shadow-lg)' }}>
+          {item.children.map((child) => {
+            const childActive = isActive(pathname, child.href);
+            return (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  className={`block px-5 py-3 text-sm font-medium transition-colors ${childActive ? 'bg-[var(--green-50)] text-[var(--green-700)] border-l-2 border-[var(--green-500)]' : 'text-[var(--neutral-700)] hover:bg-[var(--green-50)] hover:text-[var(--green-700)]'}`}
+                  aria-current={childActive ? 'page' : undefined}
+                >
+                  {child.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+// ─── デスクトップナビアイテム描画 ───
+function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string }) {
+  // 項目22: タグで分岐（型の絞り込み）
+  if (isNavParent(item)) {
+    return <DesktopDropdown item={item} pathname={pathname} />;
+  }
+  const active = isActive(pathname, item.href);
+  return (
+    <li>
+      <Link
+        href={item.href}
+        className={`text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 relative ${active ? 'bg-white/10' : ''}`}
+        style={{ color: 'white' }}
+        aria-current={active ? 'page' : undefined}
+      >
+        {item.label}
+        {active && (
+          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-white rounded-full" />
+        )}
+      </Link>
+    </li>
+  );
+}
+
+// ─── モバイルナビアイテム描画 ───
+function MobileNavItem({ item, onClose, pathname }: { item: NavItem; onClose: () => void; pathname: string }) {
+  const [expanded, setExpanded] = useState(false);
+
+  if (isNavParent(item)) {
+    const active = isActive(pathname, item.href);
+    return (
+      <li className="mb-2">
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className={`text-white text-lg font-bold hover:text-[var(--green-100)] transition-colors w-full text-left py-3 px-4 min-h-[44px] flex items-center justify-between rounded-lg hover:bg-white/10 ${active ? 'bg-white/10 border-l-2 border-white' : ''}`}
+          style={{ color: 'white' }}
+        >
+          {item.label}
+          <svg
+            className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        {expanded && (
+          <ul className="pl-4">
+            {item.children.map((child) => {
+              const childActive = isActive(pathname, child.href);
+              return (
+                <li key={child.href}>
+                  <Link
+                    href={child.href}
+                    onClick={onClose}
+                    className={`text-base font-medium transition-colors block py-2 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 ${childActive ? 'text-white border-l-2 border-white bg-white/10' : 'text-white/80 hover:text-white'}`}
+                    style={childActive ? { color: 'white' } : { color: 'rgba(255,255,255,0.8)' }}
+                    aria-current={childActive ? 'page' : undefined}
+                  >
+                    {child.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </li>
+    );
+  }
+
+  const active = isActive(pathname, item.href);
+  return (
+    <li className="mb-2">
+      <Link
+        href={item.href}
+        onClick={onClose}
+        className={`text-white text-lg font-bold hover:text-[var(--green-100)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 ${active ? 'bg-white/10 border-l-2 border-white' : ''}`}
+        style={{ color: 'white' }}
+        aria-current={active ? 'page' : undefined}
+      >
+        {item.label}
+      </Link>
+    </li>
+  );
+}
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,7 +192,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-[var(--green-600)] z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
+        className={`fixed top-0 left-0 w-full bg-[var(--green-600)]/95 backdrop-blur-md z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
           isOpen ? 'open' : ''
         }`}
         id="header"
@@ -63,16 +215,8 @@ export function Header() {
         {/* デスクトップメニュー */}
         <nav className="hidden md:block z-20">
           <ul className="flex gap-4 lg:gap-6">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10"
-                  style={{ color: 'white' }}
-                >
-                  {item.label}
-                </Link>
-              </li>
+            {HEADER_NAV_ITEMS.map((item) => (
+              <DesktopNavItem key={item.href} item={item} pathname={pathname} />
             ))}
           </ul>
         </nav>
@@ -118,17 +262,8 @@ export function Header() {
                 <span className="text-3xl font-light leading-none">×</span>
               </button>
               <ul className="flex flex-col pt-20 px-4">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.href} className="mb-2">
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      className="text-white text-lg font-bold hover:text-[var(--green-100)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10"
-                      style={{ color: 'white' }}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
+                {HEADER_NAV_ITEMS.map((item) => (
+                  <MobileNavItem key={item.href} item={item} onClose={closeMenu} pathname={pathname} />
                 ))}
               </ul>
             </nav>
