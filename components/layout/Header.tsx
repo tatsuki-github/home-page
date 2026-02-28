@@ -21,6 +21,8 @@ function isActive(pathname: string, href: string): boolean {
 function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
+  // Close delay timer to avoid accidental menu close when moving pointer
+  const closeTimerRef = useRef<number | null>(null);
   const active = isActive(pathname, item.href);
 
   useEffect(() => {
@@ -30,21 +32,50 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      if (closeTimerRef.current) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+    };
   }, []);
+
+  // Helpers to schedule/clear delayed close
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+  const scheduleClose = (delay = 180) => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpen(false);
+      closeTimerRef.current = null;
+    }, delay) as unknown as number;
+  };
 
   return (
     <li
       ref={ref}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={() => {
+        clearCloseTimer();
+        setOpen(true);
+      }}
+      onMouseLeave={() => scheduleClose()}
     >
       <Link
         href={item.href}
         className={`text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 relative ${active ? 'bg-white/10' : ''}`}
         style={{ color: 'white' }}
         aria-current={active ? 'page' : undefined}
+        onFocus={() => {
+          clearCloseTimer();
+          setOpen(true);
+        }}
+        onBlur={() => scheduleClose(220)}
       >
         {item.label}
         <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -56,7 +87,12 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
         )}
       </Link>
       {open && (
-        <ul className="absolute top-full left-0 mt-1 min-w-[200px] bg-white/95 backdrop-blur-md rounded-xl overflow-hidden z-50 border border-[var(--neutral-200)]" style={{ boxShadow: 'var(--shadow-lg)' }}>
+        <ul
+          className="absolute top-full left-0 mt-1 min-w-[200px] bg-white/95 backdrop-blur-md rounded-xl overflow-hidden z-50 border border-[var(--neutral-200)]"
+          style={{ boxShadow: 'var(--shadow-lg)' }}
+          onMouseEnter={() => clearCloseTimer()}
+          onMouseLeave={() => scheduleClose()}
+        >
           {item.children.map((child) => {
             const childActive = isActive(pathname, child.href);
             return (

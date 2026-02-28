@@ -29,7 +29,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   };
 
   return (
-    <nav aria-label="パンくずリスト" className="mb-6 md:mb-8">
+    <nav aria-label="パンくずリスト" className="mb-6 md:mb-8" style={{ marginTop: 'var(--space-6)' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
