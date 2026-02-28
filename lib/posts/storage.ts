@@ -1,32 +1,55 @@
-import { writeFile, unlink } from 'fs/promises';
-import path from 'path';
-import { config } from '@/lib/config';
-import { PostMetadata } from '@/types/post';
+import { PostMetadata, JsonPost, PostCategory } from '@/types/post';
 import { PostStorageError } from '@/lib/errors';
+import {
+  ensureContainerExists,
+  uploadArticleBlob,
+  deleteArticleBlob,
+} from '@/lib/blob/articles-client';
 
-export async function savePost(metadata: PostMetadata, content: string, htmlContent?: string): Promise<void> {
+function metadataToJsonPost(
+  metadata: PostMetadata,
+  content: string,
+  htmlContent?: string
+): JsonPost {
+  const base: JsonPost = {
+    title: metadata.title,
+    date: metadata.date,
+    slug: metadata.slug,
+    excerpt: metadata.excerpt ?? '',
+    content,
+  };
+  if (metadata.category !== undefined) {
+    base.category = metadata.category as PostCategory;
+  }
+  if (metadata.tags !== undefined && metadata.tags.length > 0) {
+    base.tags = metadata.tags;
+  }
+  if (metadata.thumbnail !== undefined && metadata.thumbnail !== '') {
+    base.thumbnail = metadata.thumbnail;
+  }
+  if (metadata.hasAsukiSticker === true) {
+    base.hasAsukiSticker = true;
+  }
+  if (metadata.published !== undefined) {
+    base.published = metadata.published;
+  }
+  if (htmlContent !== undefined && htmlContent !== '') {
+    base.htmlContent = htmlContent;
+  }
+  return base;
+}
+
+export async function savePost(
+  metadata: PostMetadata,
+  content: string,
+  htmlContent?: string
+): Promise<void> {
   try {
-    // ディレクトリが存在しない場合は作成
-    const { mkdir } = await import('fs/promises');
-    await mkdir(config.posts.directory, { recursive: true });
-
-    const filePath = path.join(config.posts.directory, `${metadata.slug}.json`);
-
-    const jsonPost: Record<string, any> = {
-      title: metadata.title,
-      date: metadata.date,
-      slug: metadata.slug,
-      excerpt: metadata.excerpt || '',
-      ...(metadata.category ? { category: metadata.category } : {}),
-      ...(metadata.tags && metadata.tags.length > 0 ? { tags: metadata.tags } : {}),
-      ...(metadata.thumbnail ? { thumbnail: metadata.thumbnail } : {}),
-      ...(metadata.hasAsukiSticker ? { hasAsukiSticker: true } : {}),
-      ...(metadata.published !== undefined ? { published: metadata.published } : {}),
-      content,
-      ...(htmlContent ? { htmlContent } : {}),
-    };
-
-    await writeFile(filePath, JSON.stringify(jsonPost, null, 2), 'utf-8');
+    await ensureContainerExists();
+    const blobName = `${metadata.slug}.json`;
+    const jsonPost = metadataToJsonPost(metadata, content, htmlContent);
+    const body = JSON.stringify(jsonPost, null, 2);
+    await uploadArticleBlob(blobName, body);
   } catch (error) {
     throw new PostStorageError(
       `Failed to save post: ${error instanceof Error ? error.message : 'Unknown error'}`
@@ -36,16 +59,11 @@ export async function savePost(metadata: PostMetadata, content: string, htmlCont
 
 export async function deletePost(slug: string): Promise<void> {
   try {
-    const filePath = path.join(config.posts.directory, `${slug}.json`);
-    await unlink(filePath);
+    const blobName = `${slug}.json`;
+    await deleteArticleBlob(blobName);
   } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
-      // ファイルが存在しない場合はエラーにしない（冪等性）
-      return;
-    }
     throw new PostStorageError(
       `Failed to delete post: ${error instanceof Error ? error.message : 'Unknown error'}`
     );
   }
 }
-

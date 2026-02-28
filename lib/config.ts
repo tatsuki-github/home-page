@@ -3,6 +3,7 @@ import path from 'path';
 export const config = {
   posts: {
     directory: process.env.POSTS_DIRECTORY || path.join(process.cwd(), 'content', 'posts'),
+    articlesContainerName: process.env.AZURE_ARTICLES_CONTAINER_NAME || 'articles',
   },
   validation: {
     slug: {

@@ -17,7 +17,11 @@ Azure Static Web Apps のサイズ制限 (250MB) を超えているため、画�
 AZURE_STORAGE_ACCOUNT_NAME=your-storage-account-name
 AZURE_STORAGE_ACCOUNT_KEY=your-storage-account-key
 AZURE_CONTAINER_NAME=images
+AZURE_ARTICLES_CONTAINER_NAME=articles
 ```
+
+- `AZURE_ARTICLES_CONTAINER_NAME`: 記事（JSON）を保存するコンテナ名。省略時は `articles`。
+- 画像用の `AZURE_CONTAINER_NAME` と同一ストレージアカウントを利用します。
 
 ### 2. 画像を Blob Storage にアップロード
 
@@ -64,6 +68,21 @@ npm run build
 ```
 
 ビルドプロセスでは、`public/images/` は除外されるため、サイズが大幅に削減されます。
+
+---
+
+## 記事（posts）の Blob 移行
+
+記事はローカルの `content/posts/` ではなく、Blob Storage の **articles** コンテナに保存されます。
+
+### 既存記事を Blob に移行する手順
+
+1. 上記のとおり環境変数を設定する（`AZURE_ARTICLES_CONTAINER_NAME` を設定するか、省略時は `articles` が使われます）。
+2. ローカルの `content/posts/*.json` を Blob に一括アップロードする：
+   ```bash
+   npm run upload-posts-to-blob
+   ```
+3. アプリはすでに Blob を参照する実装になっているため、デプロイ後は Blob が正規の保存先になります。ローカルの `content/posts/` はバックアップとして残しておいても構いませんが、本番では参照されません。
 
 ## トラブルシューティング
 
