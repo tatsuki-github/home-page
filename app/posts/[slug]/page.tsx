@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getPostBySlug, getAllPublishedPosts, getPreviousPost, getNextPost } from '@/lib/posts/repository';
+import { Breadcrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 interface PostPageProps {
@@ -51,10 +52,31 @@ export default async function PostPage({ params }: PostPageProps) {
     training: 'ランスポット',
     article: '記事',
   };
+
+  // パンくずリスト — カテゴリに応じた階層構造
+  const breadcrumbItems: BreadcrumbItem[] = [{ label: 'ホーム', href: '/' }];
+  switch (post.category) {
+    case 'article':
+      breadcrumbItems.push({ label: 'ブログ', href: '/article' });
+      break;
+    case 'training':
+      breadcrumbItems.push({ label: 'ランスポット情報', href: '/runspot' });
+      break;
+    case 'stadium':
+      breadcrumbItems.push({ label: 'ランスポット情報', href: '/runspot' });
+      breadcrumbItems.push({ label: '陸上競技場', href: '/runspot/stadium' });
+      break;
+    case 'race':
+      breadcrumbItems.push({ label: '大会情報', href: '/race' });
+      break;
+  }
+  breadcrumbItems.push({ label: post.title });
+
   return (
     <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 pt-8 md:pt-12 mb-0">
       <main className="main w-full">
-        <article className="main__article bg-[var(--neutral-50)] mt-6 rounded-lg overflow-hidden" style={{ boxShadow: 'var(--shadow-md)' }}>
+        <Breadcrumbs items={breadcrumbItems} />
+        <article className="main__article bg-[var(--neutral-50)] rounded-lg overflow-hidden" style={{ boxShadow: 'var(--shadow-md)' }}>
           {/* タイトルセクション */}
           <div className="main__article--title p-4 md:p-6 lg:p-8">
             {post.category && (post.category === 'training' || post.category === 'article') && (
