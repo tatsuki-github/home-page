@@ -1,4 +1,4 @@
-import { NavItem } from '@/lib/config/navigation';
+import type { NavItem, NavLeafItem, NavParentItem } from '@/lib/config/navigation';
 
-export type { NavItem };
+export type { NavItem, NavLeafItem, NavParentItem };
 

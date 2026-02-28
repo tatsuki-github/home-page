@@ -28,6 +28,16 @@ const nextConfig: NextConfig = {
         destination: '/posts/22_10_01',
         permanent: true,
       },
+      {
+        source: '/blog',
+        destination: '/article',
+        permanent: true,
+      },
+      {
+        source: '/stadium',
+        destination: '/runspot/stadium',
+        permanent: true,
+      },
     ];
   },
 };

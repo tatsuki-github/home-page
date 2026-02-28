@@ -1,112 +1,80 @@
-import { getPostsByCategory } from '@/lib/posts/repository';
-import { PostCardCategory } from '@/components/ui/PostCardCategory';
-import { SearchForm } from '@/components/ui/SearchForm';
-import { Pagination } from '@/components/ui/Pagination';
-import { EmptyState } from '@/components/ui/EmptyState';
+import { CategoryCard } from '@/components/ui/CategoryCard';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'ランスポット | FABPRO',
-  description: '福岡のランスポット情報',
+  title: 'ランスポット情報 | FABPRO',
+  description: '福岡のランニングスポット情報。陸上競技場・公園・おすすめコースをカテゴリ別に探せます。',
 };
 
-interface RunspotPageProps {
-  searchParams: Promise<{ page?: string; s?: string; check01?: string; check02?: string }>;
+// ─── ランスポットのサブカテゴリ定義 ───
+// Effective TypeScript 項目35: string より精度の高い型
+interface RunspotCategory {
+  readonly href: string;
+  readonly image: string;
+  readonly alt: string;
+  readonly description: string;
 }
 
-export default async function RunspotPage({ searchParams }: RunspotPageProps) {
-  const params = await searchParams;
-  const currentPage = parseInt(params.page || '1', 10);
-  const postsPerPage = 30;
+const RUNSPOT_CATEGORIES: readonly RunspotCategory[] = [
+  {
+    href: '/runspot/stadium',
+    image: 'https://fukuokarunning.blob.core.windows.net/images/practice_place.webp',
+    alt: '陸上競技場',
+    description: '福岡県内の陸上競技場の情報をまとめています',
+  },
+  {
+    href: '/runspot/park',
+    image: 'https://fukuokarunning.blob.core.windows.net/images/article.webp',
+    alt: '公園',
+    description: 'ランニングに適した公園情報をまとめています',
+  },
+  {
+    href: '/runspot/course',
+    image: 'https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp',
+    alt: 'コース',
+    description: 'おすすめのランニングコースを紹介しています',
+  },
+];
 
-  const trainingPosts = await getPostsByCategory('training');
-  const stadiumPosts = await getPostsByCategory('stadium');
-  let posts = [...trainingPosts, ...stadiumPosts];
-  const dedupe = new Map<string, typeof posts[0]>();
-  posts.forEach((p) => {
-    if (!dedupe.has(p.slug)) dedupe.set(p.slug, p);
-  });
-  posts = Array.from(dedupe.values());
-
-  if (params.s) {
-    const keyword = params.s.toLowerCase();
-    posts = posts.filter(
-      (post) =>
-        post.title.toLowerCase().includes(keyword) ||
-        post.excerpt?.toLowerCase().includes(keyword)
-    );
-  }
-
-  if (params.check01) {
-    const selectedTags = params.check01.split(',');
-    posts = posts.filter(
-      (post) => post.tags && selectedTags.every((tag) => post.tags!.includes(tag))
-    );
-  }
-
-  if (params.check02) {
-    const selectedTags = params.check02.split(',');
-    posts = posts.filter(
-      (post) => post.tags && selectedTags.every((tag) => post.tags!.includes(tag))
-    );
-  }
-
-  const totalPages = Math.ceil(posts.length / postsPerPage);
-  const paginatedPosts = posts.slice(
-    (currentPage - 1) * postsPerPage,
-    currentPage * postsPerPage
-  );
-
-  const tags = {
-    region: Array.from(new Set([
-      '福岡市',
-      '北九州市',
-      '宗像市',
-      '筑後市',
-      '糸島市',
-      '中央区',
-      '南公園',
-      '広域公園',
-      '桜坂',
-      '筑後広域公園',
-      '久留米市',
-    ])),
-    event: Array.from(new Set([
-      '短距離',
-      '中距離',
-      '長距離',
-      'クロスカントリー',
-      'リレー',
-      'フィールド',
-    ])),
-  };
-
+export default function RunspotPage() {
   return (
-    <div className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row pt-8 md:pt-12">
-      <main className="w-full md:w-auto">
-        <h1 className="section-heading arial mb-8 md:mb-12">ランスポット</h1>
-        <SearchForm category="training" tags={tags} />
+    <div
+      className="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-center flex-col md:flex-row"
+      style={{ paddingTop: 'var(--space-8)', paddingBottom: 'var(--space-16)' }}
+    >
+      <main id="main" className="w-full">
+        <Breadcrumbs items={[
+          { label: 'ホーム', href: '/' },
+          { label: 'ランスポット情報' },
+        ]} />
 
-        {paginatedPosts.length > 0 ? (
-          <>
-            <section className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-              {paginatedPosts.map((post) => (
-                <PostCardCategory key={post.slug} post={post} />
-              ))}
-            </section>
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              baseUrl="/runspot"
-            />
-          </>
-        ) : (
-          <EmptyState
-            emoji="🔍"
-            heading="該当する記事が見つかりません"
-            description="検索条件を変更して再度お試しください"
-          />
-        )}
+        {/* Primary: ページ見出し */}
+        <div className="text-center" style={{ marginBottom: 'var(--space-8)' }}>
+          <h1 className="section-heading arial mb-2">ランスポット情報</h1>
+          {/* Secondary: コンテキスト補足 */}
+          <p
+            className="text-[var(--neutral-500)] max-w-lg mx-auto"
+            style={{ fontSize: 'var(--text-base)' }}
+          >
+            カテゴリを選んでランニングスポットを探しましょう
+          </p>
+        </div>
+
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {RUNSPOT_CATEGORIES.map((cat, i) => (
+            <ScrollReveal key={cat.href} delay={i as 0 | 1 | 2}>
+              <CategoryCard href={cat.href} image={cat.image} alt={cat.alt} />
+              <p
+                className="text-[var(--neutral-500)] text-center"
+                style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-sm)' }}
+              >
+                {cat.description}
+              </p>
+            </ScrollReveal>
+          ))}
+        </div>
       </main>
     </div>
   );

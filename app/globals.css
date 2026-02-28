@@ -67,28 +67,28 @@
   --mint-200: hsl(150, 18%, 84%);  /* #c6d8cf */
   --mint-300: hsl(150, 16%, 76%);
 
-  /* ─── スペーシングスケール (制約ベース) ─── */
-  --space-1:  0.25rem;  /* 4px */
-  --space-2:  0.5rem;   /* 8px */
-  --space-3:  0.75rem;  /* 12px */
-  --space-4:  1rem;     /* 16px */
-  --space-6:  1.5rem;   /* 24px */
-  --space-8:  2rem;     /* 32px */
-  --space-12: 3rem;     /* 48px */
-  --space-16: 4rem;     /* 64px */
-  --space-24: 6rem;     /* 96px */
-  --space-32: 8rem;     /* 128px */
+  /* ─── スペーシングスケール (制約ベース — 中〜大サイズは fluid clamp) ─── */
+  --space-1:  0.25rem;  /* 4px — 固定 */
+  --space-2:  0.5rem;   /* 8px — 固定 */
+  --space-3:  0.75rem;  /* 12px — 固定 */
+  --space-4:  1rem;     /* 16px — 固定 */
+  --space-6:  clamp(1.25rem, 1rem + 0.5vw, 1.5rem);     /* 20→24px */
+  --space-8:  clamp(1.5rem,  1.25rem + 0.75vw, 2rem);    /* 24→32px */
+  --space-12: clamp(2.5rem,  2rem + 1vw,  3rem);          /* 40→48px */
+  --space-16: clamp(3rem,    2.5rem + 1.5vw, 4rem);       /* 48→64px */
+  --space-24: clamp(4rem,    3rem + 2vw,  6rem);           /* 64→96px */
+  --space-32: clamp(5rem,    4rem + 2.5vw, 8rem);          /* 80→128px */
 
-  /* ─── タイポグラフィスケール (Fluid) ─── */
-  --text-xs:   0.75rem;   /* 12px */
-  --text-sm:   0.875rem;  /* 14px */
-  --text-base: 1rem;      /* 16px */
-  --text-lg:   1.125rem;  /* 18px */
-  --text-xl:   clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18→20px */
-  --text-2xl:  clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);      /* 20→24px */
-  --text-3xl:  clamp(1.5rem, 1.25rem + 0.65vw, 1.875rem);   /* 24→30px */
-  --text-4xl:  clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);     /* 28→36px */
-  --text-5xl:  clamp(2rem, 1.5rem + 1.3vw, 3rem);           /* 32→48px */
+  /* ─── タイポグラフィスケール (Fluid — 全段階 clamp) ─── */
+  --text-xs:   clamp(0.7rem,   0.66rem + 0.2vw,  0.8rem);     /* 11→13px */
+  --text-sm:   clamp(0.8rem,   0.76rem + 0.2vw,  0.9rem);     /* 13→14px */
+  --text-base: clamp(0.938rem, 0.9rem  + 0.2vw,  1.063rem);   /* 15→17px */
+  --text-lg:   clamp(1.063rem, 1rem    + 0.3vw,  1.188rem);   /* 17→19px */
+  --text-xl:   clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);     /* 18→20px */
+  --text-2xl:  clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);        /* 20→24px */
+  --text-3xl:  clamp(1.5rem, 1.25rem + 0.65vw, 1.875rem);     /* 24→30px */
+  --text-4xl:  clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);       /* 28→36px */
+  --text-5xl:  clamp(2rem, 1.5rem + 1.3vw, 3rem);             /* 32→48px */
 
   /* ─── シャドウ 5 段階エレベーション (二重シャドウ) ─── */
   --shadow-sm:  0 1px 2px hsla(0, 0%, 0%, 0.06),
@@ -113,8 +113,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-noto-sans-jp), var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-oswald);
 
   /* FABPROカラーパレット — テーマ変数 */
   --color-green: var(--green-500);
@@ -130,6 +131,29 @@
   --color-white: var(--neutral-50);
 }
 
+/* ─── Skip-to-content (Postel's Law / WCAG 2.4.1) ─── */
+.skip-to-content {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--green-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow-lg);
+  transition: top 0.2s ease;
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  top: 0;
+  outline: 2px solid var(--green-400);
+  outline-offset: 2px;
+}
+
 /* ─── Base element styles ─── */
 /* @layer base → Tailwind utilities が常にオーバーライド可能 */
 @layer base {
@@ -141,9 +165,11 @@
   body {
     background-color: var(--neutral-50);
     color: var(--neutral-700);
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "ヒラギノ角ゴ W3", "Yu Gothic", "Meiryo", sans-serif;
+    font-family: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
     font-size: var(--text-base);
-    line-height: 1.625;
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+    font-feature-settings: "palt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -152,14 +178,16 @@
     text-align: center;
     font-size: var(--text-3xl);
     margin: 0 auto var(--space-6) auto;
-    line-height: 1.4;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
     color: var(--neutral-900);
     font-weight: 700;
   }
 
   h3 {
     font-size: var(--text-xl);
-    line-height: 1.5;
+    line-height: 1.35;
+    letter-spacing: 0;
     margin-bottom: var(--space-4);
     color: var(--neutral-900);
     font-weight: 600;
@@ -200,9 +228,10 @@
 /* ─── Component styles ─── */
 @layer components {
   .section-heading {
-    font-family: "Arial", sans-serif;
+    font-family: var(--font-oswald), "Arial", sans-serif;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     text-align: center;
     color: var(--neutral-900);
     position: relative;
@@ -212,16 +241,22 @@
   .section-heading::after {
     content: '';
     display: block;
-    width: 48px;
+    width: 40px;
     height: 3px;
     background-color: var(--green-500);
-    margin: var(--space-3) auto 0;
+    margin: var(--space-2) auto 0;
     border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  .section-heading:hover::after {
+    width: 64px;
   }
 
   .arial {
-    font-family: "Arial", sans-serif;
+    font-family: var(--font-oswald), "Arial", sans-serif;
     font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem);
+    letter-spacing: 0.06em;
   }
 }
 
@@ -235,6 +270,47 @@
 
 .prose-width {
   max-width: 65ch;
+}
+
+/* ─── シャドウエレベーション遷移 (CSS-only — RSC互換) ─── */
+.card-shadow-lift {
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-shadow-lift:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.link-card-shadow {
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.link-card-shadow:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* セクション間の統一パディング — ページ間で一貫した余白 */
+.section-padding {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-24);
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
 }
 
 /* ─── Footer リンク (SNSアイコン白色保証) ─── */
@@ -771,6 +847,72 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
+
+/* ─── Scroll Reveal アニメーション ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 遅延バリエーション — カードのスタッガー表示に使用 */
+.scroll-reveal-delay-1 { transition-delay: 0.1s; }
+.scroll-reveal-delay-2 { transition-delay: 0.2s; }
+.scroll-reveal-delay-3 { transition-delay: 0.3s; }
+.scroll-reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Hero エントリーアニメーション ─── */
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  animation: scaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.15s; }
+.animate-delay-2 { animation-delay: 0.3s; }
+.animate-delay-3 { animation-delay: 0.45s; }
 
 /* ─── Reduced Motion (Postel's Law) ─── */
 @media (prefers-reduced-motion: reduce) {

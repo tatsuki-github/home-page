@@ -12,6 +12,14 @@ interface SearchFormProps {
   };
 }
 
+// Effective TypeScript 項目59: Record で全キーの網羅を強制
+const CATEGORY_ROUTE_MAP: Record<SearchFormProps['category'], string> = {
+  training: '/runspot/park',
+  stadium: '/runspot/stadium',
+  race: '/race',
+  article: '/article',
+};
+
 export function SearchForm({ category, tags }: SearchFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -35,7 +43,7 @@ export function SearchForm({ category, tags }: SearchFormProps) {
     if (selectedTags02.length > 0) {
       params.set('check02', selectedTags02.join(','));
     }
-    router.push(`/${category === 'training' ? 'runspot' : category}?${params.toString()}`);
+    router.push(`${CATEGORY_ROUTE_MAP[category]}?${params.toString()}`);
   };
 
   const handleTagChange01 = (tag: string) => {

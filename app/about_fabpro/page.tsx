@@ -232,12 +232,11 @@ export default async function AboutFabproPage() {
                   {/* CTA — ButtonLink コンポーネント */}
                   <div className="pt-3">
                     <ButtonLink
-                      href="https://fabprohp.wixsite.com/withlete-fukuoka"
+                      href="/withlete"
                       variant="secondary"
-                      external
                       style={{ color: 'var(--green-700)', borderColor: 'var(--green-600)' }}
                     >
-                      Withleteが取り組む活動 ↗
+                      Withleteが取り組む活動 →
                     </ButtonLink>
                   </div>
                 </div>
