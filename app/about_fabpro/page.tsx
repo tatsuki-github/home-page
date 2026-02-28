@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/Button';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'FABPRO.jpについて | FABPRO',
-  description: 'FABPRO.jpについて',
+  description: '福岡の陸上競技・ランニング情報サイト FABPRO.jp の紹介。コンセプト・スタッフ・運営団体 Withlete について。',
 };
 
 /* ─── スタッフデータ ─── */
@@ -45,8 +47,11 @@ const STAFF = [
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <h3
-      className="text-base md:text-lg font-bold text-white py-3 px-6 rounded-lg mb-8 border-l-4"
+      className="font-bold text-white rounded-lg border-l-4"
       style={{
+        fontSize: 'var(--text-lg)',
+        padding: 'var(--space-3) var(--space-6)',
+        marginBottom: 'var(--space-8)',
         backgroundColor: 'var(--green-500)',
         borderLeftColor: 'var(--green-800)',
       }}
@@ -58,190 +63,239 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 
 export default async function AboutFabproPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8 pt-8 md:pt-12">
-      <main className="w-full">
+    <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-8)' }}>
+      <Breadcrumbs items={[
+        { label: 'ホーム', href: '/' },
+        { label: 'FABPRO.jpについて' },
+      ]} />
+      <main id="main" className="w-full">
         <article
           className="bg-[var(--neutral-50)] rounded-lg overflow-hidden"
           style={{ boxShadow: 'var(--shadow-lg)' }}
         >
           {/* ─── ヘッダー ─── */}
-          <div className="p-8 md:p-12 text-center">
-            <h1 className="text-2xl md:text-3xl font-bold text-[var(--neutral-900)] mb-8">
-              FABPRO.jpについて
-            </h1>
-            <Image
-              src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
-              alt="FABPRO ロゴ"
-              width={400}
-              height={400}
-              className="w-[50%] max-w-[280px] h-auto mx-auto rounded-lg"
-              sizes="(max-width: 768px) 50vw, 280px"
-            />
-          </div>
+          <ScrollReveal>
+            <div className="text-center" style={{ padding: 'var(--space-12) var(--space-8)', }}>
+              <h1
+                className="font-bold text-[var(--neutral-900)]"
+                style={{ fontSize: 'var(--text-3xl)', marginBottom: 'var(--space-8)' }}
+              >
+                FABPRO.jpについて
+              </h1>
+              <Image
+                src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
+                alt="FABPRO ロゴ"
+                width={400}
+                height={400}
+                className="w-[50%] max-w-[280px] h-auto mx-auto rounded-lg"
+                sizes="(max-width: 768px) 50vw, 280px"
+              />
+            </div>
+          </ScrollReveal>
 
           {/* ─── コンテンツ ─── */}
-          <div className="px-6 md:px-8 lg:px-12 pb-12 md:pb-16 space-y-12 md:space-y-16">
-            {/* ─── コンセプト — 引用風の強調表現 ─── */}
-            <section>
-              <SectionHeading>コンセプト</SectionHeading>
-              <blockquote
-                className="relative text-center px-6 md:px-8 py-8 rounded-lg"
-                style={{ backgroundColor: 'var(--green-50)' }}
-              >
-                <span
-                  className="absolute top-3 left-4 text-5xl md:text-6xl leading-none select-none"
-                  style={{ color: 'var(--green-200)' }}
-                  aria-hidden="true"
+          <div className="px-6 md:px-8 lg:px-12" style={{ paddingBottom: 'var(--space-16)' }}>
+            {/* ─── コンセプト — 引用風の強調表現 (Von Restorff) ─── */}
+            <ScrollReveal>
+              <section style={{ marginBottom: 'var(--space-16)' }}>
+                <SectionHeading>コンセプト</SectionHeading>
+                <blockquote
+                  className="relative text-center rounded-lg"
+                  style={{ padding: 'var(--space-8) var(--space-6)', backgroundColor: 'var(--green-50)' }}
                 >
-                  &ldquo;
-                </span>
-                <p className="text-lg md:text-xl font-semibold leading-relaxed text-[var(--neutral-900)] relative">
-                  福岡の陸上競技・ランニング情報をまるっと詰め込んだ
-                  <br className="hidden md:block" />
-                  「かゆいところ」にも手が届くサイト
-                </p>
-                <span
-                  className="absolute bottom-3 right-4 text-5xl md:text-6xl leading-none select-none"
-                  style={{ color: 'var(--green-200)' }}
-                  aria-hidden="true"
-                >
-                  &rdquo;
-                </span>
-              </blockquote>
-            </section>
+                  <span
+                    className="absolute top-3 left-4 leading-none select-none"
+                    style={{ color: 'var(--green-200)', fontSize: 'var(--text-5xl)' }}
+                    aria-hidden="true"
+                  >
+                    &ldquo;
+                  </span>
+                  <p
+                    className="font-semibold leading-relaxed text-[var(--neutral-900)] relative"
+                    style={{ fontSize: 'var(--text-xl)' }}
+                  >
+                    福岡の陸上競技・ランニング情報をまるっと詰め込んだ
+                    <br className="hidden md:block" />
+                    「かゆいところ」にも手が届くサイト
+                  </p>
+                  <span
+                    className="absolute bottom-3 right-4 leading-none select-none"
+                    style={{ color: 'var(--green-200)', fontSize: 'var(--text-5xl)' }}
+                    aria-hidden="true"
+                  >
+                    &rdquo;
+                  </span>
+                </blockquote>
+              </section>
+            </ScrollReveal>
 
             {/* ─── このサイトを作った理由 ─── */}
-            <section>
-              <SectionHeading>このサイトを作った理由</SectionHeading>
-              <div className="space-y-6 text-base leading-[1.9] text-[var(--neutral-700)]">
-                <p>
-                  陸上競技協会のサイトやSNSでたくさんの陸上競技・ランニングに関する情報を日々入手することができるようになりました。
-                  それは本当に便利で、たくさんの有名アスリートや違う県に住むランナーを身近に感じることができるようになっています。
-                  でも、
-                </p>
-                {/* 強調ブロック — アクセントボーダーカード (Step 8: ボーダー代替) */}
-                <div
-                  className="rounded-lg px-6 py-6 border-l-4"
-                  style={{
-                    backgroundColor: 'var(--green-50)',
-                    borderLeftColor: 'var(--green-400)',
-                  }}
-                >
-                  <p className="font-bold text-[var(--neutral-900)] leading-[1.9]">
-                    もっともっと身近な情報があったらいいな。
-                    <br />
-                    何なら、福岡の人のためにしかならないくらい、
-                    <br />
-                    福岡の陸上競技情報が詰まったサイトがあったらいいな。
+            <ScrollReveal delay={1}>
+              <section style={{ marginBottom: 'var(--space-16)' }}>
+                <SectionHeading>このサイトを作った理由</SectionHeading>
+                <div className="text-[var(--neutral-700)]" style={{ fontSize: 'var(--text-base)' }}>
+                  <p className="leading-[1.9]" style={{ marginBottom: 'var(--space-6)' }}>
+                    陸上競技協会のサイトやSNSでたくさんの陸上競技・ランニングに関する情報を日々入手することができるようになりました。
+                    それは本当に便利で、たくさんの有名アスリートや違う県に住むランナーを身近に感じることができるようになっています。
+                    でも、
                   </p>
-                </div>
-                <p>
-                  という気持ちが強くなり、このサイトを作ることになりました。
-                  自分の知っている選手が取り上げられていたり、自分の知っているランニングコースが取り上げられていたり、福岡で陸上競技・ランニングを楽しむすべての方に寄り添った情報を発信する場にしていきます。
-                </p>
-                <p>
-                  まだまだ情報が足りていません。
-                  皆さんで一緒にこのサイトを作り上げていくことを目指しています。
-                </p>
-              </div>
-            </section>
-
-            {/* ─── スタッフ紹介 — カードエレベーション + アクセントボーダー ─── */}
-            <section>
-              <SectionHeading>スタッフ紹介</SectionHeading>
-              <div className="space-y-6">
-                {STAFF.map((member) => (
+                  {/* 強調ブロック — アクセントボーダーカード (Von Restorff) */}
                   <div
-                    key={member.name}
-                    className="group grid grid-cols-1 md:grid-cols-[clamp(100px,25%,160px)_1fr] gap-4 md:gap-6 items-center rounded-lg p-4 md:p-6 border-l-4 transition-shadow duration-200"
+                    className="rounded-lg border-l-4"
                     style={{
-                      backgroundColor: 'var(--neutral-50)',
+                      padding: 'var(--space-6)',
+                      marginBottom: 'var(--space-6)',
+                      backgroundColor: 'var(--green-50)',
                       borderLeftColor: 'var(--green-400)',
-                      boxShadow: 'var(--shadow-sm)',
                     }}
                   >
-                    {/* UGC 画像 — ring でにじみ防止 + モバイル円形アバター */}
-                    <div className="relative w-28 h-28 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-full md:rounded-lg overflow-hidden ring-1 ring-black/5">
-                      <Image
-                        src={member.image}
-                        alt={`${member.name}のプロフィール写真`}
-                        fill
-                        sizes="(max-width: 768px) 112px, 160px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div>
-                      {/* Primary: 名前 — 大きく・濃く・太く */}
-                      <p className="text-lg font-bold text-[var(--neutral-900)] mb-0.5">
-                        {member.name}
-                      </p>
-                      {/* Tertiary: 役割 — 小さく・薄く */}
-                      <p
-                        className="text-xs font-medium tracking-wide uppercase mb-3"
-                        style={{ color: 'var(--green-600)' }}
-                      >
-                        {member.role}
-                      </p>
-                      {/* Secondary: 紹介文 — 標準サイズ・中間色 */}
-                      <p className="text-sm leading-relaxed text-[var(--neutral-600)]">
-                        {member.bio}
-                      </p>
-                    </div>
+                    <p className="font-bold text-[var(--neutral-900)] leading-[1.9]">
+                      もっともっと身近な情報があったらいいな。
+                      <br />
+                      何なら、福岡の人のためにしかならないくらい、
+                      <br />
+                      福岡の陸上競技情報が詰まったサイトがあったらいいな。
+                    </p>
                   </div>
+                  <p className="leading-[1.9]" style={{ marginBottom: 'var(--space-6)' }}>
+                    という気持ちが強くなり、このサイトを作ることになりました。
+                    自分の知っている選手が取り上げられていたり、自分の知っているランニングコースが取り上げられていたり、福岡で陸上競技・ランニングを楽しむすべての方に寄り添った情報を発信する場にしていきます。
+                  </p>
+                  <p className="leading-[1.9]">
+                    まだまだ情報が足りていません。
+                    皆さんで一緒にこのサイトを作り上げていくことを目指しています。
+                  </p>
+                </div>
+              </section>
+            </ScrollReveal>
+
+            {/* ─── スタッフ紹介 — カードエレベーション + アクセントボーダー ─── */}
+            <section style={{ marginBottom: 'var(--space-16)' }}>
+              <ScrollReveal>
+                <SectionHeading>スタッフ紹介</SectionHeading>
+              </ScrollReveal>
+              <div className="flex flex-col" style={{ gap: 'var(--space-6)' }}>
+                {STAFF.map((member, i) => (
+                  <ScrollReveal key={member.name} delay={Math.min(i, 4) as 0 | 1 | 2 | 3 | 4}>
+                      <div
+                        className="group grid grid-cols-1 md:grid-cols-[clamp(100px,25%,160px)_1fr] items-center rounded-lg border-l-4 link-card-shadow"
+                        style={{
+                          gap: 'var(--space-4)',
+                          padding: 'var(--space-4)',
+                          backgroundColor: 'var(--neutral-50)',
+                          borderLeftColor: 'var(--green-400)',
+                        }}
+                      >
+                        {/* UGC 画像 — ring でにじみ防止 + モバイル円形アバター */}
+                        <div className="relative w-28 h-28 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-full md:rounded-lg overflow-hidden ring-1 ring-black/5">
+                          <Image
+                            src={member.image}
+                            alt={`${member.name}のプロフィール写真`}
+                            fill
+                            sizes="(max-width: 768px) 112px, 160px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div>
+                          {/* Primary: 名前 — 大きく・濃く・太く */}
+                          <p className="font-bold text-[var(--neutral-900)]" style={{ fontSize: 'var(--text-lg)', marginBottom: '2px' }}>
+                            {member.name}
+                          </p>
+                          {/* Tertiary: 役割 — 小さく・薄く */}
+                          <p
+                            className="font-medium tracking-wide uppercase"
+                            style={{ color: 'var(--green-600)', fontSize: 'var(--text-xs)', marginBottom: 'var(--space-3)' }}
+                          >
+                            {member.role}
+                          </p>
+                          {/* Secondary: 紹介文 — 標準サイズ・中間色 */}
+                          <p className="leading-relaxed text-[var(--neutral-600)]" style={{ fontSize: 'var(--text-sm)' }}>
+                            {member.bio}
+                          </p>
+                        </div>
+                      </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </section>
 
             {/* ─── FABPROについて — CTA 付きプロモカード ─── */}
-            <section>
-              <SectionHeading>FABPROについて</SectionHeading>
-              <div
-                className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] gap-4 md:gap-8 items-center rounded-lg p-6 md:p-8"
-                style={{
-                  backgroundColor: 'var(--green-50)',
-                  boxShadow: 'var(--shadow-sm)',
-                }}
-              >
-                {/* ロゴ — ring でにじみ防止 */}
-                <div className="relative w-32 h-32 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-lg overflow-hidden ring-1 ring-black/5">
-                  <Image
-                    src="https://fukuokarunning.blob.core.windows.net/images/fab_newlogo_02-300x300.jpg"
-                    alt="FABPRO ロゴ"
-                    fill
-                    sizes="(max-width: 768px) 128px, 180px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="space-y-3">
-                  {/* Primary: プロジェクト名 */}
-                  <p className="text-lg text-[var(--neutral-900)] leading-relaxed">
-                    陸上団体「Withlete」が運営するプロジェクト
-                    <br />
-                    <strong className="text-xl">FABPRO（福岡アスリートビックバンプロジェクト）</strong>
-                  </p>
-                  {/* Secondary: 説明文 */}
-                  <p className="text-sm leading-relaxed text-[var(--neutral-600)]">
-                    福岡で陸上競技・ランニングを楽しむ人たちの輪をつくるきっかけとなるビックバンを起こすべく活動中！
-                  </p>
-                  <p className="text-sm leading-relaxed text-[var(--neutral-600)]">
-                    月一回の練習会の実施や運動会などのイベントの企画・運営を行っています。
-                  </p>
-                  <p className="text-sm leading-relaxed text-[var(--neutral-600)]">
-                    FABPRO.jpはそんな私たちがつくる福岡陸上情報サイトです！
-                  </p>
-                  {/* CTA — ButtonLink コンポーネント */}
-                  <div className="pt-3">
-                    <ButtonLink
-                      href="/withlete"
-                      variant="secondary"
-                      style={{ color: 'var(--green-700)', borderColor: 'var(--green-600)' }}
-                    >
-                      Withleteが取り組む活動 →
-                    </ButtonLink>
+            <ScrollReveal delay={2}>
+              <section style={{ marginBottom: 'var(--space-8)' }}>
+                <SectionHeading>FABPROについて</SectionHeading>
+                <div
+                  className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] items-center rounded-lg"
+                  style={{
+                    gap: 'var(--space-6)',
+                    padding: 'var(--space-6)',
+                    backgroundColor: 'var(--green-50)',
+                    boxShadow: 'var(--shadow-sm)',
+                  }}
+                >
+                  {/* ロゴ — ring でにじみ防止 */}
+                  <div className="relative w-32 h-32 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-lg overflow-hidden ring-1 ring-black/5">
+                    <Image
+                      src="https://fukuokarunning.blob.core.windows.net/images/fab_newlogo_02-300x300.jpg"
+                      alt="FABPRO ロゴ"
+                      fill
+                      sizes="(max-width: 768px) 128px, 180px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col" style={{ gap: 'var(--space-3)' }}>
+                    {/* Primary: プロジェクト名 */}
+                    <p className="text-[var(--neutral-900)] leading-relaxed" style={{ fontSize: 'var(--text-lg)' }}>
+                      陸上団体「Withlete」が運営するプロジェクト
+                      <br />
+                      <strong style={{ fontSize: 'var(--text-xl)' }}>FABPRO（福岡アスリートビックバンプロジェクト）</strong>
+                    </p>
+                    {/* Secondary: 説明文 */}
+                    <p className="leading-relaxed text-[var(--neutral-600)]" style={{ fontSize: 'var(--text-sm)' }}>
+                      福岡で陸上競技・ランニングを楽しむ人たちの輪をつくるきっかけとなるビックバンを起こすべく活動中！
+                    </p>
+                    <p className="leading-relaxed text-[var(--neutral-600)]" style={{ fontSize: 'var(--text-sm)' }}>
+                      月一回の練習会の実施や運動会などのイベントの企画・運営を行っています。
+                    </p>
+                    <p className="leading-relaxed text-[var(--neutral-600)]" style={{ fontSize: 'var(--text-sm)' }}>
+                      FABPRO.jpはそんな私たちがつくる福岡陸上情報サイトです！
+                    </p>
+                    {/* CTA — ButtonLink コンポーネント */}
+                    <div style={{ paddingTop: 'var(--space-3)' }}>
+                      <ButtonLink
+                        href="/withlete"
+                        variant="secondary"
+                        style={{ color: 'var(--green-700)', borderColor: 'var(--green-600)' }}
+                      >
+                        Withleteが取り組む活動 →
+                      </ButtonLink>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            </ScrollReveal>
+
+            {/* ─── Peak-End Rule: ポジティブな終了体験 ─── */}
+            <ScrollReveal delay={2}>
+              <section
+                className="text-center rounded-lg"
+                style={{ padding: 'var(--space-8)', backgroundColor: 'var(--green-50)' }}
+              >
+                <p
+                  className="font-semibold text-[var(--neutral-800)]"
+                  style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-4)' }}
+                >
+                  一緒に福岡のランニングシーンを盛り上げませんか？
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center" style={{ gap: 'var(--space-3)' }}>
+                  <ButtonLink href="/contact" variant="accent" size="lg">
+                    お問い合わせ →
+                  </ButtonLink>
+                  <ButtonLink href="/runspot" variant="secondary" size="lg">
+                    ランスポットを探す
+                  </ButtonLink>
+                </div>
+              </section>
+            </ScrollReveal>
           </div>
         </article>
       </main>
