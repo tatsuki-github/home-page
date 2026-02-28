@@ -446,6 +446,16 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     autoResizeMarkdown();
   }, [markdownContent, autoResizeMarkdown]);
 
+  // Ensure textarea is properly sized when switching back to the Markdown tab
+  useEffect(() => {
+    if (editorTab === 'markdown') {
+      // Wait for the textarea to mount into the DOM, then recalc height
+      setTimeout(() => {
+        autoResizeMarkdown();
+      }, 0);
+    }
+  }, [editorTab, autoResizeMarkdown]);
+
   // Global keyboard shortcut: ⌘+S to save
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
