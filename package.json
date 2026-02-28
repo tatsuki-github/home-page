@@ -13,6 +13,7 @@
     "lint": "eslint",
     "migrate-posts": "tsx scripts/migrate-posts.ts",
     "upload-images-to-blob": "tsx scripts/upload-to-blob.ts",
+    "upload-posts-to-blob": "tsx scripts/upload-posts-to-blob.ts",
     "update-image-urls": "tsx scripts/update-image-urls-to-blob.ts"
   },
   "dependencies": {
