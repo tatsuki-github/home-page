@@ -63,12 +63,12 @@ export default async function AdminPage() {
                   key={post.slug}
                   className="border-b border-zinc-200 py-8 first:pt-0"
                 >
-                  <div className="flex items-start justify-between gap-6">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 sm:gap-6">
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-4">
-                        <div className="w-[140px] h-[80px] rounded-md overflow-hidden flex-shrink-0 bg-cover bg-center" style={{ backgroundImage: `url(${thumbnail})` }} />
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div className="w-full sm:w-[140px] h-[200px] sm:h-[80px] rounded-md overflow-hidden flex-shrink-0 bg-cover bg-center" style={{ backgroundImage: `url(${thumbnail})` }} />
                         <div className="min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
                             <h2 className="text-lg font-bold text-black leading-tight">
                               {post.title}
                             </h2>
@@ -94,17 +94,17 @@ export default async function AdminPage() {
                       </div>
                     </div>
 
-                    <div className="flex gap-2 flex-shrink-0 items-center">
+                    <div className="flex gap-2 w-full sm:w-auto sm:flex-shrink-0 items-center">
                       <Link
                         href={`/posts/${encodeURIComponent(post.slug)}`}
-                        className="inline-flex items-center px-4 py-2 bg-[#e6bb34] rounded-lg font-medium text-sm text-white hover:bg-[#d5a92d] transition-colors"
+                        className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-2 bg-[#e6bb34] rounded-lg font-medium text-sm text-white hover:bg-[#d5a92d] transition-colors"
                       >
                         表示
                       </Link>
 
                       <Link
                         href={`/admin/edit/${post.slug}`}
-                        className="inline-flex items-center px-4 py-2 bg-[#e6bb34] text-white rounded-lg font-medium text-sm hover:bg-[#d5a92d] transition-colors"
+                        className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-2 bg-[#e6bb34] text-white rounded-lg font-medium text-sm hover:bg-[#d5a92d] transition-colors"
                       >
                         編集
                       </Link>
