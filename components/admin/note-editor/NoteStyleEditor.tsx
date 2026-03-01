@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useActionState, useRef, useEffect, useState, useCallback } from 'react';
+import React, { useActionState, useRef, useEffect, useLayoutEffect, useState, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { PostFormData } from '@/types/post';
@@ -123,12 +123,12 @@ function CloseIcon() {
 function ShortcutRow({ label, keys }: { label: string; keys: string[] }) {
   return (
     <div className="flex items-center justify-between py-1.5">
-      <span className="text-[13px] text-gray-600">{label}</span>
+      <span className="text-[13px] text-[var(--neutral-600)]">{label}</span>
       <div className="flex items-center gap-1">
         {keys.map((key, i) => (
           <React.Fragment key={i}>
-            {i > 0 && <span className="text-gray-300 text-xs">+</span>}
-            <kbd className="inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 text-[11px] bg-gray-100 text-gray-500 rounded border border-gray-200 font-sans">
+            {i > 0 && <span className="text-[var(--neutral-300)] text-xs">+</span>}
+            <kbd className="inline-flex items-center justify-center min-w-[24px] h-[22px] px-1.5 text-[11px] bg-[var(--neutral-100)] text-[var(--neutral-500)] rounded border border-[var(--neutral-200)] font-sans">
               {key}
             </kbd>
           </React.Fragment>
@@ -168,56 +168,57 @@ function SettingsModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-md bg-white rounded-xl shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-xl overflow-hidden"
+        style={{ boxShadow: 'var(--shadow-xl)' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 className="text-[15px] font-semibold text-gray-900">記事の設定</h2>
-          <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--neutral-100)]">
+          <h2 className="text-[15px] font-semibold text-[var(--neutral-900)]">記事の設定</h2>
+          <button type="button" onClick={onClose} className="text-[var(--neutral-400)] hover:text-[var(--neutral-600)] transition-colors">
             <CloseIcon />
           </button>
         </div>
         <div className="px-6 py-5 space-y-5">
           <div>
-            <label className="block text-[13px] font-medium text-gray-700 mb-1.5">Slug</label>
+            <label className="block text-[13px] font-medium text-[var(--neutral-700)] mb-1.5">Slug</label>
             <input
               type="text"
               value={slug}
               onChange={(e) => onSlugChange(e.target.value)}
               pattern="[a-z0-9-]+"
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-transparent transition-shadow bg-white text-gray-900"
+              className="w-full px-3 py-2 text-sm border border-[var(--neutral-200)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--green-300)] focus:border-transparent transition-shadow bg-white text-[var(--neutral-900)]"
               placeholder="article-slug"
             />
-            <p className="mt-1 text-[11px] text-gray-400">英数字とハイフンのみ</p>
+            <p className="mt-1 text-[11px] text-[var(--neutral-400)]">英数字とハイフンのみ</p>
           </div>
           <div>
-            <label className="block text-[13px] font-medium text-gray-700 mb-1.5">日付</label>
+            <label className="block text-[13px] font-medium text-[var(--neutral-700)] mb-1.5">日付</label>
             <input
               type="date"
               value={date}
               onChange={(e) => onDateChange(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-transparent transition-shadow bg-white text-gray-900"
+              className="w-full px-3 py-2 text-sm border border-[var(--neutral-200)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--green-300)] focus:border-transparent transition-shadow bg-white text-[var(--neutral-900)]"
             />
           </div>
           <div>
-            <label className="block text-[13px] font-medium text-gray-700 mb-1.5">抜粋</label>
+            <label className="block text-[13px] font-medium text-[var(--neutral-700)] mb-1.5">抜粋</label>
             <textarea
               value={excerpt}
               onChange={(e) => onExcerptChange(e.target.value)}
               rows={3}
-              className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-300 focus:border-transparent transition-shadow bg-white text-gray-900 resize-none"
+              className="w-full px-3 py-2 text-sm border border-[var(--neutral-200)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--green-300)] focus:border-transparent transition-shadow bg-white text-[var(--neutral-900)] resize-none"
               placeholder="記事の概要を入力..."
             />
           </div>
           {isEdit && originalSlug && (
-            <div className="pt-4 border-t border-gray-100">
+            <div className="pt-4 border-t border-[var(--neutral-100)]">
               <form action={deletePostAction}>
                 <input type="hidden" name="slug" value={originalSlug} />
                 <button
                   type="submit"
-                  className="text-[13px] text-red-500 hover:text-red-600 transition-colors"
+                  className="text-[13px] text-[var(--red-500)] hover:text-[var(--red-600)] transition-colors"
                   onClick={(e) => {
                     if (!confirm('この記事を削除してもよろしいですか？')) {
                       e.preventDefault();
@@ -249,21 +250,22 @@ function PublishModal({ open, onClose, onConfirm, isPublishing, currentlyPublish
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-md bg-white rounded-xl shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-xl overflow-hidden"
+        style={{ boxShadow: 'var(--shadow-xl)' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 className="text-[15px] font-semibold text-gray-900">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--neutral-100)]">
+          <h2 className="text-[15px] font-semibold text-[var(--neutral-900)]">
             {currentlyPublished ? '下書きに戻す' : '記事を公開'}
           </h2>
-          <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+          <button type="button" onClick={onClose} className="text-[var(--neutral-400)] hover:text-[var(--neutral-600)] transition-colors">
             <CloseIcon />
           </button>
         </div>
         <div className="px-6 py-5">
-          <p className="text-sm text-gray-600 leading-relaxed mb-6">
+          <p className="text-sm text-[var(--neutral-600)] leading-relaxed mb-6">
             {currentlyPublished
               ? 'この記事を下書きに戻します。一般公開リストから非表示になります。'
               : 'この記事を公開します。一般公開リストに表示されるようになります。'}
@@ -272,7 +274,7 @@ function PublishModal({ open, onClose, onConfirm, isPublishing, currentlyPublish
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 transition-colors"
+              className="px-4 py-2 text-sm text-[var(--neutral-600)] hover:text-[var(--neutral-800)] transition-colors"
             >
               キャンセル
             </button>
@@ -280,7 +282,11 @@ function PublishModal({ open, onClose, onConfirm, isPublishing, currentlyPublish
               type="button"
               onClick={onConfirm}
               disabled={isPublishing}
-              className="px-5 py-2 text-sm bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-colors disabled:opacity-50 font-medium"
+              className={`px-5 py-2 text-sm rounded-lg transition-colors disabled:opacity-50 font-medium ${
+                currentlyPublished
+                  ? 'bg-[var(--neutral-700)] text-white hover:bg-[var(--neutral-800)]'
+                  : 'bg-[var(--green-600)] text-white hover:bg-[var(--green-700)]'
+              }`}
             >
               {isPublishing ? '処理中...' : currentlyPublished ? '下書きに戻す' : '公開する'}
             </button>
@@ -313,15 +319,15 @@ function AddBlockMenu({ open, onSelect }: AddBlockMenuProps) {
   ];
 
   return (
-    <div className="absolute left-0 top-8 z-10 bg-white border border-gray-200 rounded-lg shadow-lg py-1 w-52">
+    <div className="absolute left-0 top-8 z-10 bg-white border border-[var(--neutral-200)] rounded-lg py-1 w-52" style={{ boxShadow: 'var(--shadow-lg)' }}>
       {items.map((item) => (
         <button
           key={item.action}
           type="button"
           onClick={() => onSelect(item.action)}
-          className="flex items-center gap-3 w-full px-4 py-2.5 text-[13px] text-gray-700 hover:bg-gray-50 transition-colors"
+          className="flex items-center gap-3 w-full px-4 py-2.5 text-[13px] text-[var(--neutral-700)] hover:bg-[var(--green-50)] hover:text-[var(--green-700)] transition-colors"
         >
-          <span className="w-6 text-center text-gray-400 text-[12px] font-medium">{item.icon}</span>
+          <span className="w-6 text-center text-[var(--neutral-400)] text-[12px] font-medium">{item.icon}</span>
           {item.label}
         </button>
       ))}
@@ -370,6 +376,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const formRef = useRef<HTMLFormElement>(null);
   const titleRef = useRef<HTMLTextAreaElement>(null);
   const markdownTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const lineMeasureRef = useRef<HTMLDivElement>(null);
 
   // State
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -390,6 +397,9 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const [uploadStatus, setUploadStatus] = useState('');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [charCount, setCharCount] = useState(0);
+  const [cursorLineIndex, setCursorLineIndex] = useState(0);
+  const [currentLineTop, setCurrentLineTop] = useState(0);
+  const [mirrorWidth, setMirrorWidth] = useState<number | null>(null);
 
   // Platform detection for displaying shortcuts
   const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|MacIntel/.test(navigator.platform || '');
@@ -422,20 +432,34 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     }
   }, [editorTab, markdownContent]);
 
-  // Auto-resize title textarea
+  // Auto-resize title textarea (preserve scroll position to avoid jump when title grows)
   const autoResizeTitle = useCallback(() => {
     const el = titleRef.current;
     if (!el) return;
+    const scrollContainer = el.closest('.overflow-y-auto') as HTMLElement | null;
+    const savedScrollTop = scrollContainer?.scrollTop ?? 0;
+
     el.style.height = 'auto';
     el.style.height = `${el.scrollHeight}px`;
+
+    if (scrollContainer) {
+      scrollContainer.scrollTop = savedScrollTop;
+    }
   }, []);
 
-  // Auto-resize markdown textarea
+  // Auto-resize markdown textarea (preserve scroll position to avoid "画面が動く")
   const autoResizeMarkdown = useCallback(() => {
     const el = markdownTextareaRef.current;
     if (!el) return;
+    const scrollContainer = el.closest('.overflow-y-auto') as HTMLElement | null;
+    const savedScrollTop = scrollContainer?.scrollTop ?? 0;
+
     el.style.height = 'auto';
     el.style.height = `${el.scrollHeight}px`;
+
+    if (scrollContainer) {
+      scrollContainer.scrollTop = savedScrollTop;
+    }
   }, []);
 
   useEffect(() => {
@@ -476,6 +500,42 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     return () => document.removeEventListener('click', handleClick);
   }, [showAddMenu]);
 
+  // Update cursor line index from textarea selection (for + icon position)
+  const updateCursorLineFromSelection = useCallback(() => {
+    const textarea = markdownTextareaRef.current;
+    if (!textarea) return;
+    const start = textarea.selectionStart;
+    const lineIndex = (markdownContent.substring(0, start).match(/\n/g) || []).length;
+    setCursorLineIndex(lineIndex);
+  }, [markdownContent]);
+
+  // Measure mirror width from textarea and sync currentLineTop from mirror line positions
+  useLayoutEffect(() => {
+    const textarea = markdownTextareaRef.current;
+    const mirror = lineMeasureRef.current;
+    if (!textarea || !mirror) return;
+
+    const width = textarea.offsetWidth;
+    setMirrorWidth(width);
+
+    const lineIndex = Math.min(cursorLineIndex, mirror.children.length - 1);
+    const lineEl = mirror.children[lineIndex] as HTMLElement | undefined;
+    if (lineEl) {
+      setCurrentLineTop(lineEl.offsetTop);
+    }
+  }, [markdownContent, cursorLineIndex]);
+
+  // ResizeObserver: keep mirror width in sync with textarea
+  useEffect(() => {
+    const textarea = markdownTextareaRef.current;
+    if (!textarea) return;
+    const ro = new ResizeObserver(() => {
+      setMirrorWidth(textarea.offsetWidth);
+    });
+    ro.observe(textarea);
+    return () => ro.disconnect();
+  }, [editorTab]);
+
   // Insert markdown syntax at cursor position
   const insertMarkdown = useCallback((before: string, after: string = '') => {
     const textarea = markdownTextareaRef.current;
@@ -490,7 +550,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     
     // Set cursor position after insertion
     setTimeout(() => {
-      textarea.focus();
+      textarea.focus({ preventScroll: true });
       const newPos = start + before.length + selectedText.length;
       textarea.setSelectionRange(newPos, newPos);
     }, 0);
@@ -620,11 +680,11 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
           <input type="hidden" name="published" value={published ? 'true' : 'false'} />
 
           {/* ===== Left Icon Strip (hamburger only) ===== */}
-          <div className="hidden md:flex w-[48px] border-r border-gray-100 flex-col items-center pt-4 shrink-0 bg-white">
+          <div className="hidden md:flex w-[48px] border-r border-[var(--neutral-100)] flex-col items-center pt-4 shrink-0 bg-white">
             <button
               type="button"
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2.5 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-50 transition-colors"
+              className="p-2.5 text-[var(--neutral-400)] hover:text-[var(--neutral-600)] rounded-lg hover:bg-[var(--neutral-50)] transition-colors"
               title="エディタガイド"
             >
               <MenuIcon />
@@ -633,7 +693,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
 
           {/* ===== Guide Sidebar Panel ===== */}
           <div
-            className={`hidden md:block border-r border-gray-100 bg-white shrink-0 overflow-hidden transition-all duration-300 ease-in-out ${
+            className={`hidden md:block border-r border-[var(--neutral-100)] bg-white shrink-0 overflow-hidden transition-all duration-300 ease-in-out ${
               sidebarOpen ? 'w-[260px]' : 'w-0'
             }`}
           >
@@ -643,25 +703,25 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
-                  className="text-gray-400 hover:text-gray-600 text-lg mb-5 transition-colors"
+                  className="text-[var(--neutral-400)] hover:text-[var(--neutral-600)] text-lg mb-5 transition-colors"
                 >
                   《
                 </button>
 
-                <h2 className="text-[15px] font-bold text-gray-900 mb-6">エディタのガイド</h2>
+                <h2 className="text-[15px] font-bold text-[var(--neutral-900)] mb-5 pb-3 border-b-2 border-[var(--green-400)]">エディタのガイド</h2>
 
                 {/* Buttons section */}
                 <div className="mb-8">
-                  <h3 className="text-[12px] text-gray-400 mb-3 font-normal">ボタン</h3>
+                  <h3 className="text-[12px] text-[var(--neutral-400)] mb-3 font-normal">ボタン</h3>
                   <div className="space-y-0.5">
                     {guideItems.map((item) => (
                       <button
                         key={item.action}
                         type="button"
                         onClick={() => handleAction(item.action)}
-                        className="flex items-center gap-3 w-full px-2 py-[7px] text-[13px] text-gray-700 hover:bg-gray-50 rounded-md transition-colors"
+                        className="flex items-center gap-3 w-full px-2 py-[7px] text-[13px] text-[var(--neutral-700)] hover:bg-[var(--green-50)] hover:text-[var(--green-700)] rounded-md transition-colors"
                       >
-                        <span className="w-[20px] h-[20px] flex items-center justify-center text-gray-500 shrink-0">
+                        <span className="w-[20px] h-[20px] flex items-center justify-center text-[var(--neutral-500)] shrink-0">
                           {item.icon}
                         </span>
                         {item.label}
@@ -672,7 +732,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
 
                 {/* Keyboard shortcuts section */}
                 <div>
-                  <h3 className="text-[12px] text-gray-400 mb-3 font-normal">キーボードショートカット</h3>
+                  <h3 className="text-[12px] text-[var(--neutral-400)] mb-3 font-normal">キーボードショートカット</h3>
                     <div className="space-y-0.5">
                       <ShortcutRow label="元に戻す" keys={isMac ? ['⌘', 'Z'] : ['Ctrl', 'Z']} />
                       <ShortcutRow label="やり直し" keys={isMac ? ['⌘', 'Y'] : ['Ctrl', 'Y']} />
@@ -687,11 +747,11 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
           {/* ===== Main Area ===== */}
           <div className="flex-1 flex flex-col min-w-0">
             {/* Top Bar */}
-            <div className="flex items-center justify-between px-4 sm:px-6 h-[52px] border-b border-gray-100 shrink-0 bg-white">
+            <div className="flex items-center justify-between px-4 sm:px-6 h-[52px] border-b border-[var(--neutral-100)] shrink-0 bg-white">
               <button
                 type="button"
                 onClick={handleClose}
-                className="text-[14px] text-gray-500 hover:text-gray-800 transition-colors"
+                className="text-[14px] text-[var(--neutral-500)] hover:text-[var(--neutral-800)] transition-colors"
               >
                 閉じる
               </button>
@@ -701,7 +761,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(true)}
-                  className="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="p-2 text-[var(--neutral-400)] hover:text-[var(--neutral-600)] rounded-lg hover:bg-[var(--neutral-50)] transition-colors"
                 >
                   <ThreeDotsIcon />
                 </button>
@@ -710,7 +770,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-4 py-1.5 text-[13px] border border-gray-300 rounded-full text-gray-600 hover:bg-gray-50 hover:border-gray-400 transition-all disabled:opacity-50 font-medium"
+                  className="px-4 py-1.5 text-[13px] border border-[var(--neutral-300)] rounded-full text-[var(--neutral-600)] hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-400)] transition-all disabled:opacity-50 font-medium"
                 >
                   {isPending ? '保存中...' : saveStatus === 'saved' ? '✓ 保存済み' : '保存'}
                 </button>
@@ -722,8 +782,8 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                   disabled={isPending}
                   className={`px-4 py-1.5 text-[13px] rounded-full transition-all disabled:opacity-50 font-medium ${
                     published
-                      ? 'border border-gray-300 text-gray-600 hover:bg-gray-50'
-                      : 'border border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white'
+                      ? 'border border-[var(--neutral-300)] text-[var(--neutral-600)] hover:bg-[var(--neutral-50)]'
+                      : 'border border-[var(--green-600)] text-[var(--green-700)] hover:bg-[var(--green-600)] hover:text-white'
                   }`}
                 >
                   {published ? '下書きに戻す' : '公開する'}
@@ -733,7 +793,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
 
             {/* Error message */}
             {state?.error && (
-              <div className="px-6 py-3 bg-red-50 border-b border-red-100">
+              <div className="px-6 py-3 bg-[var(--red-50)] border-b border-[var(--red-100)]">
                 <ErrorMessage message={state.error} />
               </div>
             )}
@@ -742,11 +802,11 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
             {uploadStatus && (
               <div className={`px-6 py-2 border-b ${
                 saveStatus === 'error'
-                  ? 'bg-red-50 border-red-100'
-                  : 'bg-green-50 border-green-100'
+                  ? 'bg-[var(--red-50)] border-[var(--red-100)]'
+                  : 'bg-[var(--green-50)] border-[var(--green-100)]'
               }`}>
                 <p className={`text-xs font-medium ${
-                  saveStatus === 'error' ? 'text-red-600' : 'text-green-600'
+                  saveStatus === 'error' ? 'text-[var(--red-600)]' : 'text-[var(--green-600)]'
                 }`}>
                   {uploadStatus}
                 </p>
@@ -758,7 +818,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
               <div className="relative max-w-[680px] mx-auto px-6 sm:px-10 py-8 sm:py-12">
                 {/* Character count - floating right */}
                 <div className="absolute right-4 sm:right-0 top-8 sm:top-12">
-                  <span className="text-[12px] text-gray-400">{charCount} 文字</span>
+                  <span className="text-[12px] text-[var(--neutral-400)]">{charCount} 文字</span>
                 </div>
 
                 {/* initialHtml info removed (debug) */}
@@ -783,14 +843,14 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                             setPickerMode('cover');
                             setPickerOpen(true);
                           }}
-                          className="px-4 py-2 bg-white text-gray-700 text-sm rounded-lg hover:bg-gray-100 transition-colors font-medium"
+                          className="px-4 py-2 bg-white text-[var(--neutral-700)] text-sm rounded-lg hover:bg-[var(--neutral-100)] transition-colors font-medium"
                         >
                           変更
                         </button>
                         <button
                           type="button"
                           onClick={() => setThumbnail('')}
-                          className="px-4 py-2 bg-white text-red-600 text-sm rounded-lg hover:bg-gray-100 transition-colors font-medium"
+                          className="px-4 py-2 bg-white text-[var(--red-600)] text-sm rounded-lg hover:bg-[var(--neutral-100)] transition-colors font-medium"
                         >
                           削除
                         </button>
@@ -803,14 +863,14 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                         setPickerMode('cover');
                         setPickerOpen(true);
                       }}
-                      className="w-[56px] h-[56px] rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-150 transition-colors"
+                      className="flex flex-col items-center gap-1.5 rounded-xl bg-[var(--neutral-50)] border-2 border-dashed border-[var(--neutral-300)] px-5 py-3 text-[var(--neutral-400)] hover:text-[var(--green-600)] hover:border-[var(--green-400)] hover:bg-[var(--green-50)] transition-all"
                       title="アイキャッチ画像を追加"
                     >
                       <CoverImageIcon />
+                      <span className="text-[11px] font-medium">アイキャッチ</span>
                     </button>
                   )}
                 </div>
-
                 {/* Title input */}
                 <textarea
                   ref={titleRef}
@@ -820,26 +880,26 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                     autoResizeTitle();
                   }}
                   onKeyDown={(e) => {
-                    // Enter in title → focus editor
+                    // Enter in title → focus editor (preventScroll to avoid jumping view)
                     if (e.key === 'Enter') {
                       e.preventDefault();
-                      markdownTextareaRef.current?.focus();
+                      markdownTextareaRef.current?.focus({ preventScroll: true });
                     }
                   }}
                   placeholder="記事タイトル"
-                  className="note-editor-textarea w-full text-[24px] sm:text-[26px] font-bold text-gray-900 leading-[1.4] mb-6 placeholder:text-gray-300"
+                  className="note-editor-textarea w-full text-[24px] sm:text-[26px] font-bold text-[var(--neutral-900)] leading-[1.4] mb-6 placeholder:text-[var(--neutral-300)]"
                   rows={1}
                 />
 
                 {/* Tab switcher */}
-                <div className="flex gap-1 mb-4 border-b border-gray-200">
+                <div className="flex gap-1 mb-4 border-b border-[var(--neutral-200)]">
                   <button
                     type="button"
                     onClick={() => setEditorTab('markdown')}
-                    className={`px-4 py-2 text-[13px] font-medium transition-colors border-b-2 ${
+                    className={`px-4 py-2 text-[13px] font-medium transition-all duration-200 border-b-2 ${
                       editorTab === 'markdown'
-                        ? 'border-gray-800 text-gray-900'
-                        : 'border-transparent text-gray-400 hover:text-gray-600'
+                        ? 'border-[var(--green-600)] text-[var(--neutral-900)]'
+                        : 'border-transparent text-[var(--neutral-400)] hover:text-[var(--neutral-600)]'
                     }`}
                   >
                     マークダウン
@@ -847,10 +907,10 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                   <button
                     type="button"
                     onClick={() => setEditorTab('html')}
-                    className={`px-4 py-2 text-[13px] font-medium transition-colors border-b-2 ${
+                    className={`px-4 py-2 text-[13px] font-medium transition-all duration-200 border-b-2 ${
                       editorTab === 'html'
-                        ? 'border-gray-800 text-gray-900'
-                        : 'border-transparent text-gray-400 hover:text-gray-600'
+                        ? 'border-[var(--green-600)] text-[var(--neutral-900)]'
+                        : 'border-transparent text-[var(--neutral-400)] hover:text-[var(--neutral-600)]'
                     }`}
                   >
                     HTMLプレビュー
@@ -861,46 +921,97 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 <div className="relative">
                   {editorTab === 'markdown' && (
                     <>
-                      {/* Add block button */}
-                      <div className="absolute -left-10 top-[4px] hidden sm:block" onClick={(e) => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          onClick={() => setShowAddMenu((v) => !v)}
-                          className="text-gray-300 hover:text-gray-500 transition-colors"
-                          title="ブロックを追加"
-                        >
-                          <PlusCircleIcon />
-                        </button>
+                      {/* Flex row: gutter (same height as textarea) + textarea area with mirror */}
+                      <div className="flex gap-0 w-full items-stretch">
+                        {/* Gutter: full height, + button at current line */}
+                        <div className="relative shrink-0 w-10 hidden sm:block" onClick={(e) => e.stopPropagation()}>
+                          <div className="absolute inset-0">
+                            <div
+                              className="absolute left-0 transition-[top] duration-75"
+                              style={{ top: `${currentLineTop}px` }}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setShowAddMenu((v) => !v)}
+                                className="text-[var(--neutral-300)] hover:text-[var(--green-500)] transition-colors"
+                                title="ブロックを追加"
+                              >
+                                <PlusCircleIcon />
+                              </button>
+                              <AddBlockMenu
+                                open={showAddMenu}
+                                onSelect={(action) => {
+                                  handleAction(action);
+                                  setShowAddMenu(false);
+                                }}
+                              />
+                            </div>
+                          </div>
+                        </div>
 
-                        <AddBlockMenu
-                          open={showAddMenu}
-                          onSelect={(action) => {
-                            handleAction(action);
-                            setShowAddMenu(false);
-                          }}
-                        />
+                        {/* Textarea + mirror for line measurement */}
+                        <div className="relative flex-1 min-w-0 min-h-[400px]">
+                          {/* Mirror: same styles as textarea for accurate line Y (invisible, no layout space) */}
+                          <div
+                            ref={lineMeasureRef}
+                            className="absolute left-0 right-0 top-0 overflow-hidden opacity-0 pointer-events-none text-[15px] leading-[1.8] text-[var(--neutral-900)] break-words"
+                            style={{
+                              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+                              width: mirrorWidth ?? undefined,
+                            }}
+                            aria-hidden
+                          >
+                            {(markdownContent.split('\n').length ? markdownContent.split('\n') : ['']).map((line, i) => (
+                              <div key={i} className="whitespace-pre-wrap">{line || ' '}</div>
+                            ))}
+                          </div>
+
+                          {/* Markdown textarea editor */}
+                          <textarea
+                            ref={markdownTextareaRef}
+                            value={markdownContent}
+                            onChange={(e) => {
+                              setMarkdownContent(e.target.value);
+                              autoResizeMarkdown();
+                            }}
+                            onSelect={updateCursorLineFromSelection}
+                            onClick={updateCursorLineFromSelection}
+                            onKeyUp={updateCursorLineFromSelection}
+                            onInput={updateCursorLineFromSelection}
+                            placeholder="マークダウンで記事を書いてください..."
+                            className="note-editor-textarea w-full min-h-[400px] text-[15px] text-[var(--neutral-900)] leading-[1.8] placeholder:text-[var(--neutral-300)] overflow-hidden bg-transparent relative z-[1]"
+                            style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' }}
+                          />
+                        </div>
                       </div>
-
-                      {/* Markdown textarea editor */}
-                      <textarea
-                        ref={markdownTextareaRef}
-                        value={markdownContent}
-                        onChange={(e) => {
-                          setMarkdownContent(e.target.value);
-                          autoResizeMarkdown();
-                        }}
-                        placeholder="マークダウンで記事を書いてください..."
-                        className="note-editor-textarea w-full min-h-[400px] text-[15px] text-gray-900 leading-[1.8] placeholder:text-gray-300 overflow-hidden"
-                        style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' }}
-                      />
                     </>
                   )}
 
                   {editorTab === 'html' && (
-                    <div
-                      className="prose prose-sm max-w-none min-h-[400px] p-4 bg-gray-50 rounded-lg border border-gray-200"
-                      dangerouslySetInnerHTML={{ __html: htmlPreview }}
-                    />
+                    <article className="main__article bg-[var(--neutral-50)] rounded-lg overflow-hidden border border-[var(--neutral-200)]">
+                      {/* タイトル */}
+                      <div className="main__article--title p-4 md:p-6 lg:p-8">
+                        <h1 className="mt-3 text-xl md:text-2xl lg:text-3xl font-bold">
+                          {title || '（タイトル未設定）'}
+                        </h1>
+                      </div>
+                      {/* サムネイル */}
+                      <div className="main__article--thumbnail text-center px-4 md:px-6 lg:px-8">
+                        <div style={{ aspectRatio: '1200/630', maxHeight: 630 }} className="w-full mx-auto overflow-hidden">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg'}
+                            alt={title}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                      {/* 本文 */}
+                      <div
+                        className="main__article--contents max-w-3xl mx-auto p-4 md:p-6 lg:p-8 leading-relaxed"
+                        dangerouslySetInnerHTML={{ __html: htmlPreview }}
+                      />
+                    </article>
                   )}
                 </div>
               </div>
@@ -955,7 +1066,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 const newContent = markdownContent.substring(0, start) + imageMarkdown + markdownContent.substring(start);
                 setMarkdownContent(newContent);
                 setTimeout(() => {
-                  textarea.focus();
+                  textarea.focus({ preventScroll: true });
                   const newPos = start + imageMarkdown.length;
                   textarea.setSelectionRange(newPos, newPos);
                 }, 0);

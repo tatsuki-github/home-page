@@ -593,7 +593,7 @@ footer a:hover {
 .note-editor-root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
-  color: #1a1a1a;
+  color: var(--neutral-900);
 }
 
 .note-editor-textarea {
@@ -638,12 +638,12 @@ footer a:hover {
 }
 
 .note-editor-root ::-webkit-scrollbar-thumb {
-  background: #e0e0e0;
+  background: var(--neutral-200);
   border-radius: 3px;
 }
 
 .note-editor-root ::-webkit-scrollbar-thumb:hover {
-  background: #ccc;
+  background: var(--neutral-300);
 }
 
 /* ============================================================
@@ -656,7 +656,7 @@ footer a:hover {
   min-height: 50vh;
   font-size: 16px;
   line-height: 1.9;
-  color: #333;
+  color: var(--neutral-700);
 }
 
 .note-rich-editor:focus {
@@ -666,7 +666,7 @@ footer a:hover {
 /* Placeholder */
 .note-placeholder::before {
   content: attr(data-placeholder);
-  color: #d1d5db;
+  color: var(--neutral-300);
   pointer-events: none;
   position: absolute;
   height: 0;
@@ -679,9 +679,9 @@ footer a:hover {
   font-weight: 700;
   line-height: 1.4;
   margin: 2em 0 0.6em;
-  color: #1a1a1a;
+  color: var(--neutral-900);
   padding-bottom: 0.3em;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--neutral-200);
 }
 
 .note-rich-editor h2:first-child {
@@ -693,7 +693,7 @@ footer a:hover {
   font-weight: 700;
   line-height: 1.4;
   margin: 1.6em 0 0.5em;
-  color: #1a1a1a;
+  color: var(--neutral-900);
 }
 
 .note-rich-editor h3:first-child {
@@ -713,20 +713,20 @@ footer a:hover {
 
 .note-rich-editor s {
   text-decoration: line-through;
-  color: #999;
+  color: var(--neutral-400);
 }
 
 /* Links */
 .note-rich-editor a,
 .note-rich-editor .note-link {
-  color: #3b82f6;
+  color: var(--green-600);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
 }
 
 .note-rich-editor a:hover {
-  color: #2563eb;
+  color: var(--green-700);
 }
 
 /* Images */
@@ -742,10 +742,10 @@ footer a:hover {
 /* Blockquote */
 .note-rich-editor .note-blockquote,
 .note-rich-editor blockquote {
-  border-left: 3px solid #d1d5db;
+  border-left: 3px solid var(--green-400);
   padding: 0.4em 0 0.4em 1.2em;
   margin: 1.2em 0;
-  color: #666;
+  color: var(--neutral-500);
   font-style: normal;
 }
 
@@ -779,12 +779,12 @@ footer a:hover {
 
 /* Code (inline) */
 .note-rich-editor code {
-  background: #f3f4f6;
+  background: var(--neutral-100);
   border-radius: 3px;
   padding: 0.15em 0.4em;
   font-size: 0.9em;
   font-family: "SF Mono", "Menlo", "Monaco", monospace;
-  color: #e11d48;
+  color: var(--red-500);
 }
 
 /* Code block */
@@ -812,7 +812,7 @@ footer a:hover {
 /* Horizontal rule */
 .note-rich-editor hr {
   border: none;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--neutral-200);
   margin: 2em 0;
 }
 
@@ -825,19 +825,19 @@ footer a:hover {
 
 .note-rich-editor th,
 .note-rich-editor td {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--neutral-200);
   padding: 0.5em 0.8em;
   text-align: left;
 }
 
 .note-rich-editor th {
-  background: #f9fafb;
+  background: var(--neutral-50);
   font-weight: 600;
 }
 
 /* Selection highlight */
 .note-rich-editor ::selection {
-  background: #bfdbfe;
+  background: var(--green-200);
 }
 
 /* ─── <details> / <summary> ─── */

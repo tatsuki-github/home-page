@@ -63,7 +63,7 @@ export function ImagePasteArea({ onImageInsert }: ImagePasteProps) {
         textarea.value = `${before}\n${data.markdownUrl}\n${after}`;
         textarea.selectionStart = textarea.selectionEnd =
           start + data.markdownUrl.length + 2;
-        textarea.focus();
+        textarea.focus({ preventScroll: true });
 
         // フォームの変更をトリガー
         textarea.dispatchEvent(
