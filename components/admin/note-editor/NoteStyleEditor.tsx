@@ -116,6 +116,24 @@ function CloseIcon() {
   );
 }
 
+// Published status badge
+function StatusBadge({ published }: { published: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium leading-none ${
+        published
+          ? 'bg-[var(--green-100)] text-[var(--green-700)]'
+          : 'bg-[var(--neutral-100)] text-[var(--neutral-500)]'
+      }`}
+    >
+      <span
+        className={`w-1.5 h-1.5 rounded-full ${published ? 'bg-[var(--green-500)]' : 'bg-[var(--neutral-400)]'}`}
+      />
+      {published ? '公開中' : '下書き'}
+    </span>
+  );
+}
+
 // ============================================================
 // Sub-Components
 // ============================================================
@@ -165,12 +183,18 @@ function SettingsModal({
   isEdit,
   originalSlug,
 }: SettingsModalProps) {
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  useEffect(() => {
+    if (!open) setShowDeleteConfirm(false);
+  }, [open]);
+
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-md bg-white rounded-xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-xl overflow-hidden mx-4"
         style={{ boxShadow: 'var(--shadow-xl)' }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -214,20 +238,39 @@ function SettingsModal({
           </div>
           {isEdit && originalSlug && (
             <div className="pt-4 border-t border-[var(--neutral-100)]">
-              <form action={deletePostAction}>
-                <input type="hidden" name="slug" value={originalSlug} />
+              {showDeleteConfirm ? (
+                <div className="space-y-3">
+                  <p className="text-[13px] text-[var(--neutral-700)] leading-relaxed">
+                    本当に削除しますか？この操作は取り消せません。
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowDeleteConfirm(false)}
+                      className="px-3 py-1.5 text-[13px] border border-[var(--neutral-200)] rounded-lg text-[var(--neutral-600)] hover:bg-[var(--neutral-50)] transition-colors"
+                    >
+                      キャンセル
+                    </button>
+                    <form action={deletePostAction}>
+                      <input type="hidden" name="slug" value={originalSlug} />
+                      <button
+                        type="submit"
+                        className="px-3 py-1.5 text-[13px] bg-[var(--red-500)] text-white rounded-lg hover:bg-[var(--red-600)] transition-colors font-medium"
+                      >
+                        削除する
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              ) : (
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={() => setShowDeleteConfirm(true)}
                   className="text-[13px] text-[var(--red-500)] hover:text-[var(--red-600)] transition-colors"
-                  onClick={(e) => {
-                    if (!confirm('この記事を削除してもよろしいですか？')) {
-                      e.preventDefault();
-                    }
-                  }}
                 >
                   この記事を削除する
                 </button>
-              </form>
+              )}
             </div>
           )}
         </div>
@@ -252,7 +295,7 @@ function PublishModal({ open, onClose, onConfirm, isPublishing, currentlyPublish
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="w-full max-w-md bg-white rounded-xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-xl overflow-hidden mx-4"
         style={{ boxShadow: 'var(--shadow-xl)' }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -335,6 +378,144 @@ function AddBlockMenu({ open, onSelect }: AddBlockMenuProps) {
   );
 }
 
+// ===== Link Popover =====
+
+interface LinkPopoverProps {
+  open: boolean;
+  onClose: () => void;
+  onConfirm: (url: string) => void;
+}
+
+function LinkPopover({ open, onClose, onConfirm }: LinkPopoverProps) {
+  const [url, setUrl] = useState('');
+
+  useEffect(() => {
+    if (!open) setUrl('');
+  }, [open]);
+
+  if (!open) return null;
+
+  const handleConfirm = () => {
+    const trimmed = url.trim();
+    if (trimmed) {
+      onConfirm(trimmed);
+      setUrl('');
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center bg-black/20 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-sm bg-white rounded-xl overflow-hidden mx-4 mb-4 sm:mb-0"
+        style={{ boxShadow: 'var(--shadow-xl)' }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-5 py-4">
+          <p className="text-[14px] font-semibold text-[var(--neutral-900)] mb-3">リンクを挿入</p>
+          <div className="flex gap-2">
+            <input
+              autoFocus
+              type="url"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') { e.preventDefault(); handleConfirm(); }
+                if (e.key === 'Escape') onClose();
+              }}
+              placeholder="https://example.com"
+              className="flex-1 px-3 py-2 text-sm border border-[var(--neutral-200)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--green-300)] focus:border-transparent bg-white text-[var(--neutral-900)]"
+            />
+            <button
+              type="button"
+              onClick={handleConfirm}
+              disabled={!url.trim()}
+              className="px-4 py-2 bg-[var(--green-600)] text-white text-sm rounded-lg hover:bg-[var(--green-700)] transition-colors font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              挿入
+            </button>
+          </div>
+          <p className="mt-2 text-[11px] text-[var(--neutral-400)]">Enter で挿入、Esc でキャンセル</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ===== Mobile Toolbar =====
+
+function MobileToolbar({ onAction }: { onAction: (action: string) => void }) {
+  const mobileActions = [
+    { label: '見出し2', icon: <span className="font-bold text-[13px]">H2</span>, action: 'h2' },
+    { label: '見出し3', icon: <span className="font-bold text-[11px]">H3</span>, action: 'h3' },
+    { label: '引用', icon: <span className="text-[16px] leading-none">❝</span>, action: 'quote' },
+    { label: 'リスト', icon: <BulletListIcon />, action: 'ul' },
+    { label: 'リンク', icon: <LinkIconSvg />, action: 'link' },
+    { label: '画像', icon: <FileUploadIcon />, action: 'image' },
+    { label: 'コード', icon: <span className="text-[11px] font-mono leading-none">&lt;/&gt;</span>, action: 'code' },
+    { label: '区切り線', icon: <HrIconSvg />, action: 'hr' },
+  ];
+
+  return (
+    <div
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[var(--neutral-200)] flex items-center justify-around px-1"
+      style={{ minHeight: '52px', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+    >
+      {mobileActions.map((item) => (
+        <button
+          key={item.action}
+          type="button"
+          onClick={() => onAction(item.action)}
+          aria-label={item.label}
+          title={item.label}
+          className="flex items-center justify-center w-9 h-9 text-[var(--neutral-600)] hover:text-[var(--green-600)] hover:bg-[var(--green-50)] rounded-lg transition-colors"
+        >
+          {item.icon}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ===== Toast Notification =====
+
+type ToastVariant = 'success' | 'error';
+
+interface ToastProps {
+  message: string;
+  variant: ToastVariant;
+}
+
+function Toast({ message, variant }: ToastProps) {
+  return (
+    <div
+      className={`fixed bottom-20 md:bottom-6 right-4 z-[70] flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-medium animate-fade-in ${
+        variant === 'success'
+          ? 'bg-[var(--green-700)] text-white'
+          : 'bg-[var(--red-600)] text-white'
+      }`}
+      style={{ boxShadow: 'var(--shadow-lg)' }}
+      role="status"
+      aria-live="polite"
+    >
+      {variant === 'success' ? (
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M13 4L6 11L3 8" />
+        </svg>
+      ) : (
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="8" cy="8" r="6" />
+          <line x1="8" y1="5" x2="8" y2="8" />
+          <circle cx="8" cy="11" r="0.5" fill="currentColor" />
+        </svg>
+      )}
+      {message}
+    </div>
+  );
+}
+
 // ============================================================
 // Sidebar Guide Items
 // ============================================================
@@ -370,7 +551,7 @@ interface NoteStyleEditorProps {
   originalSlug?: string;
 }
 
-export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: NoteStyleEditorProps) {
+export function NoteStyleEditor({ initialData, originalSlug }: NoteStyleEditorProps) {
   const isEdit = !!initialData && !!originalSlug;
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
@@ -383,18 +564,19 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [publishModalOpen, setPublishModalOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [pickerMode, setPickerMode] = useState<'cover' | 'content'>('content'); // track picker usage mode
+  const [pickerMode, setPickerMode] = useState<'cover' | 'content'>('content');
   const [showAddMenu, setShowAddMenu] = useState(false);
-  const [editorTab, setEditorTab] = useState<'markdown' | 'html'>('markdown'); // New: tab state
+  const [linkPopoverOpen, setLinkPopoverOpen] = useState(false);
+  const [editorTab, setEditorTab] = useState<'markdown' | 'html'>('markdown');
   const [title, setTitle] = useState(initialData?.title || '');
   const [markdownContent, setMarkdownContent] = useState(initialData?.content || '');
-  const [htmlPreview, setHtmlPreview] = useState(''); // New: HTML preview
+  const [htmlPreview, setHtmlPreview] = useState('');
   const [slug, setSlug] = useState(initialData?.slug || `draft-${Date.now()}`);
   const [date, setDate] = useState(initialData?.date || new Date().toISOString().split('T')[0]);
   const [excerpt, setExcerpt] = useState(initialData?.excerpt || '');
   const [thumbnail, setThumbnail] = useState(initialData?.thumbnail || '');
-  const [published, setPublished] = useState(initialData ? initialData.published !== false : false); // new posts default to draft
-  const [uploadStatus, setUploadStatus] = useState('');
+  const [published, setPublished] = useState(initialData ? initialData.published !== false : false);
+  const [toast, setToast] = useState<{ message: string; variant: ToastVariant } | null>(null);
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [charCount, setCharCount] = useState(0);
   const [cursorLineIndex, setCursorLineIndex] = useState(0);
@@ -402,7 +584,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   const [mirrorWidth, setMirrorWidth] = useState<number | null>(null);
 
   // Platform detection for displaying shortcuts
-  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|MacIntel/.test(navigator.platform || '');
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent);
 
   // Form action
   const createAction = async (
@@ -417,6 +599,12 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
 
   const action = isEdit ? updateAction : createAction;
   const [state, formAction, isPending] = useActionState<ActionResult | null, FormData>(action, null);
+
+  // Toast helper
+  const showToast = useCallback((message: string, variant: ToastVariant) => {
+    setToast({ message, variant });
+    setTimeout(() => setToast(null), 3000);
+  }, []);
 
   // Update character count when markdown content changes
   useEffect(() => {
@@ -447,7 +635,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     }
   }, []);
 
-  // Auto-resize markdown textarea (preserve scroll position to avoid "画面が動く")
+  // Auto-resize markdown textarea (preserve scroll position)
   const autoResizeMarkdown = useCallback(() => {
     const el = markdownTextareaRef.current;
     if (!el) return;
@@ -473,7 +661,6 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   // Ensure textarea is properly sized when switching back to the Markdown tab
   useEffect(() => {
     if (editorTab === 'markdown') {
-      // Wait for the textarea to mount into the DOM, then recalc height
       setTimeout(() => {
         autoResizeMarkdown();
       }, 0);
@@ -545,9 +732,9 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
     const end = textarea.selectionEnd;
     const selectedText = markdownContent.substring(start, end);
     const newText = markdownContent.substring(0, start) + before + selectedText + after + markdownContent.substring(end);
-    
+
     setMarkdownContent(newText);
-    
+
     // Set cursor position after insertion
     setTimeout(() => {
       textarea.focus({ preventScroll: true });
@@ -555,6 +742,12 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
       textarea.setSelectionRange(newPos, newPos);
     }, 0);
   }, [markdownContent]);
+
+  // Handle link URL confirmed from popover
+  const handleLinkConfirm = useCallback((url: string) => {
+    setLinkPopoverOpen(false);
+    insertMarkdown('[', `](${url})`);
+  }, [insertMarkdown]);
 
   // Handle toolbar/sidebar actions using markdown syntax
   const handleAction = useCallback(
@@ -566,6 +759,10 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
       if (actionName === 'image') {
         setPickerMode('content');
         setPickerOpen(true);
+        return;
+      }
+      if (actionName === 'link') {
+        setLinkPopoverOpen(true);
         return;
       }
 
@@ -592,13 +789,6 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
         case 'ol':
           insertMarkdown('1. ', '\n');
           break;
-        case 'link': {
-          const url = prompt('URLを入力してください:');
-          if (url) {
-            insertMarkdown('[', `](${url})`);
-          }
-          break;
-        }
         case 'code':
           insertMarkdown('```\n', '\n```\n');
           break;
@@ -622,11 +812,9 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   // Handle publish toggle
   const handlePublishToggle = () => {
     setPublishModalOpen(false);
-    // Use flushSync to ensure state update completes synchronously
     flushSync(() => {
       setPublished(!published);
     });
-    // Submit after state is guaranteed to be updated
     setTimeout(() => {
       formRef.current?.requestSubmit();
     }, 0);
@@ -636,28 +824,23 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
   useEffect(() => {
     if (state?.success) {
       setSaveStatus('saved');
-      const message = state.published
-        ? '✅ 記事を公開しました'
-        : '✅ 下書きを保存しました';
-      setUploadStatus(message);
-      // Update local published state from server response
+      const message = state.published ? '記事を公開しました' : '下書きを保存しました';
+      showToast(message, 'success');
       setPublished(state.published !== false);
       setTimeout(() => {
         setSaveStatus('idle');
-        setUploadStatus('');
       }, 3000);
-      // Update slug if it changed (for new posts)
       if (state.slug && state.slug !== slug) {
         setSlug(state.slug);
-        // Update URL without reload for new posts
         if (!isEdit) {
           window.history.replaceState({}, '', `/admin/edit/${state.slug}`);
         }
       }
     } else if (state?.error) {
       setSaveStatus('error');
+      showToast('保存に失敗しました', 'error');
     }
-  }, [state, isEdit, slug]);
+  }, [state, isEdit, slug, showToast]);
 
   // Track saving state
   useEffect(() => {
@@ -733,12 +916,11 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 {/* Keyboard shortcuts section */}
                 <div>
                   <h3 className="text-[12px] text-[var(--neutral-400)] mb-3 font-normal">キーボードショートカット</h3>
-                    <div className="space-y-0.5">
-                      <ShortcutRow label="元に戻す" keys={isMac ? ['⌘', 'Z'] : ['Ctrl', 'Z']} />
-                      <ShortcutRow label="やり直し" keys={isMac ? ['⌘', 'Y'] : ['Ctrl', 'Y']} />
-                      <ShortcutRow label="下書き保存" keys={isMac ? ['⌘', 'S'] : ['Ctrl', 'S']} />
-                      {/* Bold and Strikethrough keyboard shortcuts intentionally removed */}
-                    </div>
+                  <div className="space-y-0.5">
+                    <ShortcutRow label="元に戻す" keys={isMac ? ['⌘', 'Z'] : ['Ctrl', 'Z']} />
+                    <ShortcutRow label="やり直し" keys={isMac ? ['⌘', 'Y'] : ['Ctrl', 'Y']} />
+                    <ShortcutRow label="下書き保存" keys={isMac ? ['⌘', 'S'] : ['Ctrl', 'S']} />
+                  </div>
                 </div>
               </div>
             </div>
@@ -748,20 +930,24 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
           <div className="flex-1 flex flex-col min-w-0">
             {/* Top Bar */}
             <div className="flex items-center justify-between px-4 sm:px-6 h-[52px] border-b border-[var(--neutral-100)] shrink-0 bg-white">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="text-[14px] text-[var(--neutral-500)] hover:text-[var(--neutral-800)] transition-colors"
-              >
-                閉じる
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="text-[14px] text-[var(--neutral-500)] hover:text-[var(--neutral-800)] transition-colors"
+                >
+                  閉じる
+                </button>
+                <StatusBadge published={published} />
+              </div>
 
               <div className="flex items-center gap-2.5">
-                {/* Three dots menu */}
+                {/* Settings (three dots) */}
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(true)}
                   className="p-2 text-[var(--neutral-400)] hover:text-[var(--neutral-600)] rounded-lg hover:bg-[var(--neutral-50)] transition-colors"
+                  aria-label="記事の設定"
                 >
                   <ThreeDotsIcon />
                 </button>
@@ -770,7 +956,11 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-4 py-1.5 text-[13px] border border-[var(--neutral-300)] rounded-full text-[var(--neutral-600)] hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-400)] transition-all disabled:opacity-50 font-medium"
+                  className={`px-4 py-1.5 text-[13px] border rounded-full transition-all disabled:opacity-50 font-medium ${
+                    saveStatus === 'saved'
+                      ? 'border-[var(--green-400)] text-[var(--green-700)] bg-[var(--green-50)]'
+                      : 'border-[var(--neutral-300)] text-[var(--neutral-600)] hover:bg-[var(--neutral-50)] hover:border-[var(--neutral-400)]'
+                  }`}
                 >
                   {isPending ? '保存中...' : saveStatus === 'saved' ? '✓ 保存済み' : '保存'}
                 </button>
@@ -783,7 +973,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                   className={`px-4 py-1.5 text-[13px] rounded-full transition-all disabled:opacity-50 font-medium ${
                     published
                       ? 'border border-[var(--neutral-300)] text-[var(--neutral-600)] hover:bg-[var(--neutral-50)]'
-                      : 'border border-[var(--green-600)] text-[var(--green-700)] hover:bg-[var(--green-600)] hover:text-white'
+                      : 'bg-[var(--green-600)] text-white hover:bg-[var(--green-700)]'
                   }`}
                 >
                   {published ? '下書きに戻す' : '公開する'}
@@ -798,39 +988,19 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
               </div>
             )}
 
-            {/* Upload/Save status */}
-            {uploadStatus && (
-              <div className={`px-6 py-2 border-b ${
-                saveStatus === 'error'
-                  ? 'bg-[var(--red-50)] border-[var(--red-100)]'
-                  : 'bg-[var(--green-50)] border-[var(--green-100)]'
-              }`}>
-                <p className={`text-xs font-medium ${
-                  saveStatus === 'error' ? 'text-[var(--red-600)]' : 'text-[var(--green-600)]'
-                }`}>
-                  {uploadStatus}
-                </p>
-              </div>
-            )}
-
             {/* ===== Editor Content ===== */}
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto pb-24 md:pb-0">
               <div className="relative max-w-[680px] mx-auto px-6 sm:px-10 py-8 sm:py-12">
                 {/* Character count - floating right */}
                 <div className="absolute right-4 sm:right-0 top-8 sm:top-12">
-                  <span className="text-[12px] text-[var(--neutral-400)]">{charCount} 文字</span>
+                  <span className="text-[12px] text-[var(--neutral-400)]">{charCount.toLocaleString()} 文字</span>
                 </div>
-
-                {/* initialHtml info removed (debug) */}
-
-                {/* Editor content loads immediately */}
-
-                {/* debug dump removed */}
 
                 {/* Cover image area */}
                 <div className="mb-8">
                   {thumbnail ? (
                     <div className="relative group">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={thumbnail}
                         alt="アイキャッチ画像"
@@ -871,6 +1041,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                     </button>
                   )}
                 </div>
+
                 {/* Title input */}
                 <textarea
                   ref={titleRef}
@@ -880,7 +1051,6 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                     autoResizeTitle();
                   }}
                   onKeyDown={(e) => {
-                    // Enter in title → focus editor (preventScroll to avoid jumping view)
                     if (e.key === 'Enter') {
                       e.preventDefault();
                       markdownTextareaRef.current?.focus({ preventScroll: true });
@@ -935,6 +1105,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                                 onClick={() => setShowAddMenu((v) => !v)}
                                 className="text-[var(--neutral-300)] hover:text-[var(--green-500)] transition-colors"
                                 title="ブロックを追加"
+                                aria-label="ブロックを追加"
                               >
                                 <PlusCircleIcon />
                               </button>
@@ -951,7 +1122,7 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
 
                         {/* Textarea + mirror for line measurement */}
                         <div className="relative flex-1 min-w-0 min-h-[400px]">
-                          {/* Mirror: same styles as textarea for accurate line Y (invisible, no layout space) */}
+                          {/* Mirror: same styles as textarea for accurate line Y */}
                           <div
                             ref={lineMeasureRef}
                             className="absolute left-0 right-0 top-0 overflow-hidden opacity-0 pointer-events-none text-[15px] leading-[1.8] text-[var(--neutral-900)] break-words"
@@ -1017,6 +1188,9 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
               </div>
             </div>
           </div>
+
+          {/* ===== Mobile Toolbar ===== */}
+          <MobileToolbar onAction={handleAction} />
         </form>
       </div>
 
@@ -1043,22 +1217,26 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
         currentlyPublished={published}
       />
 
+      {/* ===== Link Popover ===== */}
+      <LinkPopover
+        open={linkPopoverOpen}
+        onClose={() => setLinkPopoverOpen(false)}
+        onConfirm={handleLinkConfirm}
+      />
+
       {/* ===== Image Picker ===== */}
       <ImagePicker
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
         onSelect={(markdownUrl) => {
-          // Extract image URL from markdown format: ![alt](url)
           const match = markdownUrl.match(/!\[([^\]]*)\]\(([^)]+)\)/);
           if (match) {
             const imageUrl = match[2];
             const altText = match[1] || '';
             if (pickerMode === 'cover') {
-              // Set as cover/thumbnail image
               setThumbnail(imageUrl);
-              setUploadStatus('✅ アイキャッチ画像を設定しました');
+              showToast('アイキャッチ画像を設定しました', 'success');
             } else {
-              // Insert markdown image syntax
               const textarea = markdownTextareaRef.current;
               if (textarea) {
                 const start = textarea.selectionStart;
@@ -1071,13 +1249,15 @@ export function NoteStyleEditor({ initialData, initialHtml, originalSlug }: Note
                   textarea.setSelectionRange(newPos, newPos);
                 }, 0);
               }
-              setUploadStatus('✅ 画像を挿入しました');
+              showToast('画像を挿入しました', 'success');
             }
           }
           setPickerOpen(false);
-          setTimeout(() => setUploadStatus(''), 3000);
         }}
       />
+
+      {/* ===== Toast Notification ===== */}
+      {toast && <Toast message={toast.message} variant={toast.variant} />}
     </>
   );
 }
