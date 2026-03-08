@@ -208,6 +208,41 @@ Danger:    破壊的操作（削除）→ Red 系カラー
 
 ---
 
+## 9. ツールチップ（fixed 表示・モバイル／ビューポート内収め）
+
+`position: fixed` で表示するツールチップ（グラフ・チャート、ホバー説明、データオーバーレイ等）は、モバイルや小さいビューポートではみ出し・スクロール後に残る問題が起きやすい。次の問題を防ぎ、以下を満たす。
+
+### 起きやすい問題
+
+1. **位置のはみ出し**: カーソル/タッチ位置のみで配置すると画面外にはみ出す。
+2. **長いラベルではみ出し**: タイトル・ラベルが長いとツールチップ全体が右端からはみ出す。
+3. **スクロール後にツールチップが残る**: スクロールしても `mouseleave` が発火せず画面上に残る。
+
+### 対応方針
+
+- **位置のクランプ**: 表示位置をビューポート内にクランプする。基準位置（例: `mousePosition.x + 12`, `mousePosition.y - 12`）を算出し、マージンとツールチップの概算サイズで左右・上下をクランプする。
+- **幅の制限**: `maxWidth: window.innerWidth - tooltipLeft - MARGIN` のように、**クランプ後の left を起点に**算出する。ビューポート幅だけの計算では右端にはみ出すため注意する。
+- **長いラベルの省略**: タイトル・ラベルに `overflow-hidden`, `text-overflow: ellipsis`, `white-space: nowrap` を適用する。親に `min-w-0` を付与する。
+- **スクロール時消去**: `window.addEventListener('scroll', dismiss, true)` でキャプチャフェーズ（第三引数 `true`）を指定しスクロールを監視し、スクロールで即非表示にする。`useEffect` で登録・解除する。
+
+### 実装の目安
+
+| 項目 | 目安 |
+|:---|:---|
+| マージン | 画面端から最低 16px |
+| 位置クランプ | `left`: `Math.max(MARGIN, Math.min(rawLeft, window.innerWidth - TOOLTIP_WIDTH - MARGIN))`、`top` も同様 |
+| 最大幅 | `window.innerWidth - tooltipLeft - MARGIN` |
+| スクロール消去 | `useEffect` で `window.addEventListener('scroll', dismiss, true)` |
+| SSR | `typeof window !== 'undefined'` のときだけクランプ・maxWidth を適用 |
+
+### チェックリスト（fixed ツールチップを利用する場合）
+
+- [ ] モバイルでツールチップがビューポート内に収まる（位置クランプ + maxWidth）
+- [ ] 長いラベルは省略表示（ellipsis）とし、必要なら `title` で全文を提供
+- [ ] スクロール時にツールチップが消える
+
+---
+
 ## チェックリスト
 
 - [ ] ボタンに Primary / Secondary / Tertiary の階層があるか
@@ -216,3 +251,4 @@ Danger:    破壊的操作（削除）→ Red 系カラー
 - [ ] テーブルの数値列が右揃えになっているか
 - [ ] アラートにセマンティックカラーが適用されているか
 - [ ] ナビゲーションのアクティブ状態が明確に区別できるか
+- [ ] fixed ツールチップ利用時、モバイルではみ出さず・スクロールで消えるか（§9 参照）

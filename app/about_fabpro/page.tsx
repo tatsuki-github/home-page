@@ -43,27 +43,36 @@ const STAFF = [
   },
 ] as const;
 
-/* ─── セクション見出し — アクセントボーダー左 + 背景 ─── */
-function SectionHeading({ children }: { children: React.ReactNode }) {
+/* ─── セクション見出し — アクセントボーダー左 + 背景
+   h2 に変更し globals.css の h2 { text-align:center; margin: 0 auto } を打ち消す ─── */
+function SectionHeading({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <h3
+    <h2
+      id={id}
       className="font-bold text-white rounded-lg border-l-4"
       style={{
         fontSize: 'var(--text-lg)',
         padding: 'var(--space-3) var(--space-6)',
+        marginTop: 0,
+        marginRight: 0,
         marginBottom: 'var(--space-8)',
+        marginLeft: 0,
         backgroundColor: 'var(--green-500)',
         borderLeftColor: 'var(--green-800)',
+        textAlign: 'left',  /* globals.css h2 { text-align:center } を上書き */
       }}
     >
       {children}
-    </h3>
+    </h2>
   );
 }
 
 export default async function AboutFabproPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-8)' }}>
+    <div
+      className="container mx-auto max-w-4xl px-4 md:px-6 lg:px-8"
+      style={{ paddingTop: 'var(--space-8)', paddingBottom: 'var(--space-16)' }}
+    >
       <Breadcrumbs items={[
         { label: 'ホーム', href: '/' },
         { label: 'FABPRO.jpについて' },
@@ -73,35 +82,45 @@ export default async function AboutFabproPage() {
           className="bg-[var(--neutral-50)] rounded-lg overflow-hidden"
           style={{ boxShadow: 'var(--shadow-lg)' }}
         >
-          {/* ─── ヘッダー ─── */}
+          {/* ─── ヘッダー — ロゴ(LCP)→タイトルの順で視覚的優先度を正す ─── */}
           <ScrollReveal>
-            <div className="text-center" style={{ padding: 'var(--space-12) var(--space-8)', }}>
-              <h1
-                className="font-bold text-[var(--neutral-900)]"
-                style={{ fontSize: 'var(--text-3xl)', marginBottom: 'var(--space-8)' }}
-              >
-                FABPRO.jpについて
-              </h1>
+            <div className="text-center" style={{ padding: 'var(--space-12) var(--space-8)' }}>
               <Image
                 src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
                 alt="FABPRO ロゴ"
                 width={400}
                 height={400}
+                priority
                 className="w-[50%] max-w-[280px] h-auto mx-auto rounded-lg"
                 sizes="(max-width: 768px) 50vw, 280px"
+                style={{ marginBottom: 'var(--space-6)' }}
               />
+              <h1
+                className="font-bold text-[var(--neutral-900)]"
+                style={{ fontSize: 'var(--text-3xl)' }}
+              >
+                FABPRO.jpについて
+              </h1>
             </div>
           </ScrollReveal>
 
           {/* ─── コンテンツ ─── */}
           <div className="px-6 md:px-8 lg:px-12" style={{ paddingBottom: 'var(--space-16)' }}>
+
             {/* ─── コンセプト — 引用風の強調表現 (Von Restorff) ─── */}
             <ScrollReveal>
-              <section style={{ marginBottom: 'var(--space-16)' }}>
-                <SectionHeading>コンセプト</SectionHeading>
+              <section
+                aria-labelledby="heading-concept"
+                style={{ marginBottom: 'var(--space-16)' }}
+              >
+                <SectionHeading id="heading-concept">コンセプト</SectionHeading>
+                {/* 横パディングを大きく取り、引用符との重なりを防止 */}
                 <blockquote
                   className="relative text-center rounded-lg"
-                  style={{ padding: 'var(--space-8) var(--space-6)', backgroundColor: 'var(--green-50)' }}
+                  style={{
+                    padding: 'var(--space-8) var(--space-12)',
+                    backgroundColor: 'var(--green-50)',
+                  }}
                 >
                   <span
                     className="absolute top-3 left-4 leading-none select-none"
@@ -131,8 +150,11 @@ export default async function AboutFabproPage() {
 
             {/* ─── このサイトを作った理由 ─── */}
             <ScrollReveal delay={1}>
-              <section style={{ marginBottom: 'var(--space-16)' }}>
-                <SectionHeading>このサイトを作った理由</SectionHeading>
+              <section
+                aria-labelledby="heading-why"
+                style={{ marginBottom: 'var(--space-16)' }}
+              >
+                <SectionHeading id="heading-why">このサイトを作った理由</SectionHeading>
                 <div className="text-[var(--neutral-700)]" style={{ fontSize: 'var(--text-base)' }}>
                   <p className="leading-[1.9]" style={{ marginBottom: 'var(--space-6)' }}>
                     陸上競技協会のサイトやSNSでたくさんの陸上競技・ランニングに関する情報を日々入手することができるようになりました。
@@ -170,50 +192,65 @@ export default async function AboutFabproPage() {
             </ScrollReveal>
 
             {/* ─── スタッフ紹介 — カードエレベーション + アクセントボーダー ─── */}
-            <section style={{ marginBottom: 'var(--space-16)' }}>
+            <section
+              aria-labelledby="heading-staff"
+              style={{ marginBottom: 'var(--space-16)' }}
+            >
               <ScrollReveal>
-                <SectionHeading>スタッフ紹介</SectionHeading>
+                <SectionHeading id="heading-staff">スタッフ紹介</SectionHeading>
               </ScrollReveal>
-              <div className="flex flex-col" style={{ gap: 'var(--space-6)' }}>
+              <div role="list" className="flex flex-col" style={{ gap: 'var(--space-6)' }}>
                 {STAFF.map((member, i) => (
                   <ScrollReveal key={member.name} delay={Math.min(i, 4) as 0 | 1 | 2 | 3 | 4}>
-                      <div
-                        className="group grid grid-cols-1 md:grid-cols-[clamp(100px,25%,160px)_1fr] items-center rounded-lg border-l-4 link-card-shadow"
-                        style={{
-                          gap: 'var(--space-4)',
-                          padding: 'var(--space-4)',
-                          backgroundColor: 'var(--neutral-50)',
-                          borderLeftColor: 'var(--green-400)',
-                        }}
-                      >
-                        {/* UGC 画像 — ring でにじみ防止 + モバイル円形アバター */}
-                        <div className="relative w-28 h-28 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-full md:rounded-lg overflow-hidden ring-1 ring-black/5">
-                          <Image
-                            src={member.image}
-                            alt={`${member.name}のプロフィール写真`}
-                            fill
-                            sizes="(max-width: 768px) 112px, 160px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div>
-                          {/* Primary: 名前 — 大きく・濃く・太く */}
-                          <p className="font-bold text-[var(--neutral-900)]" style={{ fontSize: 'var(--text-lg)', marginBottom: '2px' }}>
-                            {member.name}
-                          </p>
-                          {/* Tertiary: 役割 — 小さく・薄く */}
-                          <p
-                            className="font-medium tracking-wide uppercase"
-                            style={{ color: 'var(--green-600)', fontSize: 'var(--text-xs)', marginBottom: 'var(--space-3)' }}
-                          >
-                            {member.role}
-                          </p>
-                          {/* Secondary: 紹介文 — 標準サイズ・中間色 */}
-                          <p className="leading-relaxed text-[var(--neutral-600)]" style={{ fontSize: 'var(--text-sm)' }}>
-                            {member.bio}
-                          </p>
-                        </div>
+                    <div
+                      role="listitem"
+                      className="group grid grid-cols-1 md:grid-cols-[clamp(100px,25%,160px)_1fr] items-start md:items-center rounded-lg border-l-4 link-card-shadow"
+                      style={{
+                        gap: 'var(--space-4)',
+                        padding: 'var(--space-4)',
+                        backgroundColor: 'var(--neutral-50)',
+                        borderLeftColor: 'var(--green-400)',
+                      }}
+                    >
+                      {/* UGC 画像 — ring でにじみ防止 + モバイル円形アバター */}
+                      <div className="relative w-28 h-28 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-full md:rounded-lg overflow-hidden ring-1 ring-black/5">
+                        <Image
+                          src={member.image}
+                          alt={`${member.name}のプロフィール写真`}
+                          fill
+                          sizes="(max-width: 768px) 112px, 160px"
+                          className="object-cover"
+                        />
                       </div>
+                      {/* テキスト — モバイルは中央揃え、デスクトップは左揃え */}
+                      <div className="text-center md:text-left">
+                        {/* Primary: 名前 — 大きく・濃く・太く */}
+                        <p
+                          className="font-bold text-[var(--neutral-900)]"
+                          style={{ fontSize: 'var(--text-lg)', marginBottom: '2px' }}
+                        >
+                          {member.name}
+                        </p>
+                        {/* Tertiary: 役割 — 小さく・薄く */}
+                        <p
+                          className="font-medium tracking-wide uppercase"
+                          style={{
+                            color: 'var(--green-600)',
+                            fontSize: 'var(--text-xs)',
+                            marginBottom: 'var(--space-3)',
+                          }}
+                        >
+                          {member.role}
+                        </p>
+                        {/* Secondary: 紹介文 — 標準サイズ・中間色 */}
+                        <p
+                          className="leading-relaxed text-[var(--neutral-600)]"
+                          style={{ fontSize: 'var(--text-sm)' }}
+                        >
+                          {member.bio}
+                        </p>
+                      </div>
+                    </div>
                   </ScrollReveal>
                 ))}
               </div>
@@ -221,10 +258,13 @@ export default async function AboutFabproPage() {
 
             {/* ─── FABPROについて — CTA 付きプロモカード ─── */}
             <ScrollReveal delay={2}>
-              <section style={{ marginBottom: 'var(--space-8)' }}>
-                <SectionHeading>FABPROについて</SectionHeading>
+              <section
+                aria-labelledby="heading-fabpro"
+                style={{ marginBottom: 'var(--space-8)' }}
+              >
+                <SectionHeading id="heading-fabpro">FABPROについて</SectionHeading>
                 <div
-                  className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] items-center rounded-lg"
+                  className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] items-start rounded-lg"
                   style={{
                     gap: 'var(--space-6)',
                     padding: 'var(--space-6)',
@@ -277,6 +317,7 @@ export default async function AboutFabproPage() {
             {/* ─── Peak-End Rule: ポジティブな終了体験 ─── */}
             <ScrollReveal delay={2}>
               <section
+                aria-label="コール・トゥ・アクション"
                 className="text-center rounded-lg"
                 style={{ padding: 'var(--space-8)', backgroundColor: 'var(--green-50)' }}
               >
@@ -296,6 +337,7 @@ export default async function AboutFabproPage() {
                 </div>
               </section>
             </ScrollReveal>
+
           </div>
         </article>
       </main>
