@@ -193,6 +193,7 @@ Danger Action:    Red 系カラーボタン（破壊的操作）
 | **テーブル** | ストライプ、数値配置、ヘッダースタイル | [component-patterns.md](references/component-patterns.md) |
 | **ナビゲーション** | 水平 vs 垂直、アクティブ表示 | [component-patterns.md](references/component-patterns.md) |
 | **アラート** | スタイル、アクセントボーダー位置 | [component-patterns.md](references/component-patterns.md) |
+| **ツールチップ** | モバイルではみ出し防止、長いラベル省略、スクロール時消去 | [component-patterns.md](references/component-patterns.md) §9 |
 | **アイコン** | サイズ統一、色の一貫性、ラベル併用 | [icon-catalog.md](references/icon-catalog.md) |
 
 **チェックリスト**:
