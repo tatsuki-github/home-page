@@ -2,7 +2,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'ランショップ紹介 | FABPRO',
+  title: 'ランショップ紹介 | 福岡ランナーズ基地',
   description: '福岡のランニングショップ紹介 — 準備中です',
 };
 

@@ -5,7 +5,7 @@ import { CollapsibleSection } from '@/components/ui/CollapsibleSection';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'リンク集 | FABPRO',
+  title: 'リンク集 | 福岡ランナーズ基地',
   description: '福岡の陸上競技・ランニングに関連するリンク集',
 };
 

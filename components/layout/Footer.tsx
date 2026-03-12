@@ -21,12 +21,9 @@ const EXPLORE_LINKS = [
 export function Footer() {
   return (
     <footer
-      className="bg-[var(--green-600)] relative overflow-hidden"
+      className="bg-white relative overflow-hidden border-t border-[var(--neutral-200)]"
       style={{ marginTop: 'var(--space-16)', paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-8)' }}
     >
-      {/* 微細なテクスチャ — HEROと統一感を出す */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
-
       {/* Peak-End Rule: ポジティブな終了体験 — 探索の招待 */}
       <div className="relative max-w-md mx-auto text-center px-4 md:px-6" style={{ marginBottom: 'var(--space-8)' }}>
         <Image
@@ -37,7 +34,7 @@ export function Footer() {
           className="w-16 h-auto mx-auto opacity-90"
           style={{ marginBottom: 'var(--space-4)' }}
         />
-        <p className="font-medium" style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'var(--text-base)', marginBottom: 'var(--space-4)' }}>
+        <p className="font-medium" style={{ color: 'var(--neutral-600)', fontSize: 'var(--text-base)', marginBottom: 'var(--space-4)' }}>
           福岡の陸上・ランニング情報を、まるっと。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
@@ -45,8 +42,8 @@ export function Footer() {
             <Link
               key={link.href}
               href={link.href}
-              className="font-semibold rounded-full border border-white/30 hover:bg-white/15 transition-all duration-200 min-h-[44px] flex items-center"
-              style={{ color: '#fff', fontSize: 'var(--text-sm)', padding: 'var(--space-2) var(--space-4)' }}
+              className="font-semibold rounded-full border border-[var(--neutral-300)] hover:bg-[var(--green-50)] hover:border-[var(--green-300)] transition-all duration-200 min-h-[44px] flex items-center hover:text-[var(--green-700)]"
+              style={{ fontSize: 'var(--text-sm)', padding: 'var(--space-2) var(--space-4)', color: 'var(--neutral-700)' }}
             >
               {link.label}
             </Link>
@@ -65,8 +62,8 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/20 transition-all duration-200 hover:bg-white/15 hover:border-white/40 hover:-translate-y-0.5"
-                  style={{ color: '#fff' }}
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--neutral-300)] transition-all duration-200 hover:bg-[var(--green-50)] hover:border-[var(--green-300)] hover:-translate-y-0.5"
+                  style={{ color: 'var(--neutral-600)' }}
                 >
                   {social.icon}
                 </Link>
@@ -76,8 +73,8 @@ export function Footer() {
         </nav>
       </div>
 
-      <div className="relative border-t border-white/20 text-center" style={{ paddingTop: 'var(--space-6)' }}>
-        <small style={{ color: 'rgba(255,255,255,0.7)', fontSize: 'var(--text-xs)' }} className="tracking-wide">&copy; FABPRO</small>
+      <div className="relative border-t border-[var(--neutral-200)] text-center" style={{ paddingTop: 'var(--space-6)' }}>
+        <small style={{ color: 'var(--neutral-400)', fontSize: 'var(--text-xs)' }} className="tracking-wide">&copy; 福岡ランナーズ基地</small>
       </div>
     </footer>
   );

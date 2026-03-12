@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '飛貴倶楽部 | FABPRO',
+  title: '飛貴倶楽部 | 福岡ランナーズ基地',
   description: '飛貴倶楽部の記事一覧',
 };
 

@@ -5,41 +5,35 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'FABPRO.jpについて | FABPRO',
-  description: '福岡の陸上競技・ランニング情報サイト FABPRO.jp の紹介。コンセプト・スタッフ・運営団体 Withlete について。',
+  title: '福岡ランナーズ基地について | 福岡ランナーズ基地',
+  description: '福岡の陸上競技・ランニング情報サイト 福岡ランナーズ基地 の紹介。コンセプト・スタッフ・運営団体 Withlete について。',
 };
 
 /* ─── スタッフデータ ─── */
 const STAFF = [
   {
+    name: 'あすき',
+    role: '',
+    image: '',
+    bio: '',
+  },
+  {
     name: 'まきし',
-    role: 'サイトプロジェクトリーダー',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/DSC04135_edited-300x256.jpg',
-    bio: '得意のデザイン分野を担当するとともに、現在も市民ランナーとして真剣に競技に向き合っている。その経験や知識を活かして、高いレベルのランナーにも有用な記事の投稿を行っていく。',
+    role: '',
+    image: '',
+    bio: '',
   },
   {
     name: 'たつき',
-    role: 'サイトプログラマー',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/IMG_3796-e1656307603132.jpg',
-    bio: 'エンジニアでプログラミングを得意とし、このサイトの開設のメインを担当。800mを得意としており、出身中学校の陸上部の外部コーチを務めるなど、陸上競技を楽しみながら、かつ速くなる方法を日々模索している。',
+    role: '',
+    image: '',
+    bio: '',
   },
   {
-    name: 'みずき',
-    role: 'サイトデザイナー',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/S__39387164_edited.jpg',
-    bio: 'まきしとともにサイトのデザインを担当。自身は学生時代、短距離からハードル、幅跳びまで広く競技に取り組んでいたが、今はたまーにジョギングする程度。ゆるーく走る楽しさをサイトを通して伝えていく。',
-  },
-  {
-    name: 'おかべ',
-    role: 'ライターリーダー',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/DSC06585-1-1024x1024.jpg',
-    bio: '社会人ランナー。学生のキャリア支援に関心を持ち、現在はその分野に関わる仕事を行っている。それと同時に大の陸上ファンで、暇さえあれば競技場に足を運んでいる。福岡ランナーの情報にも精通しているため、地域密着型サイト作成に大きく貢献してくれそう。',
-  },
-  {
-    name: 'あすき',
-    role: 'Withlete代表',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/DSC06475-1-1024x1024.jpg',
-    bio: '本サイトの発起人でありFABPROのアイドル。トラックレースからマラソン、クロスカントリーまで幅広くこなす。企画の考案、実施を行うことが多く、このサイトでも身体を張った情報収集が期待されている。',
+    name: 'なぎさ',
+    role: '',
+    image: '',
+    bio: '',
   },
 ] as const;
 
@@ -75,7 +69,7 @@ export default async function AboutFabproPage() {
     >
       <Breadcrumbs items={[
         { label: 'ホーム', href: '/' },
-        { label: 'FABPRO.jpについて' },
+        { label: '福岡ランナーズ基地について' },
       ]} />
       <main id="main" className="w-full">
         <article
@@ -99,7 +93,7 @@ export default async function AboutFabproPage() {
                 className="font-bold text-[var(--neutral-900)]"
                 style={{ fontSize: 'var(--text-3xl)' }}
               >
-                FABPRO.jpについて
+                福岡ランナーズ基地について
               </h1>
             </div>
           </ScrollReveal>
@@ -213,14 +207,18 @@ export default async function AboutFabproPage() {
                       }}
                     >
                       {/* UGC 画像 — ring でにじみ防止 + モバイル円形アバター */}
-                      <div className="relative w-28 h-28 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-full md:rounded-lg overflow-hidden ring-1 ring-black/5">
-                        <Image
-                          src={member.image}
-                          alt={`${member.name}のプロフィール写真`}
-                          fill
-                          sizes="(max-width: 768px) 112px, 160px"
-                          className="object-cover"
-                        />
+                      <div className="relative w-28 h-28 md:w-full md:h-auto md:aspect-square mx-auto md:mx-0 rounded-full md:rounded-lg overflow-hidden ring-1 ring-black/5 bg-[var(--neutral-200)] flex items-center justify-center">
+                        {member.image ? (
+                          <Image
+                            src={member.image}
+                            alt={`${member.name}のプロフィール写真`}
+                            fill
+                            sizes="(max-width: 768px) 112px, 160px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <span className="text-3xl text-[var(--neutral-400)]" aria-hidden="true">👤</span>
+                        )}
                       </div>
                       {/* テキスト — モバイルは中央揃え、デスクトップは左揃え */}
                       <div className="text-center md:text-left">
@@ -262,7 +260,7 @@ export default async function AboutFabproPage() {
                 aria-labelledby="heading-fabpro"
                 style={{ marginBottom: 'var(--space-8)' }}
               >
-                <SectionHeading id="heading-fabpro">FABPROについて</SectionHeading>
+                <SectionHeading id="heading-fabpro">福岡ランナーズ基地について</SectionHeading>
                 <div
                   className="grid grid-cols-1 md:grid-cols-[clamp(120px,30%,180px)_1fr] items-start rounded-lg"
                   style={{
@@ -297,7 +295,7 @@ export default async function AboutFabproPage() {
                       月一回の練習会の実施や運動会などのイベントの企画・運営を行っています。
                     </p>
                     <p className="leading-relaxed text-[var(--neutral-600)]" style={{ fontSize: 'var(--text-sm)' }}>
-                      FABPRO.jpはそんな私たちがつくる福岡陸上情報サイトです！
+                      福岡ランナーズ基地はそんな私たちがつくる福岡陸上情報サイトです！
                     </p>
                     {/* CTA — ButtonLink コンポーネント */}
                     <div style={{ paddingTop: 'var(--space-3)' }}>

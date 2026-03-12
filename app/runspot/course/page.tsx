@@ -3,7 +3,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'コース | ランスポット情報 | FABPRO',
+  title: 'コース | ランスポット情報 | 福岡ランナーズ基地',
   description: '福岡のおすすめランニングコース情報',
 };
 

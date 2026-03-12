@@ -3,7 +3,7 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Withlete | FABPRO',
+  title: 'Withlete | 福岡ランナーズ基地',
   description: 'Withlete — 九州から、ランニングの新しい文化をつくる。ストーリー、ミッション・ビジョン・バリュー。',
 };
 
@@ -16,18 +16,16 @@ interface Member {
 }
 
 const MEMBERS: readonly Member[] = [
-  {
-    name: 'メンバー 1',
-    role: '代表',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp',
-    description: 'Withleteの活動をリードしています',
-  },
-  {
-    name: 'メンバー 2',
-    role: '編集長',
-    image: 'https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp',
-    description: 'コンテンツの企画・制作を担当しています',
-  },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
+  { name: '', role: '', image: '', description: '' },
 ];
 
 // ─── 実績定義 ───
@@ -39,7 +37,7 @@ interface Achievement {
 
 const ACHIEVEMENTS: readonly Achievement[] = [
   {
-    title: 'FABPRO.jp 運営',
+    title: '福岡ランナーズ基地 運営',
     description: '福岡の陸上競技・ランニング情報サイトの運営',
     year: '2023〜',
   },
@@ -153,8 +151,7 @@ export default function WithletePage() {
     <div className="w-full">
       <main>
         {/* ─── HERO セクション ─── */}
-        <section className="relative bg-[var(--green-600)] overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
+        <section className="relative bg-white overflow-hidden border-b border-[var(--neutral-100)]">
           <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-20 md:py-32 text-center relative">
             <Image
               src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
@@ -166,13 +163,13 @@ export default function WithletePage() {
             />
             <h1
               className="text-3xl md:text-5xl font-bold mb-4"
-              style={{ color: '#fff', textShadow: '0 1px 3px rgba(0,0,0,0.2)' }}
+              style={{ color: 'var(--neutral-900)' }}
             >
               Withlete
             </h1>
             <p
               className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
-              style={{ color: 'rgba(255,255,255,0.85)' }}
+              style={{ color: 'var(--neutral-500)' }}
             >
               本気で楽しむ、を文化にする。
             </p>
@@ -301,22 +298,26 @@ export default function WithletePage() {
             </ScrollReveal>
             <div className="grid md:grid-cols-2 gap-8">
               {MEMBERS.map((member, i) => (
-                <ScrollReveal key={member.name} delay={i as 0 | 1}>
+                <ScrollReveal key={i} delay={(i % 2) as 0 | 1}>
                   <div
                     className="bg-white rounded-xl p-6 md:p-8 flex flex-col items-center text-center hover:-translate-y-1 transition-all duration-300"
                     style={{ boxShadow: 'var(--shadow-md)' }}
                   >
-                    <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden mb-5 ring-4 ring-[var(--green-100)]">
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        width={128}
-                        height={128}
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden mb-5 ring-4 ring-[var(--green-100)] bg-[var(--neutral-200)] flex items-center justify-center">
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          width={128}
+                          height={128}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-4xl text-[var(--neutral-400)]" aria-hidden="true">👤</span>
+                      )}
                     </div>
                     <h3 className="text-lg md:text-xl font-bold text-[var(--neutral-800)] mb-1">
-                      {member.name}
+                      {member.name || '　'}
                     </h3>
                     <p className="text-sm text-[var(--green-600)] font-semibold mb-3">{member.role}</p>
                     <p className="text-sm text-[var(--neutral-600)] leading-relaxed">

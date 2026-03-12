@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'お問い合わせ | FABPRO',
+  title: 'お問い合わせ | 福岡ランナーズ基地',
   description: 'お気軽にお問い合わせください',
 };
 

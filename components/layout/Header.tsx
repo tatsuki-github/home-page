@@ -68,8 +68,7 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
     >
       <Link
         href={item.href}
-        className={`text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 relative ${active ? 'bg-white/10' : ''}`}
-        style={{ color: 'white' }}
+        className={`text-[var(--neutral-700)] text-base lg:text-lg font-bold hover:text-[var(--green-700)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-[var(--green-50)] relative ${active ? 'bg-[var(--green-50)] text-[var(--green-700)]' : ''}`}
         aria-current={active ? 'page' : undefined}
         onFocus={() => {
           clearCloseTimer();
@@ -83,7 +82,7 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
         </svg>
         {/* アクティブインジケーター — 下部アクセントバー */}
         {active && (
-          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-white rounded-full" />
+          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[var(--green-600)] rounded-full" />
         )}
       </Link>
       {open && (
@@ -124,13 +123,12 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
     <li>
       <Link
         href={item.href}
-        className={`text-white text-base lg:text-lg font-bold hover:text-[var(--green-100)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 relative ${active ? 'bg-white/10' : ''}`}
-        style={{ color: 'white' }}
+        className={`text-[var(--neutral-700)] text-base lg:text-lg font-bold hover:text-[var(--green-700)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-[var(--green-50)] relative ${active ? 'bg-[var(--green-50)] text-[var(--green-700)]' : ''}`}
         aria-current={active ? 'page' : undefined}
       >
         {item.label}
         {active && (
-          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-white rounded-full" />
+          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[var(--green-600)] rounded-full" />
         )}
       </Link>
     </li>
@@ -147,8 +145,7 @@ function MobileNavItem({ item, onClose, pathname }: { item: NavItem; onClose: ()
       <li className="mb-2">
         <button
           onClick={() => setExpanded(!expanded)}
-          className={`text-white text-lg font-bold hover:text-[var(--green-100)] transition-colors w-full text-left py-3 px-4 min-h-[44px] flex items-center justify-between rounded-lg hover:bg-white/10 ${active ? 'bg-white/10 border-l-2 border-white' : ''}`}
-          style={{ color: 'white' }}
+          className={`text-[var(--neutral-700)] text-lg font-bold hover:text-[var(--green-700)] transition-colors w-full text-left py-3 px-4 min-h-[44px] flex items-center justify-between rounded-lg hover:bg-[var(--green-50)] ${active ? 'bg-[var(--green-50)] text-[var(--green-700)] border-l-2 border-[var(--green-500)]' : ''}`}
         >
           {item.label}
           <svg
@@ -169,8 +166,7 @@ function MobileNavItem({ item, onClose, pathname }: { item: NavItem; onClose: ()
                   <Link
                     href={child.href}
                     onClick={onClose}
-                    className={`text-base font-medium transition-colors block py-2 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 ${childActive ? 'text-white border-l-2 border-white bg-white/10' : 'text-white/80 hover:text-white'}`}
-                    style={childActive ? { color: 'white' } : { color: 'rgba(255,255,255,0.8)' }}
+                    className={`text-base font-medium transition-colors block py-2 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-[var(--green-50)] ${childActive ? 'text-[var(--green-700)] border-l-2 border-[var(--green-500)] bg-[var(--green-50)]' : 'text-[var(--neutral-600)] hover:text-[var(--green-700)]'}`}
                     aria-current={childActive ? 'page' : undefined}
                   >
                     {child.label}
@@ -190,8 +186,7 @@ function MobileNavItem({ item, onClose, pathname }: { item: NavItem; onClose: ()
       <Link
         href={item.href}
         onClick={onClose}
-        className={`text-white text-lg font-bold hover:text-[var(--green-100)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-white/10 ${active ? 'bg-white/10 border-l-2 border-white' : ''}`}
-        style={{ color: 'white' }}
+        className={`text-[var(--neutral-700)] text-lg font-bold hover:text-[var(--green-700)] transition-colors block py-3 px-4 min-h-[44px] flex items-center rounded-lg hover:bg-[var(--green-50)] ${active ? 'bg-[var(--green-50)] text-[var(--green-700)] border-l-2 border-[var(--green-500)]' : ''}`}
         aria-current={active ? 'page' : undefined}
       >
         {item.label}
@@ -228,11 +223,11 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-[var(--green-600)]/95 backdrop-blur-md z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
+        className={`fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 border-b border-[var(--neutral-200)] ${
           isOpen ? 'open' : ''
         }`}
         id="header"
-        style={{ boxShadow: 'var(--shadow-md)' }}
+        style={{ boxShadow: 'var(--shadow-sm)' }}
       >
         {/* ロゴ */}
         <div className="w-[120px] md:w-[140px] h-auto">
@@ -263,13 +258,13 @@ export function Header() {
             type="button"
             id="hamburger"
             onClick={toggleMenu}
-            className="md:hidden w-11 h-11 relative z-40 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors"
+            className="md:hidden w-11 h-11 relative z-40 flex items-center justify-center rounded-lg hover:bg-[var(--neutral-100)] transition-colors"
             aria-label="メニュー"
             aria-expanded={isOpen}
           >
-            <span className="block w-6 h-0.5 bg-white absolute top-3 transition-all duration-300" />
-            <span className="block w-6 h-0.5 bg-white absolute top-5 transition-all duration-300" />
-            <span className="block w-6 h-0.5 bg-white absolute top-7 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-[var(--neutral-700)] absolute top-3 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-[var(--neutral-700)] absolute top-5 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-[var(--neutral-700)] absolute top-7 transition-all duration-300" />
           </button>
         )}
 
@@ -286,13 +281,13 @@ export function Header() {
             {/* メニュー */}
             <nav
               ref={mobileMenuRef}
-              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--green-600)] z-[40] transition-all duration-500"
+              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-white z-[40] transition-all duration-500 border-l border-[var(--neutral-200)]"
               style={{ boxShadow: 'var(--shadow-xl)' }}
             >
               {/* 閉じるボタン */}
               <button
                 onClick={closeMenu}
-                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 rounded-lg transition-colors z-50"
+                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-[var(--neutral-700)] hover:bg-[var(--neutral-100)] rounded-lg transition-colors z-50"
                 aria-label="メニューを閉じる"
               >
                 <span className="text-3xl font-light leading-none">×</span>

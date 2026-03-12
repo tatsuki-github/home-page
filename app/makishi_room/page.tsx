@@ -7,7 +7,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'まきしの部屋 | FABPRO',
+  title: 'まきしの部屋 | 福岡ランナーズ基地',
   description: 'まきしによるランニングコラム・エッセイ。レポート記事一覧。',
 };
 

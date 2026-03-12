@@ -8,7 +8,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '陸上競技場 | ランスポット情報 | FABPRO',
+  title: '陸上競技場 | ランスポット情報 | 福岡ランナーズ基地',
   description: '福岡県内の陸上競技場情報。地域・種目で絞り込み検索できます。',
 };
 

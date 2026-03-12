@@ -5,9 +5,11 @@ interface CategoryCardProps {
   href: string;
   image: string;
   alt: string;
+  /** 表示ラベル — 省略時は alt にフォールバック */
+  label?: string;
 }
 
-export function CategoryCard({ href, image, alt }: CategoryCardProps) {
+export function CategoryCard({ href, image, alt, label }: CategoryCardProps) {
   return (
     <article
       className="card-shadow-lift w-full h-auto rounded-xl overflow-hidden border-t-[3px] border-[var(--green-500)] hover:-translate-y-1.5 transition-all duration-300 ease-out"
@@ -30,7 +32,7 @@ export function CategoryCard({ href, image, alt }: CategoryCardProps) {
             <span
               className="text-white text-lg md:text-xl font-bold tracking-wide"
               style={{ textShadow: '0 1px 3px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.4)' }}
-            >{alt}</span>
+            >{label ?? alt}</span>
           </div>
         </div>
       </Link>

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const tagName = decodeURIComponent(slug);
   
   return {
-    title: `${tagName} | FABPRO`,
+    title: `${tagName} | 福岡ランナーズ基地`,
     description: `${tagName}の記事一覧`,
   };
 }

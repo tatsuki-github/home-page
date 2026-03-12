@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'ランスポット情報 | FABPRO',
+  title: 'ランスポット情報 | 福岡ランナーズ基地',
   description: '福岡のランニングスポット情報。陸上競技場・公園・おすすめコースをカテゴリ別に探せます。',
 };
 

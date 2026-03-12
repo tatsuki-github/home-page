@@ -8,9 +8,9 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'ブログ | FABPRO',
+  title: 'ブログ | 福岡ランナーズ基地',
   description:
-    'FABPROのブログ一覧。クラブ紹介・マラソン部レポート・まきしの部屋など、福岡のランニング情報をお届けします。',
+    '福岡ランナーズ基地のブログ一覧。クラブ紹介・マラソン部レポート・まきしの部屋など、福岡のランニング情報をお届けします。',
 };
 
 /* ─── セクション定義 ─── */
@@ -91,7 +91,7 @@ export default async function ArticlePage() {
           >
             クラブ紹介・マラソン部レポート・コラムなど、
             <br className="hidden sm:block" />
-            FABPROの最新情報をお届けします。
+            福岡ランナーズ基地の最新情報をお届けします。
           </p>
         </div>
 
@@ -296,7 +296,7 @@ export default async function ArticlePage() {
                 className="font-bold text-[var(--neutral-900)]"
                 style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-2)' }}
               >
-                もっとFABPROを楽しもう
+                もっと福岡ランナーズ基地を楽しもう
               </p>
               <p
                 className="text-[var(--neutral-500)]"
