@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '大会情報 | FABPRO',
+  title: '大会情報 | 福岡ランナーズ基地',
   description: '福岡の陸上競技大会情報',
 };
 

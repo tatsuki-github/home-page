@@ -6,8 +6,8 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'ブログ | FABPRO',
-  description: 'FABPROのブログ — シリーズごとの記事を新着順にお届けします',
+  title: 'ブログ | 福岡ランナーズ基地',
+  description: '福岡ランナーズ基地のブログ — シリーズごとの記事を新着順にお届けします',
 };
 
 // ─── ブログシリーズ定義 ───

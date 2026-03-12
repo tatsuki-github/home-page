@@ -8,71 +8,88 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'FABPRO',
+  title: '福岡ランナーズ基地',
   description: '福岡の陸上競技・ランニング情報サイト',
 };
 
+/** YouTube RSSフィードから最新動画IDを取得 */
+async function getLatestYouTubeVideoId(): Promise<string | null> {
+  try {
+    const channelId = 'UCdkbd8F4ppChr2kKREQ-nKQ';
+    const res = await fetch(
+      `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return null;
+    const xml = await res.text();
+    const match = xml.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function Home() {
-  const allPosts = await getAllPublishedPosts();
+  const [allPosts, latestVideoId] = await Promise.all([
+    getAllPublishedPosts(),
+    getLatestYouTubeVideoId(),
+  ]);
   // 最新6件の記事を取得
   const newsPosts = allPosts.slice(0, 6);
 
   return (
     <main id="main">
-      {/* ─── HERO セクション (Von Restorff + Peak-End) ─── */}
-      <section className="relative bg-[var(--green-600)] overflow-hidden">
-        {/* 微細なテクスチャオーバーレイ — フラットすぎない奥行き感 */}
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
+      {/* ─── HERO セクション ─── */}
+      <section className="relative bg-white overflow-hidden border-b border-[var(--neutral-200)]">
         <div
-          className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col md:flex-row items-center relative"
-          style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', gap: 'var(--space-8)' }}
+          className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8"
+          style={{ paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-12)' }}
         >
-          <div className="w-full md:w-1/2 text-center md:text-left">
+          {/* キャッチコピー */}
+          <div className="text-center animate-fade-in-up" style={{ marginBottom: 'var(--space-6)' }}>
             <h1
-              className="animate-fade-in-up font-bold leading-tight"
-              style={{ fontSize: 'var(--text-4xl)', color: '#fff', textShadow: '0 1px 3px rgba(0,0,0,0.2)', marginBottom: 'var(--space-4)' }}
+              className="font-bold"
+              style={{
+                fontSize: 'var(--text-4xl)',
+                lineHeight: 1.25,
+                color: 'var(--neutral-900)',
+                letterSpacing: '-0.01em',
+              }}
             >
-              福岡の陸上・ランニング情報を、まるっと。
+              福岡の陸上・ランニング情報を、<span style={{ color: 'var(--green-600)' }}>まるっと。</span>
             </h1>
-            <p
-              className="animate-fade-in-up animate-delay-1 leading-relaxed"
-              style={{ fontSize: 'var(--text-lg)', color: 'rgba(255,255,255,0.9)', marginBottom: 'var(--space-8)' }}
-            >
-              練習場所・競技場・大会情報から記事まで——
-              <br className="hidden sm:block" />
-              「かゆいところ」にも手が届くサイトです。
-            </p>
-            {/* Von Restorff Effect: プライマリCTAを視覚的に際立たせ、1画面の強調を1箇所に */}
-            <div className="animate-fade-in-up animate-delay-2 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <ButtonLink
-                href="/runspot"
-                variant="tertiary"
-                size="lg"
-                className="shadow-[0_4px_14px_rgba(0,0,0,0.2)] font-bold px-10 hover:shadow-[0_6px_20px_rgba(0,0,0,0.25)] hover:scale-[1.03] transition-all duration-200"
-                style={{ backgroundColor: '#fff', color: 'var(--green-700)', fontSize: 'var(--text-lg)' }}
-              >
-                🏃 ランスポットを探す
-              </ButtonLink>
-              <ButtonLink
-                href="/article"
-                variant="tertiary"
-                size="lg"
-                className="border border-white/30 hover:bg-white/10 font-medium"
-                style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'var(--text-base)' }}
-              >
-                ブログを読む
-              </ButtonLink>
-            </div>
           </div>
-          <div className="w-full md:w-1/2 flex justify-center animate-scale-in animate-delay-1">
-            <Image
-              src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
-              alt="FABPRO ロゴ"
-              width={360}
-              height={360}
-              className="w-[60vw] max-w-[360px] h-auto drop-shadow-lg"
-              priority
-            />
+
+          {/* 動画 — フル幅で大きく */}
+          <div className="w-full animate-fade-in animate-delay-1">
+            {latestVideoId ? (
+              <div
+                className="relative w-full rounded-2xl overflow-hidden"
+                style={{ paddingBottom: '56.25%', boxShadow: 'var(--shadow-xl)' }}
+              >
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src={`https://www.youtube.com/embed/${latestVideoId}?rel=0&modestbranding=1`}
+                  title="最新動画"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              <div
+                className="relative w-full rounded-2xl flex items-center justify-center bg-[var(--neutral-100)]"
+                style={{ aspectRatio: '16/9', boxShadow: 'var(--shadow-xl)' }}
+              >
+                <a
+                  href="https://www.youtube.com/@fabprotv5303"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--green-600)] font-semibold hover:underline"
+                >
+                  YouTubeチャンネルを見る →
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -102,7 +119,7 @@ export default async function Home() {
       </section>
 
       {/* ─── CONTENTS セクション ─── */}
-      <section style={{ marginTop: 'var(--space-16)' }} className="px-4 md:px-6 lg:px-8">
+      <section className="bg-white px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)' }}>
         <div className="max-w-7xl mx-auto">
           <ScrollReveal>
             <div className="text-center" style={{ marginBottom: 'var(--space-8)' }}>
@@ -121,35 +138,40 @@ export default async function Home() {
               <CategoryCard
                 href="/runspot"
                 image="https://fukuokarunning.blob.core.windows.net/images/practice_place.webp"
-                alt="ランスポット情報"
+                alt="福岡のランスポット情報"
+                label="ランスポット情報"
               />
             </ScrollReveal>
             <ScrollReveal delay={0} className="lg:col-span-3">
               <CategoryCard
                 href="/article"
                 image="https://fukuokarunning.blob.core.windows.net/images/article.webp"
-                alt="ブログ"
+                alt="ランニング・陸上競技ブログ記事"
+                label="ブログ"
               />
             </ScrollReveal>
             <ScrollReveal delay={1} className="lg:col-span-2">
               <CategoryCard
                 href="/race"
                 image="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
-                alt="大会情報"
+                alt="福岡の陸上大会情報"
+                label="大会情報"
               />
             </ScrollReveal>
             <ScrollReveal delay={1} className="lg:col-span-2">
               <CategoryCard
                 href="/links"
                 image="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
-                alt="リンク集"
+                alt="ランニング関連リンク集"
+                label="リンク集"
               />
             </ScrollReveal>
             <ScrollReveal delay={2} className="lg:col-span-2">
               <CategoryCard
                 href="/withlete"
                 image="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
-                alt="Withlete"
+                alt="Withlete ランニングアプリ"
+                label="Withlete"
               />
             </ScrollReveal>
           </div>
@@ -158,8 +180,8 @@ export default async function Home() {
 
       {/* ─── ABOUT セクション ─── */}
       <section
-        className="px-4 md:px-6 lg:px-8"
-        style={{ marginTop: 'var(--space-16)', marginBottom: 'var(--space-16)' }}
+        className="px-4 md:px-6 lg:px-8 bg-[var(--green-50)]"
+        style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)' }}
       >
         <div className="max-w-7xl mx-auto">
           <ScrollReveal>
@@ -184,7 +206,7 @@ export default async function Home() {
                   className="leading-relaxed text-[var(--neutral-600)] prose-width"
                   style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-6)' }}
                 >
-                  FABPRO.jpは福岡の陸上競技・ランニング情報をまるっと詰め込んだ「かゆいところ」にも手が届くサイトです。
+                  福岡ランナーズ基地は福岡の陸上競技・ランニング情報をまるっと詰め込んだ「かゆいところ」にも手が届くサイトです。
                 </p>
                 <ButtonLink href="/about_fabpro" variant="accent" size="lg" className="w-fit">
                   もっと見る →

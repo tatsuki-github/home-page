@@ -7,8 +7,8 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'クラブ紹介 | FABPRO',
-  description: '福岡で活動するランニングクラブを紹介。FABPROクラブ紹介の記事一覧。',
+  title: 'クラブ紹介 | 福岡ランナーズ基地',
+  description: '福岡で活動するランニングクラブを紹介。福岡ランナーズ基地クラブ紹介の記事一覧。',
 };
 
 interface ClubIntroducePageProps {

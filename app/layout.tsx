@@ -31,7 +31,7 @@ const oswald = Oswald({
 });
 
 export const metadata: Metadata = {
-  title: "FABPRO",
+  title: "福岡ランナーズ基地",
   description: "福岡の陸上競技・ランニング情報サイト",
   icons: {
     icon: 'https://fabpro.jp/favicon.ico',

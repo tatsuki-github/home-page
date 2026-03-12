@@ -313,12 +313,12 @@
   }
 }
 
-/* ─── Footer リンク (SNSアイコン白色保証) ─── */
+/* ─── Footer リンク (白背景対応 ダーク色) ─── */
 footer a {
-  color: var(--neutral-50);
+  color: var(--neutral-700);
 }
 footer a:hover {
-  color: var(--green-100);
+  color: var(--green-700);
 }
 
 /* ─── 記事内容内の段落 ─── */

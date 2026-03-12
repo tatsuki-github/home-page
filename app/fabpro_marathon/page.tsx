@@ -7,7 +7,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'FABPROマラソン部 | FABPRO',
+  title: 'FABPROマラソン部 | 福岡ランナーズ基地',
   description: 'FABPROマラソン部の活動レポート・大会結果の記事一覧。',
 };
 

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '404 - ページが見つかりません | FABPRO',
+  title: '404 - ページが見つかりません | 福岡ランナーズ基地',
   description: 'ページが見つかりません',
 };
 
