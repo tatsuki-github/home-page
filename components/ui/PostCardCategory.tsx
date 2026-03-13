@@ -13,7 +13,7 @@ export function PostCardCategory({ post, clampTitle = true }: PostCardProps) {
 
   return (
     <article
-      className="w-full bg-[var(--neutral-50)] overflow-hidden rounded-xl border-t-[3px] border-[var(--green-500)] hover:-translate-y-1.5 transition-all duration-300 ease-out hover:shadow-[var(--shadow-lg)]"
+      className="w-full h-full bg-[var(--neutral-50)] overflow-hidden rounded-xl border-t-[3px] border-[var(--green-500)] hover:-translate-y-1.5 transition-all duration-300 ease-out hover:shadow-[var(--shadow-lg)]"
       style={{ boxShadow: 'var(--shadow-md)' }}
     >
       <Link href={`/posts/${encodeURIComponent(post.slug)}`} className="block w-full h-auto group">
