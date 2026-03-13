@@ -230,13 +230,13 @@ export function Header() {
         style={{ boxShadow: 'var(--shadow-sm)' }}
       >
         {/* ロゴ */}
-        <div className="w-[120px] md:w-[140px] h-auto">
+        <div className="w-[170px] md:w-[320px] h-auto">
           <Link href="/" className="block">
             <Image
-              src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
-              alt="FABPRO ロゴ"
-              width={140}
-              height={80}
+              src="/images/logo.webp"
+              alt="福岡ランナーズ基地 ロゴ"
+              width={640}
+              height={133}
               className="w-full h-auto"
               priority
             />
