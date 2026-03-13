@@ -16,9 +16,9 @@ interface Member {
 }
 
 const MEMBERS: readonly Member[] = [
-  { name: '', role: '', image: '', description: '' },
-  { name: '', role: '', image: '', description: '' },
-  { name: '', role: '', image: '', description: '' },
+  { name: '田中 飛貴', role: '', image: '', description: '' },
+  { name: '津田 哲矢', role: '', image: '', description: '' },
+  { name: '一宮 槙志', role: '', image: '', description: '' },
   { name: '', role: '', image: '', description: '' },
   { name: '', role: '', image: '', description: '' },
   { name: '', role: '', image: '', description: '' },
