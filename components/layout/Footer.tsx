@@ -29,9 +29,9 @@ export function Footer() {
         <Image
           src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
           alt="FABPRO"
-          width={80}
-          height={80}
-          className="w-16 h-auto mx-auto opacity-90"
+          width={160}
+          height={160}
+          className="w-32 h-auto mx-auto opacity-90"
           style={{ marginBottom: 'var(--space-4)' }}
         />
         <p className="font-medium" style={{ color: 'var(--neutral-600)', fontSize: 'var(--text-base)', marginBottom: 'var(--space-4)' }}>
