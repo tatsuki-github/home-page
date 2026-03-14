@@ -688,13 +688,17 @@ export function NoteStyleEditor({ initialData, originalSlug }: NoteStyleEditorPr
   }, [showAddMenu]);
 
   // Update cursor line index from textarea selection (for + icon position)
+  // Use textarea.value directly instead of markdownContent state to avoid stale closure:
+  // markdownContent may lag behind textarea.value by one render when rapidly pressing Enter,
+  // causing cursorLineIndex to be calculated from old content and the button to appear
+  // 2-3 rows above the actual cursor line.
   const updateCursorLineFromSelection = useCallback(() => {
     const textarea = markdownTextareaRef.current;
     if (!textarea) return;
     const start = textarea.selectionStart;
-    const lineIndex = (markdownContent.substring(0, start).match(/\n/g) || []).length;
+    const lineIndex = (textarea.value.substring(0, start).match(/\n/g) || []).length;
     setCursorLineIndex(lineIndex);
-  }, [markdownContent]);
+  }, []);
 
   // Measure mirror width from textarea and sync currentLineTop from mirror line positions
   useLayoutEffect(() => {
