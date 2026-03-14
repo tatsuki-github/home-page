@@ -1066,7 +1066,7 @@ export function NoteStyleEditor({ initialData, originalSlug }: NoteStyleEditorPr
                 />
 
                 {/* Tab switcher */}
-                <div className="flex gap-1 mb-4 border-b border-[var(--neutral-200)]">
+                <div className="flex items-center gap-1 mb-4 border-b border-[var(--neutral-200)]">
                   <button
                     type="button"
                     onClick={() => setEditorTab('markdown')}
@@ -1089,6 +1089,21 @@ export function NoteStyleEditor({ initialData, originalSlug }: NoteStyleEditorPr
                   >
                     HTMLプレビュー
                   </button>
+                  <a
+                    href="/admin/markdown-guide"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-auto flex items-center gap-1 px-3 py-1 rounded text-[12px] font-medium transition-colors duration-150 mb-0.5"
+                    style={{ color: 'var(--neutral-400)', background: 'transparent' }}
+                    onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--green-600)'; }}
+                    onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--neutral-400)'; }}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="8" cy="8" r="6" />
+                      <path d="M8 7v4M8 5.5v.5" />
+                    </svg>
+                    記法ガイド
+                  </a>
                 </div>
 
                 {/* Editor content area with + button */}
