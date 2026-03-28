@@ -29,8 +29,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/blog',
-        destination: '/article',
+        source: '/article',
+        destination: '/blog',
         permanent: true,
       },
       {

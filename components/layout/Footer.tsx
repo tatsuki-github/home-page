@@ -10,7 +10,7 @@ const SOCIAL_LINKS = [
 /** Peak-End Rule: フッターの探索CTA pill リンク（サイト内主要導線を集約） */
 const EXPLORE_LINKS = [
   { href: '/runspot', label: 'ランスポット' },
-  { href: '/article', label: 'ブログ' },
+  { href: '/blog', label: 'ブログ' },
   { href: '/race', label: '大会情報' },
   { href: '/links', label: 'リンク集' },
   { href: '/withlete', label: 'Withlete' },
