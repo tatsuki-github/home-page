@@ -86,11 +86,9 @@ export default async function AboutFabproV3Page() {
                 className="font-bold leading-tight"
                 style={{ fontSize: 'var(--text-4xl)', color: 'var(--neutral-900)', marginBottom: 'var(--space-6)' }}
               >
-                福岡の陸上競技・
+                走りたい気持ちを、
                 <br className="hidden sm:block" />
-                ランニング情報を
-                <br className="hidden sm:block" />
-                まるっと届けます
+                迷わず行動へ。
               </h1>
               <p className="leading-relaxed" style={{ color: 'var(--neutral-600)', fontSize: 'var(--text-base)', maxWidth: '38ch' }}>
                 Withlete が運営する福岡専門の陸上競技・ランニング情報サイト。
@@ -132,13 +130,13 @@ export default async function AboutFabproV3Page() {
                 marginBottom: 'var(--space-8)',
               }}
             >
-              「かゆいところ」にも
+              シンプルで迷わず実行でき、
               <br />
-              手が届くサイト
+              自然と続くランニング
             </p>
             <p className="leading-[1.9]" style={{ color: 'var(--neutral-700)', fontSize: 'var(--text-base)', maxWidth: '60ch' }}>
-              福岡の陸上競技・ランニング情報をまるっと詰め込んだ、
-              福岡のランナーのためにしかならないくらい地域に根ざした情報メディアを目指しています。
+              情報を詰め込みすぎず、次に何をすればいいか迷わず動ける。
+              シンプルで実行しやすく、自然と続くランニングを福岡から発信していきます。
             </p>
           </section>
         </ScrollReveal>
