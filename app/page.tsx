@@ -9,7 +9,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: '福岡ランナーズ基地',
-  description: '福岡の陸上競技・ランニング情報サイト',
+  description: '走りたい気持ちを迷わず行動へ。福岡から発信するランニング情報サイトです。',
 };
 
 /** YouTube RSSフィードから最新動画IDを取得 */
@@ -56,7 +56,7 @@ export default async function Home() {
                 letterSpacing: '-0.01em',
               }}
             >
-              福岡の陸上・ランニング情報を、<span style={{ color: 'var(--green-600)' }}>まるっと。</span>
+              走りたい気持ちを、<span style={{ color: 'var(--green-600)' }}>迷わず行動へ。</span>
             </h1>
           </div>
 
@@ -128,7 +128,7 @@ export default async function Home() {
               </h2>
               {/* Secondary: コンテキスト補足テキスト */}
               <p className="text-[var(--neutral-500)]" style={{ fontSize: 'var(--text-sm)' }}>
-                ランニングに役立つ情報をカテゴリ別に探せます
+                何から始めればいいか、迷わず見つかる
               </p>
             </div>
           </ScrollReveal>
@@ -206,7 +206,7 @@ export default async function Home() {
                   className="leading-relaxed text-[var(--neutral-600)] prose-width"
                   style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-6)' }}
                 >
-                  福岡ランナーズ基地は福岡の陸上競技・ランニング情報をまるっと詰め込んだ「かゆいところ」にも手が届くサイトです。
+                  走りたい気持ちはあるけど、やり方も続け方もわからない。そんなランナーが迷わず走れて、無理なく楽しく続けられる状態をつくるサイトです。
                 </p>
                 <ButtonLink href="/about_fabpro" variant="accent" size="lg" className="w-fit">
                   もっと見る →

@@ -32,7 +32,7 @@ const oswald = Oswald({
 
 export const metadata: Metadata = {
   title: "福岡ランナーズ基地",
-  description: "福岡の陸上競技・ランニング情報サイト",
+  description: "福岡発の陸上競技・ランニング情報サイト",
   icons: {
     icon: '/favicon.ico',
   },
