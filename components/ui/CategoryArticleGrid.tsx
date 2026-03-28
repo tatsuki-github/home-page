@@ -44,7 +44,7 @@ export async function CategoryArticleGrid({
         <Breadcrumbs
           items={[
             { label: 'ホーム', href: '/' },
-            { label: 'ブログ', href: '/article' },
+            { label: 'ブログ', href: '/blog' },
             { label: breadcrumbLabel },
           ]}
         />

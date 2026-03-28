@@ -17,6 +17,7 @@ export async function middleware(request: NextRequest) {
     '/images',
     '/robots.txt',
     '/sitemap.xml',
+    '/blog',
   ];
 
   for (const prefix of allowList) {
