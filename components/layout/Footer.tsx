@@ -3,7 +3,6 @@ import Image from 'next/image';
 
 const SOCIAL_LINKS = [
   { href: 'https://x.com/FABproject', label: 'X (formerly Twitter)', icon: <span className="text-2xl md:text-3xl font-bold" aria-hidden="true">X</span> },
-  { href: 'https://www.facebook.com/fabpro40', label: 'Facebook', icon: <i className="fab fa-facebook-f text-2xl md:text-3xl" aria-hidden="true" /> },
   { href: 'https://www.youtube.com/channel/UCdkbd8F4ppChr2kKREQ-nKQ', label: 'YouTube', icon: <i className="fab fa-youtube text-2xl md:text-3xl" aria-hidden="true" /> },
   { href: 'https://www.instagram.com/fabpro40/', label: 'Instagram', icon: <i className="fab fa-instagram text-2xl md:text-3xl" aria-hidden="true" /> },
 ];

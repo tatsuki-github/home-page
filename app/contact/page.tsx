@@ -36,7 +36,7 @@ export default async function ContactPage() {
                   <span className="text-3xl">✉️</span>
                 </div>
                 <p className="text-base text-[var(--neutral-600)] mb-8 max-w-md mx-auto">
-                  お問い合わせは SNS の DM よりお願いいたします
+                  お問い合わせは SNS の DM またはメールよりお願いいたします
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
                   <ButtonLink href="https://x.com/FABproject" external size="lg">
@@ -46,6 +46,20 @@ export default async function ContactPage() {
                     Instagram
                   </ButtonLink>
                 </div>
+                {/* セパレーター */}
+                <div className="flex items-center gap-4 my-6 max-w-xs mx-auto">
+                  <div className="flex-1 h-px bg-[var(--neutral-200)]" />
+                  <span className="text-sm text-[var(--neutral-400)]">または</span>
+                  <div className="flex-1 h-px bg-[var(--neutral-200)]" />
+                </div>
+                {/* メールアドレス */}
+                <p className="text-sm text-[var(--neutral-500)] mb-2">メールでのお問い合わせ</p>
+                <a
+                  href="mailto:withlete.info@gmail.com"
+                  className="text-[var(--green-600)] hover:underline font-medium text-base"
+                >
+                  withlete.info@gmail.com
+                </a>
               </div>
             </div>
           </article>
