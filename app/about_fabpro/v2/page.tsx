@@ -138,7 +138,7 @@ export default async function AboutFabproV2Page() {
             FABPRO.jpについて
           </h1>
           <p className="text-white/80" style={{ fontSize: 'var(--text-base)' }}>
-            福岡の陸上競技・ランニング情報をまるっと詰め込んだサイト
+            走りたい気持ちを迷わず行動へ。福岡発のランニング情報メディア
           </p>
         </div>
       </div>
@@ -169,9 +169,9 @@ export default async function AboutFabproV2Page() {
                 className="font-bold text-center"
                 style={{ fontSize: 'var(--text-3xl)', color: 'var(--neutral-900)', marginBottom: 'var(--space-12)' }}
               >
-                福岡のランナーのための
+                シンプルで迷わず実行でき、
                 <br />
-                「かゆいところ」に手が届くサイト
+                自然と続くランニング
               </h2>
 
               {/* 2カラムで特徴を並べる */}

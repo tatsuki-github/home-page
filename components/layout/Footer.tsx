@@ -34,7 +34,7 @@ export function Footer() {
           style={{ marginBottom: 'var(--space-4)' }}
         />
         <p className="font-medium" style={{ color: 'var(--neutral-600)', fontSize: 'var(--text-base)', marginBottom: 'var(--space-4)' }}>
-          福岡の陸上・ランニング情報を、まるっと。
+          走りたい気持ちを、迷わず行動へ。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {EXPLORE_LINKS.map((link) => (

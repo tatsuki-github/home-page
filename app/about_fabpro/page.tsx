@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: '福岡ランナーズ基地について | 福岡ランナーズ基地',
-  description: '福岡の陸上競技・ランニング情報サイト 福岡ランナーズ基地 の紹介。コンセプト・スタッフ・運営団体 Withlete について。',
+  description: '走りたい気持ちを迷わず行動へ。福岡発のランニング情報メディア 福岡ランナーズ基地 のコンセプト・スタッフ・運営団体について。',
 };
 
 /* ─── スタッフデータ ─── */
@@ -127,9 +127,9 @@ export default async function AboutFabproPage() {
                     className="font-semibold leading-relaxed text-[var(--neutral-900)] relative"
                     style={{ fontSize: 'var(--text-xl)' }}
                   >
-                    福岡の陸上競技・ランニング情報をまるっと詰め込んだ
+                    シンプルで迷わず実行でき、
                     <br className="hidden md:block" />
-                    「かゆいところ」にも手が届くサイト
+                    自然と続くランニング
                   </p>
                   <span
                     className="absolute bottom-3 right-4 leading-none select-none"
@@ -151,9 +151,7 @@ export default async function AboutFabproPage() {
                 <SectionHeading id="heading-why">このサイトを作った理由</SectionHeading>
                 <div className="text-[var(--neutral-700)]" style={{ fontSize: 'var(--text-base)' }}>
                   <p className="leading-[1.9]" style={{ marginBottom: 'var(--space-6)' }}>
-                    陸上競技協会のサイトやSNSでたくさんの陸上競技・ランニングに関する情報を日々入手することができるようになりました。
-                    それは本当に便利で、たくさんの有名アスリートや違う県に住むランナーを身近に感じることができるようになっています。
-                    でも、
+                    「走ってみたい」と思っても、何から始めればいいかわからない。続けたいのに、いつの間にかやめてしまう。そんな経験をしているランナーがたくさんいます。
                   </p>
                   {/* 強調ブロック — アクセントボーダーカード (Von Restorff) */}
                   <div
@@ -166,16 +164,14 @@ export default async function AboutFabproPage() {
                     }}
                   >
                     <p className="font-bold text-[var(--neutral-900)] leading-[1.9]">
-                      もっともっと身近な情報があったらいいな。
+                      迷わず走れて、無理なく楽しく続けられる。
                       <br />
-                      何なら、福岡の人のためにしかならないくらい、
-                      <br />
-                      福岡の陸上競技情報が詰まったサイトがあったらいいな。
+                      そんな状態をつくれるサイトがあったらいいな。
                     </p>
                   </div>
                   <p className="leading-[1.9]" style={{ marginBottom: 'var(--space-6)' }}>
-                    という気持ちが強くなり、このサイトを作ることになりました。
-                    自分の知っている選手が取り上げられていたり、自分の知っているランニングコースが取り上げられていたり、福岡で陸上競技・ランニングを楽しむすべての方に寄り添った情報を発信する場にしていきます。
+                    という気持ちから、このサイトを作ることになりました。
+                    情報を詰め込みすぎず、次に何をすればいいか迷わず動ける。シンプルで実行しやすく、自然と続くランニングを福岡から発信していきます。
                   </p>
                   <p className="leading-[1.9]">
                     まだまだ情報が足りていません。
