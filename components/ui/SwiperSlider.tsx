@@ -9,6 +9,7 @@ import 'swiper/css/pagination';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PostMetadata } from '@/types/post';
+import { getDefaultNoImageUrl } from '@/lib/assets';
 
 interface SwiperSliderProps {
   posts: PostMetadata[];
@@ -64,7 +65,7 @@ export function SwiperSlider({ posts }: SwiperSliderProps) {
         className="w-full h-full"
       >
         {posts.map((post, index) => {
-          const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
+          const thumbnail = post.thumbnail || getDefaultNoImageUrl();
           const isExternalUrl = thumbnail.startsWith('http');
 
           return (

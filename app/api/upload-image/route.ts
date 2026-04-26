@@ -1,15 +1,14 @@
-import 'dotenv/config';
-import { BlobServiceClient } from '@azure/storage-blob';
 import { NextRequest, NextResponse } from 'next/server';
+import { BlobServiceClient } from '@azure/storage-blob';
 
 function getBlobServiceClient() {
   const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
   const storageAccountKey = process.env.AZURE_STORAGE_ACCOUNT_KEY;
-  
+
   if (!storageAccountName || !storageAccountKey) {
     throw new Error('Azure Storage credentials not configured');
   }
-  
+
   const connectionString = `DefaultEndpointsProtocol=https;AccountName=${storageAccountName};AccountKey=${storageAccountKey};EndpointSuffix=core.windows.net`;
   return BlobServiceClient.fromConnectionString(connectionString);
 }
@@ -30,7 +29,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ファイルサイズチェック（10MB以下）
     if (file.size > 10 * 1024 * 1024) {
       return NextResponse.json(
         { error: 'ファイルサイズが大きすぎます（最大10MB）' },
@@ -38,7 +36,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ファイル形式チェック
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
       return NextResponse.json(
@@ -48,9 +45,8 @@ export async function POST(request: NextRequest) {
     }
 
     const blobServiceClient = getBlobServiceClient();
-    const containerClient = blobServiceClient.getContainerClient(getContainerName());
-    
-    // ファイル名にタイムスタンプを追加（重複防止）
+    const containerName = getContainerName();
+    const containerClient = blobServiceClient.getContainerClient(containerName);
     const timestamp = Date.now();
     const fileName = `paste-${timestamp}-${file.name}`;
     const blobClient = containerClient.getBlockBlobClient(fileName);
@@ -63,14 +59,13 @@ export async function POST(request: NextRequest) {
     });
 
     const storageAccountName = process.env.AZURE_STORAGE_ACCOUNT_NAME;
-    const containerName = getContainerName();
     const blobUrl = `https://${storageAccountName}.blob.core.windows.net/${containerName}/${fileName}`;
     const markdownUrl = `![](${blobUrl})`;
 
     return NextResponse.json({
       success: true,
       url: blobUrl,
-      markdownUrl: markdownUrl,
+      markdownUrl,
       fileName: fileName,
     });
   } catch (error) {

@@ -1,4 +1,5 @@
 import { getPostsByCategory } from '@/lib/posts/repository';
+import { getDefaultNoImageUrl, getPublicImageUrl } from '@/lib/assets';
 import Link from 'next/link';
 import Image from 'next/image';
 import { format } from 'date-fns';
@@ -28,7 +29,7 @@ interface ArticleSection {
 const sections: readonly ArticleSection[] = [
   {
     tag: 'クラブ紹介',
-    thumbnail: 'https://fukuokarunning.blob.core.windows.net/images/club.jpg',
+    thumbnail: getPublicImageUrl('club.jpg'),
     link: '/club_introduce',
     title: 'クラブ紹介',
     accent: 'var(--green-500)',
@@ -37,7 +38,7 @@ const sections: readonly ArticleSection[] = [
   },
   {
     tag: 'FABPROマラソン部',
-    thumbnail: 'https://fukuokarunning.blob.core.windows.net/images/marathon.jpg',
+    thumbnail: getPublicImageUrl('marathon.jpg'),
     link: '/fabpro_marathon',
     title: 'FABPROマラソン',
     accent: 'var(--mustard-500)',
@@ -46,7 +47,7 @@ const sections: readonly ArticleSection[] = [
   },
   {
     tag: 'まきしの部屋',
-    thumbnail: 'https://fukuokarunning.blob.core.windows.net/images/article.webp',
+    thumbnail: getPublicImageUrl('article.webp'),
     link: '/makishi_room',
     title: 'まきしの部屋',
     accent: 'var(--blue-500)',
@@ -191,8 +192,7 @@ export default async function ArticlePage() {
                                   <div className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-lg overflow-hidden">
                                     <Image
                                       src={
-                                        post.thumbnail ||
-                                        'https://fukuokarunning.blob.core.windows.net/images/noimage.webp'
+                                        post.thumbnail || getDefaultNoImageUrl()
                                       }
                                       alt={post.title}
                                       width={80}

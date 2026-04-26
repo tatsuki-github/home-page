@@ -1,10 +1,6 @@
 import { PostMetadata, JsonPost, PostCategory } from '@/types/post';
 import { PostStorageError } from '@/lib/errors';
-import {
-  ensureContainerExists,
-  uploadArticleBlob,
-  deleteArticleBlob,
-} from '@/lib/blob/articles-client';
+import { getSupabaseAdmin } from '@/lib/supabase/admin';
 
 function metadataToJsonPost(
   metadata: PostMetadata,
@@ -45,11 +41,27 @@ export async function savePost(
   htmlContent?: string
 ): Promise<void> {
   try {
-    await ensureContainerExists();
-    const blobName = `${metadata.slug}.json`;
-    const jsonPost = metadataToJsonPost(metadata, content, htmlContent);
-    const body = JSON.stringify(jsonPost, null, 2);
-    await uploadArticleBlob(blobName, body);
+    const j = metadataToJsonPost(metadata, content, htmlContent);
+    const supabase = getSupabaseAdmin();
+    const { error } = await supabase.from('posts').upsert(
+      {
+        slug: j.slug,
+        title: j.title,
+        post_date: j.date,
+        excerpt: j.excerpt || null,
+        category: j.category ?? null,
+        tags: j.tags ?? [],
+        thumbnail: j.thumbnail ?? null,
+        has_asuki_sticker: j.hasAsukiSticker ?? false,
+        published: j.published ?? null,
+        content: j.content,
+        html_content: j.htmlContent ?? null,
+      },
+      { onConflict: 'slug' }
+    );
+    if (error) {
+      throw new Error(error.message);
+    }
   } catch (error) {
     throw new PostStorageError(
       `Failed to save post: ${error instanceof Error ? error.message : 'Unknown error'}`
@@ -59,8 +71,11 @@ export async function savePost(
 
 export async function deletePost(slug: string): Promise<void> {
   try {
-    const blobName = `${slug}.json`;
-    await deleteArticleBlob(blobName);
+    const supabase = getSupabaseAdmin();
+    const { error } = await supabase.from('posts').delete().eq('slug', slug);
+    if (error) {
+      throw new Error(error.message);
+    }
   } catch (error) {
     throw new PostStorageError(
       `Failed to delete post: ${error instanceof Error ? error.message : 'Unknown error'}`

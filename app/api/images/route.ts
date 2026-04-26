@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { BlobServiceClient } from '@azure/storage-blob';
-import type { BlobItem } from '@azure/storage-blob';
+import { BlobServiceClient, type BlobItem } from '@azure/storage-blob';
 
 function getBlobServiceClient() {
   const account = process.env.AZURE_STORAGE_ACCOUNT_NAME;
   const key = process.env.AZURE_STORAGE_ACCOUNT_KEY;
-  
+
   if (!account || !key) {
     throw new Error('Azure Storage credentials not configured');
   }
-  
+
   const connectionString = `DefaultEndpointsProtocol=https;AccountName=${account};AccountKey=${key};EndpointSuffix=core.windows.net`;
   return { client: BlobServiceClient.fromConnectionString(connectionString), account };
 }
@@ -40,7 +39,6 @@ export async function GET(req: NextRequest) {
       size: b.properties.contentLength || 0,
       contentType: b.properties.contentType || 'application/octet-stream',
       lastModified: b.properties.lastModified ? b.properties.lastModified.toISOString() : null,
-      // Provide both direct and proxied URLs; use proxied to avoid public access issues
       blobUrl: `https://${account}.blob.core.windows.net/${containerName}/${b.name}`,
       proxiedUrl: `/api/image/${encodeURIComponent(b.name)}`,
     }));
