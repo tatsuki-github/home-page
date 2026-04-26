@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PostMetadata } from '@/types/post';
 import { formatDate, normalizeDateTime } from '@/lib/utils/date';
+import { getDefaultNoImageUrl } from '@/lib/assets';
 
 interface PostCardProps {
   post: PostMetadata;
@@ -9,7 +10,7 @@ interface PostCardProps {
 export function PostCard({ post }: PostCardProps) {
   const dateTime = normalizeDateTime(post.date);
   const formattedDate = formatDate(dateTime);
-  const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
+  const thumbnail = post.thumbnail || getDefaultNoImageUrl();
 
   return (
     <article className="group border-b border-[var(--neutral-200)] py-8 first:pt-0">

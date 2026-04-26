@@ -14,12 +14,15 @@
     "migrate-posts": "tsx scripts/migrate-posts.ts",
     "upload-images-to-blob": "tsx scripts/upload-to-blob.ts",
     "upload-posts-to-blob": "tsx scripts/upload-posts-to-blob.ts",
-    "update-image-urls": "tsx scripts/update-image-urls-to-blob.ts"
+    "update-image-urls": "tsx scripts/update-image-urls-to-blob.ts",
+    "migrate-azure-to-supabase": "tsx scripts/migrate-azure-to-supabase.ts",
+    "replace-supabase-image-urls-to-azure": "tsx scripts/replace-supabase-image-urls-to-azure.ts"
   },
   "dependencies": {
     "@auth/core": "^0.41.0",
-    "@azure/storage-blob": "^12.30.0",
+    "@azure/storage-blob": "^12.31.0",
     "@fortawesome/fontawesome-free": "^7.1.0",
+    "@supabase/supabase-js": "^2.104.1",
     "@tiptap/extension-code-block": "^3.19.0",
     "@tiptap/extension-image": "^3.19.0",
     "@tiptap/extension-link": "^3.19.0",
@@ -43,6 +46,7 @@
     "remark-external-links": "^9.0.1",
     "remark-gfm": "^4.0.0",
     "remark-html": "^16.0.1",
+    "server-only": "^0.0.1",
     "swiper": "^12.0.3",
     "xml2js": "^0.6.2"
   },

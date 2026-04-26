@@ -5,11 +5,11 @@ import { auth } from '@/app/api/auth/[...nextauth]/route';
 function getBlobServiceClient() {
   const account = process.env.AZURE_STORAGE_ACCOUNT_NAME;
   const key = process.env.AZURE_STORAGE_ACCOUNT_KEY;
-  
+
   if (!account || !key) {
     throw new Error('Azure Storage credentials not configured');
   }
-  
+
   const connectionString = `DefaultEndpointsProtocol=https;AccountName=${account};AccountKey=${key};EndpointSuffix=core.windows.net`;
   return BlobServiceClient.fromConnectionString(connectionString);
 }
@@ -25,6 +25,10 @@ export async function GET(
   try {
     const { path } = await ctx.params;
     const blobName = path.join('/');
+    if (!blobName || blobName.includes('..')) {
+      return NextResponse.json({ error: 'Invalid path' }, { status: 400 });
+    }
+
     const blobServiceClient = getBlobServiceClient();
     const containerClient = blobServiceClient.getContainerClient(getContainerName());
     const blobClient = containerClient.getBlobClient(blobName);
@@ -133,9 +137,11 @@ export async function DELETE(
     if (!blobName || blobName.includes('..')) {
       return NextResponse.json({ error: 'Invalid blob name' }, { status: 400 });
     }
+
     const blobServiceClient = getBlobServiceClient();
     const containerClient = blobServiceClient.getContainerClient(getContainerName());
     await containerClient.deleteBlob(blobName);
+
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('Delete image error:', err);

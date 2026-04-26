@@ -9,6 +9,7 @@ import type { ActionResult } from '@/app/actions/posts';
 import { ErrorMessage } from '@/components/ui/ErrorMessage';
 import { ImagePicker } from '@/components/admin/ImagePicker';
 import { markdownToHtml } from '@/lib/markdown';
+import { getPublicImageUrl } from '@/lib/assets';
 
 // ============================================================
 // Icon Components
@@ -1190,7 +1191,7 @@ export function NoteStyleEditor({ initialData, originalSlug }: NoteStyleEditorPr
                         <div style={{ aspectRatio: '1200/630', maxHeight: 630 }} className="w-full mx-auto overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg'}
+                            src={thumbnail || getPublicImageUrl('fab_logo.jpg')}
                             alt={title}
                             className="w-full h-full object-cover"
                           />

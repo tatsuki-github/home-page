@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { PostMetadata } from '@/types/post';
+import { getDefaultNoImageUrl, getPublicImageUrl } from '@/lib/assets';
 
 interface PostCardProps {
   post: PostMetadata;
@@ -9,7 +10,7 @@ interface PostCardProps {
 }
 
 export function PostCardCategory({ post, clampTitle = true }: PostCardProps) {
-  const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
+  const thumbnail = post.thumbnail || getDefaultNoImageUrl();
 
   return (
     <article
@@ -28,7 +29,7 @@ export function PostCardCategory({ post, clampTitle = true }: PostCardProps) {
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 ease-out z-10" />
           {post.hasAsukiSticker && (
             <Image
-              src="https://fukuokarunning.blob.core.windows.net/images/asuoshi.webp"
+              src={getPublicImageUrl('asuoshi.webp')}
               alt="asuki"
               width={80}
               height={80}

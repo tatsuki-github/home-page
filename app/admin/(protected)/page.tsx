@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getAllPostsFresh } from '@/lib/posts/repository';
+import { getDefaultNoImageUrl } from '@/lib/assets';
 // Inline post preview here to keep markup deterministic and avoid
 // hydration mismatches from nested/grouped wrappers.
 import { requireAuth } from '@/lib/auth/session';
@@ -57,7 +58,7 @@ export default async function AdminPage() {
         ) : (
           <div className="space-y-0">
             {posts.map((post) => {
-              const thumbnail = post.thumbnail || 'https://fukuokarunning.blob.core.windows.net/images/noimage.webp';
+              const thumbnail = post.thumbnail || getDefaultNoImageUrl();
               return (
                 <article
                   key={post.slug}

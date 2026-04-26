@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getPostBySlug, getAllPublishedPosts, getPreviousPost, getNextPost } from '@/lib/posts/repository';
+import { getPublicImageUrl } from '@/lib/assets';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 import type { Metadata } from 'next';
 
@@ -109,7 +110,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 />
               ) : (
                 <Image
-                  src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.jpg"
+                  src={getPublicImageUrl('fab_logo.jpg')}
                   alt="FABPRO"
                   width={1200}
                   height={630}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { getPublicImageUrl } from '@/lib/assets';
 
 const SOCIAL_LINKS = [
   { href: 'https://x.com/FABproject', label: 'X (formerly Twitter)', icon: <span className="text-2xl md:text-3xl font-bold" aria-hidden="true">X</span> },
@@ -26,7 +27,7 @@ export function Footer() {
       {/* Peak-End Rule: ポジティブな終了体験 — 探索の招待 */}
       <div className="relative max-w-md mx-auto text-center px-4 md:px-6" style={{ marginBottom: 'var(--space-8)' }}>
         <Image
-          src="https://fukuokarunning.blob.core.windows.net/images/fab_logo.webp"
+          src={getPublicImageUrl('fab_logo.webp')}
           alt="FABPRO"
           width={240}
           height={240}

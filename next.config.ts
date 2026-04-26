@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         hostname: '*.blob.core.windows.net',
         pathname: '/images/**',
       },
+      {
+        protocol: 'https',
+        hostname: '*.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
     ],
   },
   async redirects() {
