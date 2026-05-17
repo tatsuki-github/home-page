@@ -13,27 +13,31 @@ export const metadata: Metadata = {
 const STAFF = [
   {
     name: 'あすき',
-    role: '',
+    role: 'ユーモア溢れるWithlete代表',
+    event: '1500m・5000m',
+    dream: 'Withleteでランニング界を盛り上げる会社を作る',
     image: '',
-    bio: '',
   },
   {
     name: 'まきし',
     role: '',
+    event: '',
+    dream: '',
     image: '',
-    bio: '',
   },
   {
     name: 'たつき',
-    role: '',
+    role: 'データAIエンジニア × 玉名市民ランナー × 地域部活動コーチ',
+    event: '800m〜フルマラソン',
+    dream: 'データAIを効果的に活用し、自己と生徒の成長を最大化する！',
     image: '',
-    bio: '',
   },
   {
     name: 'なぎさ',
-    role: '',
+    role: '七転八起',
+    event: '短距離',
+    dream: '陸上競技が人気スポーツとなる礎を築く',
     image: '',
-    bio: '',
   },
 ] as const;
 
@@ -225,24 +229,39 @@ export default async function AboutFabproPage() {
                         >
                           {member.name}
                         </p>
-                        {/* Tertiary: 役割 — 小さく・薄く */}
-                        <p
-                          className="font-medium tracking-wide uppercase"
-                          style={{
-                            color: 'var(--green-600)',
-                            fontSize: 'var(--text-xs)',
-                            marginBottom: 'var(--space-3)',
-                          }}
-                        >
-                          {member.role}
-                        </p>
-                        {/* Secondary: 紹介文 — 標準サイズ・中間色 */}
-                        <p
-                          className="leading-relaxed text-[var(--neutral-600)]"
-                          style={{ fontSize: 'var(--text-sm)' }}
-                        >
-                          {member.bio}
-                        </p>
+                        {/* キャッチコピー — 緑アクセント */}
+                        {member.role ? (
+                          <p
+                            className="font-medium tracking-wide"
+                            style={{
+                              color: 'var(--green-600)',
+                              fontSize: 'var(--text-xs)',
+                              marginBottom: 'var(--space-3)',
+                            }}
+                          >
+                            {member.role}
+                          </p>
+                        ) : null}
+                        {/* 競技種目・自分の夢 */}
+                        {(member.event || member.dream) ? (
+                          <div
+                            className="leading-relaxed text-[var(--neutral-600)]"
+                            style={{ fontSize: 'var(--text-sm)', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}
+                          >
+                            {member.event ? (
+                              <p>
+                                <span className="font-medium text-[var(--neutral-700)]">競技種目: </span>
+                                {member.event}
+                              </p>
+                            ) : null}
+                            {member.dream ? (
+                              <p>
+                                <span className="font-medium text-[var(--neutral-700)]">自分の夢: </span>
+                                {member.dream}
+                              </p>
+                            ) : null}
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   </ScrollReveal>
