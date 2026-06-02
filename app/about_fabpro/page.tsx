@@ -16,7 +16,7 @@ const STAFF = [
     role: 'ユーモア溢れるWithlete代表',
     event: '1500m・5000m',
     dream: 'Withleteでランニング界を盛り上げる会社を作る',
-    image: '',
+    image: '/images/staff/asuki.PNG',
   },
   {
     name: 'まきし',
@@ -30,14 +30,14 @@ const STAFF = [
     role: 'データAIエンジニア × 玉名市民ランナー × 地域部活動コーチ',
     event: '800m〜フルマラソン',
     dream: 'データAIを効果的に活用し、自己と生徒の成長を最大化する！',
-    image: '',
+    image: '/images/staff/tatsuki.PNG',
   },
   {
     name: 'なぎさ',
     role: '七転八起',
     event: '短距離',
     dream: '陸上競技が人気スポーツとなる礎を築く',
-    image: '',
+    image: '/images/staff/nagisa.PNG',
   },
 ] as const;
 
