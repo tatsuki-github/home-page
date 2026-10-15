@@ -124,13 +124,16 @@ try {
   }
   async function call(name: string, args: Record<string, unknown>) {
     const result = await rpc('tools/call', { name, arguments: args });
-    assert.ok(!result.isError, `MCP tool ${name} must succeed`);
+    if (result.isError) {
+      const detail = result.content.filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join(' ');
+      throw new Error(`MCP tool ${name} failed: ${detail.slice(0, 500)}`);
+    }
     return result.structuredContent || JSON.parse(result.content.find((c: { type: string }) => c.type === 'text').text);
   }
   await rpc('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'local-oauth-regression', version: '1.0.0' } });
   const tools = await rpc('tools/list', {});
   assert.ok(tools.tools.some((t: { name: string }) => t.name === 'content_update'), 'Content editing tool is available');
-  const draft = await call('content_create', { collection: 'posts', slug: `mcp-oauth-check-${Date.now()}`, data: { title: 'Local OAuth test', content: 'Local draft verification.' } });
+  const draft = await call('content_create', { collection: 'posts', slug: `mcp-oauth-check-${Date.now()}`, data: { title: 'Local OAuth test', content: 'Local draft verification.', post_date: new Date().toISOString() } });
   articleId = draft.item.id;
   assert.equal(draft.item.status, 'draft');
   const current = await call('content_get', { collection: 'posts', id: articleId });
