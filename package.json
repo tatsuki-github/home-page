@@ -15,6 +15,7 @@
     "typecheck": "astro check",
     "check": "astro check",
     "test": "tsx --test tests/*.test.ts",
+    "test:mcp-oauth": "tsx scripts/test-mcp-oauth.ts",
     "migrate:export": "tsx scripts/export-azure.ts",
     "migrate:import": "tsx scripts/import-emdash.ts",
     "migrate:verify": "tsx scripts/verify-migration.ts",
