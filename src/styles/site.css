@@ -1,0 +1,936 @@
+@import "tailwindcss";
+@source "../original";
+@source "../pages";
+@source "../layouts";
+
+/* =============================================
+   FABPRO Design System — Refactoring UI 準拠
+   ============================================= */
+
+:root {
+  --background: #f8faf9;
+  --foreground: #423f36;
+
+  /* ─── Primary カラー (Green) ─── */
+  --green-50:  hsl(147, 30%, 96%);
+  --green-100: hsl(147, 30%, 90%);
+  --green-200: hsl(147, 28%, 80%);
+  --green-300: hsl(147, 26%, 70%);
+  --green-400: hsl(147, 24%, 60%);
+  --green-500: hsl(147, 26%, 55%);  /* #69ad89 — Base */
+  --green-600: hsl(147, 28%, 45%);
+  --green-700: hsl(147, 32%, 36%);
+  --green-800: hsl(147, 34%, 26%);
+  --green-900: hsl(147, 36%, 18%);
+
+  /* ─── Accent カラー (Mustard) ─── */
+  --mustard-50:  hsl(44, 80%, 96%);
+  --mustard-100: hsl(44, 78%, 88%);
+  --mustard-200: hsl(44, 76%, 78%);
+  --mustard-300: hsl(44, 74%, 68%);
+  --mustard-400: hsl(44, 72%, 60%);
+  --mustard-500: hsl(44, 76%, 55%);  /* #e6bb34 — Base */
+  --mustard-600: hsl(44, 78%, 46%);
+  --mustard-700: hsl(44, 80%, 36%);
+  --mustard-800: hsl(44, 82%, 26%);
+  --mustard-900: hsl(44, 84%, 18%);
+
+  /* ─── Neutrals ─── */
+  --neutral-50:  hsl(50, 8%, 97%);   /* #f8faf9 — 背景 */
+  --neutral-100: hsl(50, 6%, 92%);
+  --neutral-200: hsl(48, 5%, 84%);
+  --neutral-300: hsl(46, 4%, 72%);   /* ボーダー */
+  --neutral-400: hsl(44, 2%, 62%);   /* #a09fa0 — サブテキスト */
+  --neutral-500: hsl(42, 3%, 50%);
+  --neutral-600: hsl(42, 5%, 38%);
+  --neutral-700: hsl(44, 8%, 28%);   /* #423f36 — テキスト */
+  --neutral-800: hsl(44, 12%, 20%);
+  --neutral-900: hsl(44, 15%, 15%);  /* #2a2720 — 最暗テキスト */
+
+  /* ─── Supporting: Red (エラー/危険) ─── */
+  --red-50:  hsl(0, 80%, 97%);
+  --red-100: hsl(0, 76%, 90%);
+  --red-200: hsl(0, 72%, 80%);
+  --red-300: hsl(0, 68%, 68%);
+  --red-400: hsl(0, 70%, 58%);
+  --red-500: hsl(0, 72%, 50%);
+  --red-600: hsl(0, 74%, 42%);
+  --red-700: hsl(0, 76%, 34%);
+  --red-800: hsl(0, 78%, 26%);
+  --red-900: hsl(0, 80%, 18%);
+
+  /* ─── Supporting: Blue (情報) ─── */
+  --blue-50:  hsl(210, 70%, 96%);
+  --blue-100: hsl(210, 68%, 88%);
+  --blue-500: hsl(210, 70%, 50%);
+  --blue-700: hsl(210, 72%, 36%);
+
+  /* ─── Mint (サブカラー) ─── */
+  --mint-100: hsl(150, 18%, 90%);
+  --mint-200: hsl(150, 18%, 84%);  /* #c6d8cf */
+  --mint-300: hsl(150, 16%, 76%);
+
+  /* ─── スペーシングスケール (制約ベース — 中〜大サイズは fluid clamp) ─── */
+  --space-1:  0.25rem;  /* 4px — 固定 */
+  --space-2:  0.5rem;   /* 8px — 固定 */
+  --space-3:  0.75rem;  /* 12px — 固定 */
+  --space-4:  1rem;     /* 16px — 固定 */
+  --space-6:  clamp(1.25rem, 1rem + 0.5vw, 1.5rem);     /* 20→24px */
+  --space-8:  clamp(1.5rem,  1.25rem + 0.75vw, 2rem);    /* 24→32px */
+  --space-12: clamp(2.5rem,  2rem + 1vw,  3rem);          /* 40→48px */
+  --space-16: clamp(3rem,    2.5rem + 1.5vw, 4rem);       /* 48→64px */
+  --space-24: clamp(4rem,    3rem + 2vw,  6rem);           /* 64→96px */
+  --space-32: clamp(5rem,    4rem + 2.5vw, 8rem);          /* 80→128px */
+
+  /* ─── タイポグラフィスケール (Fluid — 全段階 clamp) ─── */
+  --text-xs:   clamp(0.7rem,   0.66rem + 0.2vw,  0.8rem);     /* 11→13px */
+  --text-sm:   clamp(0.8rem,   0.76rem + 0.2vw,  0.9rem);     /* 13→14px */
+  --text-base: clamp(0.938rem, 0.9rem  + 0.2vw,  1.063rem);   /* 15→17px */
+  --text-lg:   clamp(1.063rem, 1rem    + 0.3vw,  1.188rem);   /* 17→19px */
+  --text-xl:   clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);     /* 18→20px */
+  --text-2xl:  clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);        /* 20→24px */
+  --text-3xl:  clamp(1.5rem, 1.25rem + 0.65vw, 1.875rem);     /* 24→30px */
+  --text-4xl:  clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);       /* 28→36px */
+  --text-5xl:  clamp(2rem, 1.5rem + 1.3vw, 3rem);             /* 32→48px */
+
+  /* ─── シャドウ 5 段階エレベーション (二重シャドウ) ─── */
+  --shadow-sm:  0 1px 2px hsla(0, 0%, 0%, 0.06),
+                0 1px 3px hsla(0, 0%, 0%, 0.1);
+  --shadow-md:  0 2px 4px hsla(0, 0%, 0%, 0.06),
+                0 4px 6px hsla(0, 0%, 0%, 0.1);
+  --shadow-lg:  0 4px 6px hsla(0, 0%, 0%, 0.07),
+                0 5px 15px hsla(0, 0%, 0%, 0.1);
+  --shadow-xl:  0 10px 15px hsla(0, 0%, 0%, 0.08),
+                0 15px 35px hsla(0, 0%, 0%, 0.15);
+  --shadow-2xl: 0 10px 10px hsla(0, 0%, 0%, 0.04),
+                0 20px 25px hsla(0, 0%, 0%, 0.15);
+
+  /* ─── レガシー互換エイリアス ─── */
+  --font-size-h1: var(--text-5xl);
+  --font-size-h2: var(--text-3xl);
+  --font-size-h3: var(--text-xl);
+  --font-size-body: var(--text-base);
+  --font-size-small: var(--text-sm);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans-jp), var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-oswald);
+
+  /* FABPROカラーパレット — テーマ変数 */
+  --color-green: var(--green-500);
+  --color-green-light: var(--green-100);
+  --color-green-dark: var(--green-700);
+  --color-mintgreen: var(--mint-200);
+  --color-darkgray: var(--neutral-700);
+  --color-darkgray-darker: var(--neutral-900);
+  --color-gray: var(--neutral-400);
+  --color-mustard: var(--mustard-500);
+  --color-mustard-light: var(--mustard-100);
+  --color-mustard-dark: var(--mustard-700);
+  --color-white: var(--neutral-50);
+}
+
+/* ─── Skip-to-content (Postel's Law / WCAG 2.4.1) ─── */
+.skip-to-content {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--green-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow-lg);
+  transition: top 0.2s ease;
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  top: 0;
+  outline: 2px solid var(--green-400);
+  outline-offset: 2px;
+}
+
+/* ─── Base element styles ─── */
+/* @layer base → Tailwind utilities が常にオーバーライド可能 */
+@layer base {
+  html {
+    font-size: 16px;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--neutral-50);
+    color: var(--neutral-700);
+    font-family: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+    font-feature-settings: "palt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: var(--text-3xl);
+    margin: 0 auto var(--space-6) auto;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--neutral-900);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    line-height: 1.35;
+    letter-spacing: 0;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-900);
+    font-weight: 600;
+  }
+
+  p {
+    font-size: var(--text-base);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-700);
+  }
+
+  @media (max-width: 768px) {
+    p {
+      font-size: var(--text-sm);
+    }
+  }
+
+  /* リンク — color は各コンポーネントで明示指定。グローバル color 指定を削除し
+     Tailwind utilities (text-white 等) とのカスケード競合を根本解決 */
+  a {
+    transition: color 0.2s ease;
+  }
+
+  /* フォーカスリング — キーボードナビゲーション可視化 (WCAG 2.4.7) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--green-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ─── Component styles ─── */
+@layer components {
+  .section-heading {
+    font-family: var(--font-oswald), "Arial", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--neutral-900);
+    position: relative;
+    padding-bottom: var(--space-3);
+  }
+
+  .section-heading::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: var(--green-500);
+    margin: var(--space-2) auto 0;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  .section-heading:hover::after {
+    width: 64px;
+  }
+
+  .arial {
+    font-family: var(--font-oswald), "Arial", sans-serif;
+    font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem);
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ─── Utility ─── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prose-width {
+  max-width: 65ch;
+}
+
+/* ─── シャドウエレベーション遷移 (CSS-only — RSC互換) ─── */
+.card-shadow-lift {
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-shadow-lift:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.link-card-shadow {
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.link-card-shadow:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* セクション間の統一パディング — ページ間で一貫した余白 */
+.section-padding {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-24);
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+/* ─── Footer リンク (白背景対応 ダーク色) ─── */
+footer a {
+  color: var(--neutral-700);
+}
+footer a:hover {
+  color: var(--green-700);
+}
+
+/* ─── 記事内容内の段落 ─── */
+.main__article--contents p {
+  margin-bottom: var(--space-4);
+  line-height: 2;
+}
+
+.main__article--contents a {
+  color: var(--green-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.main__article--contents a:hover {
+  color: var(--green-800);
+}
+
+.main__article--contents ul,
+.main__article--contents ol {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-8);
+}
+
+.main__article--contents li {
+  margin-bottom: var(--space-2);
+  line-height: 2;
+}
+
+.main__article--contents strong,
+.main__article--contents b {
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+
+.main__article--contents em,
+.main__article--contents i {
+  font-style: italic;
+}
+
+.main__article--contents h3 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.main__article--contents h4 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+/* ─── 記事内容: blockquote (アクセントボーダー) ─── */
+.main__article--contents blockquote {
+  border-left: 4px solid var(--green-300);
+  padding-left: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--neutral-500);
+  font-style: italic;
+}
+
+.main__article--contents hr {
+  border: none;
+  border-top: 1px solid var(--neutral-200);
+  margin: var(--space-8) 0;
+}
+
+/* ─── Mustard 背景のテキスト保証 ─── */
+[class*="bg-[var(--color-mustard)]"],
+[class*="bg-[#e6bb34]"] {
+  color: var(--neutral-50) !important;
+}
+
+[class*="bg-[var(--color-mustard)]"] *,
+[class*="bg-[#e6bb34]"] * {
+  color: var(--neutral-50) !important;
+}
+
+.force-white {
+  color: var(--neutral-50) !important;
+}
+.force-white * {
+  color: var(--neutral-50) !important;
+}
+
+/* ─── 記事内容: code ─── */
+.main__article--contents code {
+  background-color: var(--neutral-100);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.main__article--contents pre {
+  background-color: var(--neutral-100);
+  padding: var(--space-4);
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: var(--space-4) 0;
+}
+
+.main__article--contents pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* ─── 記事内容: 画像 ─── */
+.main__article--contents img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  margin: var(--space-4) auto !important;
+  border-radius: 8px;
+}
+
+.main__article--contents a img {
+  transition: opacity 0.3s ease;
+}
+
+.main__article--contents a:hover img {
+  opacity: 0.8;
+}
+
+/* ─── 記事内容: テーブル ─── */
+.main__article--contents table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  margin: var(--space-6) 0 !important;
+  border: 1px solid var(--neutral-300) !important;
+  display: table !important;
+  background-color: var(--neutral-50) !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.main__article--contents th,
+.main__article--contents td {
+  border: 1px solid var(--neutral-300) !important;
+  padding: var(--space-3) !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  display: table-cell !important;
+}
+
+.main__article--contents th {
+  background-color: var(--neutral-100) !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--neutral-300) !important;
+  color: var(--neutral-900) !important;
+}
+
+.main__article--contents tr {
+  display: table-row !important;
+}
+
+.main__article--contents thead {
+  display: table-header-group !important;
+}
+
+.main__article--contents tbody {
+  display: table-row-group !important;
+}
+
+.main__article--contents thead th {
+  border-bottom: 2px solid var(--neutral-400) !important;
+}
+
+.main__article--contents tbody tr:last-child td {
+  border-bottom: 1px solid var(--neutral-300) !important;
+}
+
+@media (max-width: 768px) {
+  .main__article--contents table {
+    font-size: var(--text-sm) !important;
+  }
+
+  .main__article--contents th,
+  .main__article--contents td {
+    padding: var(--space-2) !important;
+  }
+}
+
+/* メディアテキストブロックのレスポンシブ対応 */
+@media (max-width: 768px) {
+  .wp-block-media-text.is-stacked-on-mobile {
+    grid-template-columns: 100% !important;
+  }
+  
+  .wp-block-media-text.is-stacked-on-mobile .wp-block-media-text__media {
+    margin-bottom: 16px;
+  }
+}
+
+/* ─── NEWS スライダー内タイトル ─── */
+.news .swiper-slide .swiper-slide-contents,
+.news .swiper-slide [class*="bg-black"] p {
+  color: white !important;
+}
+
+/* ─── Swiper テーマカラー上書き (デフォルト青 → FABPRO グリーン) ─── */
+/* Swiper CSS はコンポーネント import 経由で globals.css 後に読み込まれるため
+   !important で強制上書きが必要 */
+
+/* ページネーションドット */
+.swiper-pagination-bullet {
+  background: var(--neutral-300) !important;
+  opacity: 0.5 !important;
+  width: 10px !important;
+  height: 10px !important;
+}
+.swiper-pagination-bullet-active {
+  background: var(--green-500) !important;
+  opacity: 1 !important;
+}
+
+/* ナビゲーション矢印 — 白 + ドロップシャドウで視認性確保 */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--neutral-50) !important;
+  --swiper-navigation-size: 28px;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  color: var(--neutral-50) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  font-size: 28px !important;
+}
+
+/* ─── コンテナ統一 ─── */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 var(--space-8);
+  }
+}
+
+/* ─── ライトモード強制 ─── */
+@media (prefers-color-scheme: dark) {
+  :root, html {
+    color-scheme: light;
+    --background: #f8faf9;
+    --foreground: #423f36;
+  }
+
+  body {
+    background-color: var(--neutral-50) !important;
+    color: var(--neutral-700) !important;
+  }
+
+  img, svg, video {
+    filter: none !important;
+    background-color: transparent !important;
+  }
+}
+
+/* ============================================================
+   Note-style Editor
+   ============================================================ */
+
+.note-editor-root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+  color: var(--neutral-900);
+}
+
+.note-editor-textarea {
+  display: block;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+
+.note-editor-textarea:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Override any global h2/h3 styles inside the editor */
+.note-editor-root h2,
+.note-editor-root h3 {
+  text-align: left;
+  font-size: inherit;
+  margin: 0;
+  line-height: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* Scrollbar styling for the editor */
+.note-editor-root ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.note-editor-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.note-editor-root ::-webkit-scrollbar-thumb {
+  background: var(--neutral-200);
+  border-radius: 3px;
+}
+
+.note-editor-root ::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-300);
+}
+
+/* ============================================================
+   TipTap Rich Editor (WYSIWYG)
+   ============================================================ */
+
+/* Main editor area */
+.note-rich-editor {
+  outline: none;
+  min-height: 50vh;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--neutral-700);
+}
+
+.note-rich-editor:focus {
+  outline: none;
+}
+
+/* Placeholder */
+.note-placeholder::before {
+  content: attr(data-placeholder);
+  color: var(--neutral-300);
+  pointer-events: none;
+  position: absolute;
+  height: 0;
+  float: left;
+}
+
+/* Headings */
+.note-rich-editor h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 2em 0 0.6em;
+  color: var(--neutral-900);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.note-rich-editor h2:first-child {
+  margin-top: 0;
+}
+
+.note-rich-editor h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.6em 0 0.5em;
+  color: var(--neutral-900);
+}
+
+.note-rich-editor h3:first-child {
+  margin-top: 0;
+}
+
+/* Paragraphs */
+.note-rich-editor p {
+  margin: 0 0 0.8em;
+  line-height: 1.9;
+}
+
+/* Bold & Strike */
+.note-rich-editor strong {
+  font-weight: 700;
+}
+
+.note-rich-editor s {
+  text-decoration: line-through;
+  color: var(--neutral-400);
+}
+
+/* Links */
+.note-rich-editor a,
+.note-rich-editor .note-link {
+  color: var(--green-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.note-rich-editor a:hover {
+  color: var(--green-700);
+}
+
+/* Images */
+.note-rich-editor .note-image,
+.note-rich-editor img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  border-radius: 8px;
+}
+
+/* Blockquote */
+.note-rich-editor .note-blockquote,
+.note-rich-editor blockquote {
+  border-left: 3px solid var(--green-400);
+  padding: 0.4em 0 0.4em 1.2em;
+  margin: 1.2em 0;
+  color: var(--neutral-500);
+  font-style: normal;
+}
+
+.note-rich-editor blockquote p {
+  margin: 0;
+}
+
+/* Lists */
+.note-rich-editor .note-bullet-list,
+.note-rich-editor ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin: 0.8em 0;
+}
+
+.note-rich-editor .note-ordered-list,
+.note-rich-editor ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+  margin: 0.8em 0;
+}
+
+.note-rich-editor li {
+  margin: 0.2em 0;
+  line-height: 1.8;
+}
+
+.note-rich-editor li p {
+  margin: 0;
+}
+
+/* Code (inline) */
+.note-rich-editor code {
+  background: var(--neutral-100);
+  border-radius: 3px;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  color: var(--red-500);
+}
+
+/* Code block */
+.note-rich-editor .note-code-block,
+.note-rich-editor pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 8px;
+  padding: 1em 1.2em;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  font-family: "SF Mono", "Menlo", "Monaco", monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note-rich-editor pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* Horizontal rule */
+.note-rich-editor hr {
+  border: none;
+  border-top: 1px solid var(--neutral-200);
+  margin: 2em 0;
+}
+
+/* Tables (GFM) */
+.note-rich-editor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+}
+
+.note-rich-editor th,
+.note-rich-editor td {
+  border: 1px solid var(--neutral-200);
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+
+.note-rich-editor th {
+  background: var(--neutral-50);
+  font-weight: 600;
+}
+
+/* Selection highlight */
+.note-rich-editor ::selection {
+  background: var(--green-200);
+}
+
+/* ─── <details> / <summary> ─── */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ─── Scroll Reveal アニメーション ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 遅延バリエーション — カードのスタッガー表示に使用 */
+.scroll-reveal-delay-1 { transition-delay: 0.1s; }
+.scroll-reveal-delay-2 { transition-delay: 0.2s; }
+.scroll-reveal-delay-3 { transition-delay: 0.3s; }
+.scroll-reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Hero エントリーアニメーション ─── */
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  animation: scaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.15s; }
+.animate-delay-2 { animation-delay: 0.3s; }
+.animate-delay-3 { animation-delay: 0.45s; }
+
+/* ─── Reduced Motion (Postel's Law) ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+:root {--font-noto-sans-jp: 'Noto Sans JP'; --font-geist-sans: 'Geist'; --font-geist-mono: 'Geist Mono'; --font-oswald: 'Oswald';}
+
+/* Content stays available when scripting is disabled. */
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none}}

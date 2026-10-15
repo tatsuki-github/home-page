@@ -1,0 +1,566 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "福岡ランナーズ基地",
+    "description": "福岡から、走る楽しさを。",
+    "author": "Withlete"
+  },
+  "settings": {
+    "title": "福岡ランナーズ基地",
+    "tagline": "福岡から、走る楽しさを。"
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "記事",
+      "labelSingular": "記事",
+      "urlPattern": "/posts/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "scheduling",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "タイトル",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "概要",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "本文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "サムネイル",
+          "type": "image"
+        },
+        {
+          "slug": "post_date",
+          "label": "掲載日",
+          "type": "datetime",
+          "indexed": true,
+          "required": true
+        },
+        {
+          "slug": "has_asuki_sticker",
+          "label": "あすきのイチオシ",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "固定ページ",
+      "labelSingular": "固定ページ",
+      "urlPattern": "/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "タイトル",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "概要",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "本文",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "カテゴリ",
+      "labelSingular": "カテゴリ",
+      "hierarchical": false,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "article",
+          "label": "ブログ"
+        },
+        {
+          "slug": "race",
+          "label": "大会情報"
+        },
+        {
+          "slug": "stadium",
+          "label": "陸上競技場"
+        },
+        {
+          "slug": "training",
+          "label": "公園・練習場所"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "タグ",
+      "labelSingular": "タグ",
+      "hierarchical": false,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "tag-1",
+          "label": "14分台"
+        },
+        {
+          "slug": "tag-2",
+          "label": "3分台"
+        },
+        {
+          "slug": "tag-3",
+          "label": "5000mw"
+        },
+        {
+          "slug": "tag-4",
+          "label": "555"
+        },
+        {
+          "slug": "tag-5",
+          "label": "FABPROマラソン部"
+        },
+        {
+          "slug": "tag-6",
+          "label": "FRWS"
+        },
+        {
+          "slug": "tag-7",
+          "label": "Luster"
+        },
+        {
+          "slug": "tag-8",
+          "label": "あすきのイチオシ"
+        },
+        {
+          "slug": "tag-9",
+          "label": "まきしの部屋"
+        },
+        {
+          "slug": "tag-10",
+          "label": "クラブ紹介"
+        },
+        {
+          "slug": "tag-11",
+          "label": "クロスカントリー"
+        },
+        {
+          "slug": "tag-12",
+          "label": "ジュニア"
+        },
+        {
+          "slug": "tag-13",
+          "label": "ニューイヤー駅伝"
+        },
+        {
+          "slug": "tag-14",
+          "label": "ハーフマラソン"
+        },
+        {
+          "slug": "tag-15",
+          "label": "フィールド"
+        },
+        {
+          "slug": "tag-16",
+          "label": "マラソン"
+        },
+        {
+          "slug": "tag-17",
+          "label": "モチベーション"
+        },
+        {
+          "slug": "tag-18",
+          "label": "ランニング"
+        },
+        {
+          "slug": "tag-19",
+          "label": "リレー"
+        },
+        {
+          "slug": "tag-20",
+          "label": "ロードレース"
+        },
+        {
+          "slug": "tag-21",
+          "label": "一般"
+        },
+        {
+          "slug": "tag-22",
+          "label": "中央区"
+        },
+        {
+          "slug": "tag-23",
+          "label": "中学生"
+        },
+        {
+          "slug": "tag-24",
+          "label": "中学駅伝"
+        },
+        {
+          "slug": "tag-25",
+          "label": "中距離"
+        },
+        {
+          "slug": "tag-26",
+          "label": "久留米市"
+        },
+        {
+          "slug": "tag-27",
+          "label": "北九州市"
+        },
+        {
+          "slug": "tag-28",
+          "label": "南公園"
+        },
+        {
+          "slug": "tag-29",
+          "label": "占有利用"
+        },
+        {
+          "slug": "tag-30",
+          "label": "唐津市"
+        },
+        {
+          "slug": "tag-31",
+          "label": "嘉穂町"
+        },
+        {
+          "slug": "tag-32",
+          "label": "国境マラソン"
+        },
+        {
+          "slug": "tag-33",
+          "label": "国境マラソンin対馬"
+        },
+        {
+          "slug": "tag-34",
+          "label": "大学生"
+        },
+        {
+          "slug": "tag-35",
+          "label": "大濠555"
+        },
+        {
+          "slug": "tag-36",
+          "label": "大濠公園"
+        },
+        {
+          "slug": "tag-37",
+          "label": "大牟田市"
+        },
+        {
+          "slug": "tag-38",
+          "label": "大野城市"
+        },
+        {
+          "slug": "tag-39",
+          "label": "宇美町"
+        },
+        {
+          "slug": "tag-40",
+          "label": "宗像市"
+        },
+        {
+          "slug": "tag-41",
+          "label": "実業団"
+        },
+        {
+          "slug": "tag-42",
+          "label": "富士山女子駅伝"
+        },
+        {
+          "slug": "tag-43",
+          "label": "対馬"
+        },
+        {
+          "slug": "tag-44",
+          "label": "小学生"
+        },
+        {
+          "slug": "tag-45",
+          "label": "小郡市"
+        },
+        {
+          "slug": "tag-46",
+          "label": "広域公園"
+        },
+        {
+          "slug": "tag-47",
+          "label": "志免町"
+        },
+        {
+          "slug": "tag-48",
+          "label": "志免町陸友会"
+        },
+        {
+          "slug": "tag-49",
+          "label": "春日市"
+        },
+        {
+          "slug": "tag-50",
+          "label": "松尾直哉"
+        },
+        {
+          "slug": "tag-51",
+          "label": "桜坂"
+        },
+        {
+          "slug": "tag-52",
+          "label": "照葉"
+        },
+        {
+          "slug": "tag-53",
+          "label": "熊本県"
+        },
+        {
+          "slug": "tag-54",
+          "label": "田中飛鳥"
+        },
+        {
+          "slug": "tag-55",
+          "label": "田川市"
+        },
+        {
+          "slug": "tag-56",
+          "label": "県駅伝"
+        },
+        {
+          "slug": "tag-57",
+          "label": "短距離"
+        },
+        {
+          "slug": "tag-58",
+          "label": "福岡ランニング"
+        },
+        {
+          "slug": "tag-59",
+          "label": "福岡市"
+        },
+        {
+          "slug": "tag-60",
+          "label": "福岡県駅伝"
+        },
+        {
+          "slug": "tag-61",
+          "label": "福岡競歩"
+        },
+        {
+          "slug": "tag-62",
+          "label": "福田穣"
+        },
+        {
+          "slug": "tag-63",
+          "label": "競歩"
+        },
+        {
+          "slug": "tag-64",
+          "label": "筑後市"
+        },
+        {
+          "slug": "tag-65",
+          "label": "筑後広域公園"
+        },
+        {
+          "slug": "tag-66",
+          "label": "筑紫野市"
+        },
+        {
+          "slug": "tag-67",
+          "label": "箱根駅伝"
+        },
+        {
+          "slug": "tag-68",
+          "label": "築上町"
+        },
+        {
+          "slug": "tag-69",
+          "label": "篠栗町"
+        },
+        {
+          "slug": "tag-70",
+          "label": "糟屋郡"
+        },
+        {
+          "slug": "tag-71",
+          "label": "糸島市"
+        },
+        {
+          "slug": "tag-72",
+          "label": "練習場所"
+        },
+        {
+          "slug": "tag-73",
+          "label": "藤井翼"
+        },
+        {
+          "slug": "tag-74",
+          "label": "週刊！福岡陸上ニュース"
+        },
+        {
+          "slug": "tag-75",
+          "label": "部活動"
+        },
+        {
+          "slug": "tag-76",
+          "label": "都大路"
+        },
+        {
+          "slug": "tag-77",
+          "label": "長崎"
+        },
+        {
+          "slug": "tag-78",
+          "label": "長崎県"
+        },
+        {
+          "slug": "tag-79",
+          "label": "長距離"
+        },
+        {
+          "slug": "tag-80",
+          "label": "陸上競技場"
+        },
+        {
+          "slug": "tag-81",
+          "label": "音楽"
+        },
+        {
+          "slug": "tag-82",
+          "label": "飯塚市"
+        },
+        {
+          "slug": "tag-83",
+          "label": "駅伝"
+        },
+        {
+          "slug": "tag-84",
+          "label": "高校生"
+        },
+        {
+          "slug": "tag-85",
+          "label": "高校駅伝"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "ヘッダーメニュー",
+      "items": [
+        {
+          "type": "custom",
+          "label": "ランスポット情報",
+          "url": "/runspot",
+          "children": [
+            {
+              "type": "custom",
+              "label": "陸上競技場",
+              "url": "/runspot/stadium"
+            },
+            {
+              "type": "custom",
+              "label": "公園",
+              "url": "/runspot/park"
+            },
+            {
+              "type": "custom",
+              "label": "コース",
+              "url": "/runspot/course"
+            }
+          ]
+        },
+        {
+          "type": "custom",
+          "label": "ブログ",
+          "url": "/article"
+        },
+        {
+          "type": "custom",
+          "label": "リンク集",
+          "url": "/links"
+        },
+        {
+          "type": "custom",
+          "label": "Withlete",
+          "url": "/withlete"
+        },
+        {
+          "type": "custom",
+          "label": "お問い合わせ",
+          "url": "/contact"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "label": "フッターメニュー",
+      "items": [
+        {
+          "type": "custom",
+          "label": "ランスポット",
+          "url": "/runspot"
+        },
+        {
+          "type": "custom",
+          "label": "ブログ",
+          "url": "/blog"
+        },
+        {
+          "type": "custom",
+          "label": "大会情報",
+          "url": "/race"
+        },
+        {
+          "type": "custom",
+          "label": "リンク集",
+          "url": "/links"
+        },
+        {
+          "type": "custom",
+          "label": "Withlete",
+          "url": "/withlete"
+        },
+        {
+          "type": "custom",
+          "label": "お問い合わせ",
+          "url": "/contact"
+        }
+      ]
+    }
+  ]
+}
