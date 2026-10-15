@@ -7,7 +7,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const user = context.locals.user;
   const localDev = import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(context.url.hostname);
   const allowed = !!user && !user.disabled && (isAllowedEmail(user.email, settings().ADMIN_EMAILS) || (localDev && user.email === 'dev@emdash.local'));
-  if (/^\/_emdash\/admin\/(login|setup|signup)(\/|$)/.test(path)) return context.redirect('/login');
   if (user && !allowed) {
     context.session?.destroy();
     return new Response('このアカウントにはアクセス権がありません。', { status: 403, headers: { 'Cache-Control': 'private, no-store' } });
@@ -22,8 +21,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const redirects: Record<string, string> = { '/stadium': '/runspot/stadium', '/trainingpage': '/runspot', '/posts/221001': '/posts/22_10_01', '/admin': '/_emdash/admin', '/admin/images': '/_emdash/admin/media', '/posts': '/blog' };
   if (redirects[path]) return context.redirect(redirects[path] + context.url.search, 301);
   const response = await next();
-  response.headers.set('Cache-Control', 'private, no-store');
-  response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  return response;
+  // OAuth consent uses Response.redirect(), whose headers are immutable.
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 });
