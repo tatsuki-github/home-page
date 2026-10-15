@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Blog from '../original/pages/blog';
+import {publishedPosts,legacyMetadata} from '../lib/content';
+const posts=(await publishedPosts()).filter(p=>p.data.terms?.category?.some(t=>t.slug==='article')).map(legacyMetadata);
+---
+<Base title="ブログ"><Blog allPosts={posts} searchParams={Object.fromEntries(Astro.url.searchParams)} client:load/></Base>

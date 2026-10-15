@@ -1,0 +1,11 @@
+import { writeFile, mkdir } from 'node:fs/promises';
+const origin = 'http://127.0.0.1:4321';
+const login = await fetch(origin+'/_emdash/api/auth/dev-bypass',{method:'POST'});
+if(!login.ok) throw Error('Local dev bypass failed');
+const cookies=login.headers.getSetCookie().map(v=>v.split(';')[0]).join('; ');
+const response=await fetch(origin+'/_emdash/api/admin/api-tokens',{method:'POST',headers:{Cookie:cookies,'Content-Type':'application/json','X-EmDash-Request':'1',Origin:origin},body:JSON.stringify({name:'Local migration',scopes:['admin'],expiresAt:new Date(Date.now()+86400000).toISOString()})});
+const result=await response.json() as any;
+if(!result.success)throw Error(JSON.stringify(result));
+await mkdir('data/migration',{recursive:true});
+await writeFile('data/migration/auth-127.0.0.1.json',JSON.stringify(result.data),{mode:0o600});
+console.log('Local migration token saved privately (expires in 24 hours).');

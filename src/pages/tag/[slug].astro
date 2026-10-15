@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import {PostCardCategory} from '../../original/components/ui/PostCardCategory';
+import {publishedPosts,matchesTag,legacyMetadata} from '../../lib/content';
+const tag=decodeURIComponent(Astro.params.slug||'');const posts=(await publishedPosts()).filter(p=>matchesTag(p,tag)).map(legacyMetadata);
+---
+<Base title={tag}><div class="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8 flex justify-between flex-col md:flex-row pt-8 md:pt-12"><main id="main" class="main w-full md:w-auto"><h2 class="main__title text-xl md:text-2xl lg:text-3xl mb-6">{tag}</h2><section class="main__contents w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">{posts.map(post=><PostCardCategory post={post}/>)}</section>{!posts.length&&<p>該当する記事がありません</p>}</main></div></Base>

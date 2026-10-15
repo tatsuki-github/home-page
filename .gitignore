@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Astro / EmDash / migration snapshots
+/dist/
+/.astro/
+/.wrangler/
+/.emdash/
+/.dev.vars*
+/data/
+/test-results/
+/playwright-report/
+/emdash-env.d.ts
+/worker-configuration.d.ts
+!.env.example
+
+# Machine-specific Codex MCP command (template is tracked)
+/.codex/config.toml

@@ -1,0 +1,29 @@
+---
+import {getEmDashEntry} from 'emdash';
+import {PortableText} from 'emdash/ui';
+import Base from '../layouts/Base.astro';
+import NotFound from '../original/pages/not-found';
+import ArchivePage from '../original/components/ArchivePage';
+import {publishedPosts,legacyMetadata,type PostData} from '../lib/content';
+import {renderFixedPage} from '../lib/fixed-layout';
+const path=decodeURIComponent(Astro.params.path||'');
+const dynamicRoutes=['article','race','runspot/stadium','runspot/park','search','club_introduce','fabpro_marathon','makishi_room','asuki_club'];
+const dynamic=dynamicRoutes.includes(path);
+const slug=path.replaceAll('/','-');
+const result=!dynamic&&path!=='runspot'?await getEmDashEntry<'pages',PostData>('pages',slug):null;
+if(result?.error)throw result.error;
+const page=result?.entry;
+const titles:Record<string,string>={article:'ブログ',race:'大会情報','runspot/stadium':'陸上競技場','runspot/park':'公園',search:'検索結果',club_introduce:'クラブ紹介',fabpro_marathon:'FABPROマラソン',makishi_room:'まきしの部屋',asuki_club:'飛貴倶楽部',runspot:'ランスポット情報'};
+const title=titles[path]||page?.data.title||'ページが見つかりません';
+if(!dynamic&&path!=='runspot'&&!page)Astro.response.status=404;
+const allPosts=dynamic?(await publishedPosts()).map(legacyMetadata):[];
+const html=!dynamic?renderFixedPage(slug,page?.data):null;
+---
+<Base title={title} description={page?.data.excerpt} content={page?{collection:'pages',id:page.data.id,slug}:undefined}>
+{dynamic?<ArchivePage route={path} allPosts={allPosts} searchParams={Object.fromEntries(Astro.url.searchParams)} client:load/>:html?<Fragment set:html={html}/>:page?<div class="container py-8"><main id="main"><h1 class="section-heading arial">{title}</h1><div class="main__article--contents max-w-3xl mx-auto"><PortableText value={page.data.content as any}/></div></main></div>:<NotFound/>}
+<script>
+document.querySelectorAll<HTMLButtonElement>('[data-collapse]').forEach(button=>button.addEventListener('click',()=>{const panel=button.nextElementSibling as HTMLElement|null;if(!panel)return;const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));panel.style.height=open?'auto':'0px';panel.setAttribute('aria-hidden',String(!open));button.querySelector('svg')?.classList.toggle('rotate-180',open)}));
+const stadiumButtons=document.querySelectorAll<HTMLButtonElement>('.studiumVacancy button');
+stadiumButtons.forEach(button=>button.addEventListener('click',()=>{stadiumButtons.forEach(item=>{const selected=item===button;item.classList.toggle('bg-[var(--green-600)]',selected);item.classList.toggle('text-white',selected);item.classList.toggle('bg-[var(--neutral-100)]',!selected);item.classList.toggle('text-[var(--neutral-700)]',!selected);item.style.boxShadow=selected?'var(--shadow-md)':'var(--shadow-sm)'});const heading=document.querySelector('.studiumVacancy + h3');if(heading)heading.textContent=button.textContent;const frame=document.querySelector<HTMLIFrameElement>('.googleCalendar iframe');if(frame)frame.title=button.textContent+'の空き情報カレンダー'}));
+</script>
+</Base>
