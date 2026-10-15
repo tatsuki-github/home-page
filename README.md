@@ -25,9 +25,29 @@ npm run deploy
 
 Google OAuthの返却先は、サイトのオリジンに `/_emdash/api/auth/oauth/google/callback` を足したURLです。従来のOAuthクライアントを利用し、既存の返却先も維持しています。`EMDASH_SITE_URL` は本番URLと一致させます。`EMDASH_ENCRYPTION_KEY` はEmDash形式の既存キーを維持してください。キーの変更は暗号化済み情報に影響します。
 
-## このCodexから記事を編集
+## ChatGPTからMCPで記事を編集
 
-このプロジェクトの `.codex/config.toml` に、EmDashの公式MCPエンドポイント `/_emdash/api/mcp` を登録済みです。例えば「○○の記事のこの段落を直して、下書きに保存して」と依頼できます。
+ChatGPTのカスタムコネクタに、次の本番MCP URLを登録します。
+
+```text
+https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/mcp
+```
+
+認証方式はOAuthです。EmDashがクライアントを動的登録するため、コネクタのOAuth Client ID・Client Secretは空欄にします。サイトのGoogleログインに使うClient IDとは別の設定です。接続時には、許可済みのGoogleアカウントでログインし、EmDashの認可画面で記事・画像・スキーマの必要な権限を承認します。
+
+MCPのOAuth discovery、クライアント登録、トークン交換はログイン前に到達できる必要があります。記事・管理API・認可画面は引き続き認証で保護します。`src/lib/access.ts` の公開経路を一括で `/_emdash/api/` に広げないでください。
+
+「サインインサービスに登録できませんでした」と出る場合は、修正版をデプロイしてからコネクタを再接続してください。CloudflareがMCPやOAuthへのアクセスを403で拒否する場合は、対応するセキュリティイベントを確認し、これらの経路への正規のアクセスを許可する必要があります。
+
+ローカルでは、開発サーバーを起動してから次のテストで、OAuthクライアント登録・PKCE・トークン更新・MCP経由の下書き編集まで確認できます。ローカルの開発用ログインを使い、Googleの秘密値や本番の記事にはアクセスしません。
+
+```sh
+npm run test:mcp-oauth
+```
+
+## ローカルCodexから記事を編集
+
+ローカルCodexでは、下記のセットアップで `.codex/config.toml` にEmDashの公式MCPエンドポイント `/_emdash/api/mcp` と記事編集用トークンの認証ヘルパーを登録できます。例えば「○○の記事のこの段落を直して、下書きに保存して」と依頼できます。この設定はChatGPTのカスタムコネクタには引き継がれません。
 
 接続用トークンは `.emdash/editorial-token.json` に0600で保管し、Gitには含めません。記事・画像の読み書きとスキーマ参照に絞ったトークンです。管理設定・ユーザー管理へのアクセスはありません。認証ヘルパーの出力は秘密値なので、手動で実行してログに残さないでください。
 
