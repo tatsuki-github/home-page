@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import {safeReturnPath,isAllowedEmail} from '../lib/access';
+import {settings} from '../lib/env';
+const callback=safeReturnPath(Astro.url.searchParams.get('callbackUrl')||'/_emdash/admin/');
+if(isAllowedEmail(Astro.locals.user?.email,settings().ADMIN_EMAILS))return Astro.redirect(callback);
+const error=Astro.url.searchParams.get('error');
+---
+<Base title="ログイン"><div class="min-h-screen bg-gradient-to-b from-[var(--neutral-50)] to-white font-sans flex items-center justify-center"><main id="main" class="max-w-md w-full mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12"><div class="bg-white rounded-lg p-8 border border-[var(--neutral-200)]" style="box-shadow:var(--shadow-lg)"><h1 class="text-3xl font-bold text-[var(--neutral-900)] mb-6 text-center">ログイン</h1>{error&&<p role="alert" class="text-[var(--red-600)]">{error==='forbidden'?'このアカウントにはアクセス権がありません。':'ログインを完了できませんでした。もう一度お試しください。'}</p>}<div class="space-y-6"><a href={'/_emdash/api/auth/oauth/google?callbackUrl='+encodeURIComponent(callback)} class="inline-flex items-center justify-center font-semibold rounded-lg transition-all bg-[var(--green-600)] text-white hover:bg-[var(--green-700)] shadow-[0_2px_8px_rgba(105,173,137,0.3)] px-8 py-3 text-lg min-h-[48px] w-full">Google でログイン</a></div></div></main></div></Base>

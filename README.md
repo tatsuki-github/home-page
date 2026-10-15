@@ -1,241 +1,84 @@
 # 福岡ランナーズ基地
 
-WordPress風の記事投稿サイト。Next.js 16とMarkdownファイルを使用したシンプルで変更に強い設計のブログシステムです。
+Astro + EmDash 1.2.0で、移植元の画面を引き継いだサイトです。Cloudflare Workers / D1 / R2で稼働します。
 
-## サービス設計
+- サイト: https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev
+- 管理画面: https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/admin/
+- 記事96件（公開90・下書き6）、固定ページ9件、画像等302点を移行済み。
+- Google認証と既存の `ADMIN_EMAILS` を維持。匿名閲覧できる本文ページは `/blog` の一覧だけです。画像は従来どおり公開です。
+- カスタムドメインの切り替えは行っていません。
 
-### コアペルソナ（誰に）
-走りたい気持ちはあるが、やり方も続け方も分からないランナー
+## 開発・デプロイ
 
-### 提供価値（何を）
-迷わず走れて、無理なく楽しく続けられる状態をつくること
+Node.js 24.15以上の24系、または `.nvmrc` / `package.json` に合うバージョンを使います。
 
-### コンセプト（どういうスタンスで）
-シンプルで迷わず実行でき、自然と続くランニング
-
-### コンテンツ方針（どう届けるか）
-- 情報を詰め込みすぎず、次のアクションが明確になる設計
-- 初心者が「何をすればいいか」迷わず動ける導線
-
-### ゴール
-迷わず楽しく走る習慣が身についている
-
-### 運営キャラクター設計（宇宙人・4人編成）
-
-福岡ランナーズ基地 = 宇宙基地。サイト運営メンバーは4人の星人として着任。
-
-4人の役割分担は、コアペルソナの「やり方が分からない」「続け方が分からない」を解消し、
-「迷わず実行できて、自然と続く」状態をつくるための設計。
-
-- 👾 **まきし隊長星人（まきしさん）**
-    - 役割: リーダー / 全体方針・世界観づくり
-    - 担当: 特集企画・編集長（初心者が迷わない導線設計）
-- 🌍 **あすきエンタメ星人（あすきさん）**
-    - 役割: ランナーあるある解説 / 面白企画担当
-    - 担当: YouTube連動企画・SNS企画
-- ⚙️ **たっちゃん解析星人（たっちゃん）**
-    - 役割: マニアック・ニッチ領域の翻訳者
-    - 担当: 専門的な内容を初心者にもわかりやすく解説（実行ステップ化）
-- 🔰 **こおろぎビギナー案内星人（興梠さん）**
-    - 役割: 初心者の伴走役
-    - 担当: ビギナー向け記事・Q&A・最初の一歩ガイド（継続の不安解消）
-
-## 特徴
-
-- **Markdownベース**: 記事はMarkdownファイルとして管理
-- **管理画面**: 認証機能付きの管理画面で記事の作成・編集・削除が可能
-- **レスポンシブデザイン**: モバイルファーストのデザイン
-- **シンプルな設計**: 共通コンポーネント、カスタムフック、設定ファイルによる保守性の高いアーキテクチャ
-
-## 技術スタック
-
-- **フレームワーク**: Next.js 16.1.1 (App Router)
-- **言語**: TypeScript
-- **スタイリング**: Tailwind CSS v4
-- **認証**: NextAuth.js v5 (Auth.js)
-- **Markdown処理**: gray-matter, remark
-- **日付処理**: date-fns
-
-## ディレクトリ構造
-
-```
-home-page/
-├── app/                    # Next.js App Router
-│   ├── actions/           # Server Actions
-│   ├── admin/             # 管理画面（認証保護）
-│   ├── api/               # API Routes
-│   ├── login/             # ログインページ
-│   ├── posts/             # 記事詳細ページ
-│   └── page.tsx           # ホームページ（記事一覧）
-├── components/            # Reactコンポーネント
-│   ├── admin/             # 管理画面コンポーネント
-│   ├── auth/              # 認証関連コンポーネント
-│   ├── layout/            # レイアウトコンポーネント（ヘッダー、ナビゲーション）
-│   └── ui/                # 共通UIコンポーネント（Button, FormField, ErrorMessage等）
-├── content/               # Markdownファイル（記事データ）
-│   └── posts/
-├── hooks/                 # カスタムフック
-│   ├── useMobileMenu.ts   # モバイルメニュー管理
-│   ├── useHeaderHeight.ts # ヘッダー高さ取得
-│   └── useLockBodyScroll.ts # スクロールロック
-├── lib/                   # ライブラリ・ユーティリティ
-│   ├── auth/              # 認証設定
-│   ├── config/            # 共通設定（ナビゲーション、UI）
-│   ├── posts/             # 記事関連（repository, storage）
-│   ├── utils/             # ユーティリティ関数（date, cn）
-│   ├── config.ts          # アプリケーション設定
-│   ├── errors.ts          # カスタムエラー
-│   └── markdown.ts        # Markdown処理
-├── types/                 # TypeScript型定義
-│   ├── auth.ts
-│   ├── navigation.ts
-│   ├── post.ts
-│   └── ui.ts
-└── middleware.ts          # Next.js Middleware（認証保護）
-```
-
-## セットアップ
-
-### 1. 依存関係のインストール
-
-```bash
-npm install
-```
-
-### 2. 環境変数の設定
-
-`.env.local`ファイルを作成し、以下の環境変数を設定してください：
-
-```env
-AUTH_SECRET=your-secret-key-here
-```
-
-`AUTH_SECRET`は以下のコマンドで生成できます：
-
-```bash
-openssl rand -base64 32
-```
-
-### 3. 開発サーバーの起動
-
-```bash
+```sh
+npm ci
+# .env.exampleを参考に、ローカルの秘密値を .dev.vars に設定
 npm run dev
+npm run check
+npm test
+npm run deploy
 ```
 
-ブラウザで [http://localhost:3000](http://localhost:3000) を開いてください。
+`wrangler.jsonc` に既存リソースの識別子を設定済みです。デプロイにはそのCloudflareアカウントへのWranglerログインが必要です。本番の秘密値はWorkers Secretsに登録し、 `.dev.vars` を配布しないでください。
 
-## 使用方法
+Google OAuthの返却先は、サイトのオリジンに `/_emdash/api/auth/oauth/google/callback` を足したURLです。従来のOAuthクライアントを利用し、既存の返却先も維持しています。`EMDASH_SITE_URL` は本番URLと一致させます。`EMDASH_ENCRYPTION_KEY` はEmDash形式の既存キーを維持してください。キーの変更は暗号化済み情報に影響します。
 
-### 記事の作成
+## このCodexから記事を編集
 
-1. 管理画面（`/admin`）にアクセス
-2. ログイン（デフォルトの認証情報は`lib/auth/config.ts`を参照）
-3. 「新規作成」ボタンをクリック
-4. 記事のタイトル、Slug、日付、抜粋、本文（Markdown）を入力
-5. 「作成」ボタンをクリック
+このプロジェクトの `.codex/config.toml` に、EmDashの公式MCPエンドポイント `/_emdash/api/mcp` を登録済みです。例えば「○○の記事のこの段落を直して、下書きに保存して」と依頼できます。
 
-### 記事の編集・削除
+接続用トークンは `.emdash/editorial-token.json` に0600で保管し、Gitには含めません。記事・画像の読み書きとスキーマ参照に絞ったトークンです。管理設定・ユーザー管理へのアクセスはありません。認証ヘルパーの出力は秘密値なので、手動で実行してログに残さないでください。
 
-1. 管理画面で記事一覧を表示
-2. 編集したい記事の「編集」ボタンをクリック
-3. 内容を変更して「更新」ボタンをクリック
-4. 削除する場合は「削除」ボタンをクリック（確認ダイアログが表示されます）
+MCP設定がまだ読み込まれていないチャットでは、同じMCPをCLIから利用できます。
 
-### 記事の表示
-
-- ホームページ（`/`）で記事一覧を表示
-- 各記事をクリックすると詳細ページ（`/posts/[slug]`）に遷移
-
-## アーキテクチャ
-
-### 設計原則
-
-- **関心の分離**: ロジックとUIを分離（カスタムフックとコンポーネント）
-- **DRY原則**: 共通コンポーネントとユーティリティ関数によるコード重複の削減
-- **設定の外部化**: ナビゲーションアイテムやUI設定を設定ファイルに集約
-- **型安全性**: TypeScriptによる型定義の一元管理
-
-### 主要なコンポーネント
-
-#### 共通UIコンポーネント
-
-- **Button**: プライマリ、セカンダリ、危険アクションなどのバリアント対応
-- **FormField**: フォームフィールドの共通化（label、input、エラー表示）
-- **ErrorMessage**: エラーメッセージ表示の統一
-
-#### レイアウトコンポーネント
-
-- **Header**: サイトヘッダー（ロゴ、ナビゲーション、認証セクション）
-- **Navigation**: デスクトップナビゲーション
-- **MobileMenu**: モバイルメニュー（ハンバーガーメニュー）
-- **AuthSection**: 認証状態に応じた表示（ログイン/ログアウト）
-
-#### カスタムフック
-
-- **useMobileMenu**: モバイルメニューの開閉状態管理、ESCキー処理、パス変更時の自動クローズ
-- **useHeaderHeight**: ヘッダーの高さを動的に取得（リサイズ対応）
-- **useLockBodyScroll**: メニュー開閉時のボディスクロール無効化
-
-### データフロー
-
-```
-Markdownファイル (content/posts/*.md)
-    ↓
-lib/posts/repository.ts (読み取り)
-    ↓
-Server Components (app/page.tsx, app/posts/[slug]/page.tsx)
-    ↓
-UI Components (PostCard, etc.)
+```sh
+npm run cms -- tools
+npm run cms -- content_get /absolute/path/get-article.json
+npm run cms -- content_update /absolute/path/update-article.json
 ```
 
-```
-Server Actions (app/actions/posts.ts)
-    ↓
-lib/posts/storage.ts (書き込み)
-    ↓
-Markdownファイル (content/posts/*.md)
+取得用JSON例:
+
+```json
+{"collection":"posts","id":"kiji-2305-01"}
 ```
 
-### 認証フロー
+更新は、必ず先に `content_get` で取得した最新の `_rev` を使い、変更するフィールドだけ送ります。
 
-1. ユーザーが`/admin`にアクセス
-2. `middleware.ts`が認証状態をチェック
-3. 未認証の場合は`/login`にリダイレクト
-4. ログイン後、元のページにリダイレクト
-5. 認証済みの場合は管理画面を表示
-
-## ビルドとデプロイ
-
-### ビルド
-
-```bash
-npm run build
+```json
+{"collection":"posts","id":"kiji-2305-01","_rev":"取得した値","data":{"title":"修正したタイトル"}}
 ```
 
-### 本番環境での起動
+`status` を省略すると公開記事への変更も下書きとして保存され、公開版は保持されます。公開を明示的に依頼されたときだけ、再取得した `_rev` を指定して `content_publish` を実行します。競合時は上書きせず再取得します。新規記事の本文はMarkdownを渡せます。既存記事や固定ページでは、段組みや画像を維持するためPortable Textの該当ブロックを編集します。固定ページの `layout_` で始まるブロックキーを保持すると、元の位置・装飾で文言が更新されます。
 
-```bash
-npm start
+`.codex/config.toml` はこの端末の実パスを含むローカル設定で、テンプレートだけGitに含めます。別の端末では、管理者トークンを設定して `EMDASH_URL=対象URL npx tsx scripts/setup-codex-editor.ts` を実行すると、編集用トークンと接続設定を作成できます。不要になったトークンは管理画面のAPI Tokensから失効できます。
+
+## 画面の継承
+
+- `src/styles/site.css`: 元のTailwind CSS v4とデザイン変数。
+- `src/original/`: 移植元のReact部品。Next専用部分をリンク・画像・ルーターの小さな互換層へ置換。
+- `src/data/fixed-layouts.json`: 元の固定ページ配置と、編集可能な本文ブロックの対応。
+- `src/data/article-layouts.json`: 移行時の記事HTML。本文が移行時のPortable Textと同じ場合にだけ使用し、元の表・段組み・装飾を維持。編集後は現在のEmDash本文を描画。
+- `legacy/`: 元のNext.jsソースとREADME。稼働アプリには含めません。
+
+ホームの動画は元と同じYouTube RSSから取得します。競技場カレンダーのIDは移植元と同じ値のため、外部カレンダーの内容や提供状況は管理元に依存します。
+
+## 移行と検証
+
+移行元のAzure JSONとバイナリを `data/migration/` に保存し、チェックサムと再開用進捗を保持しています。このフォルダもGitには含めません。
+
+```sh
+npm run migrate:export
+npx tsx scripts/export-fixed-pages.ts
+npx tsx scripts/create-seed.ts
+# 対象環境用の一時管理者トークンを設定してから実行
+EMDASH_URL=https://your-site.example npm run migrate:import
+EMDASH_URL=https://your-site.example npm run migrate:verify
+EMDASH_URL=https://your-site.example npm run test:e2e
 ```
 
-### Vercelへのデプロイ
+`prepare-editorial.ts` は初期移行専用です。固定ページとメニューを元の配置へ接続するため、運用開始後には再実行しないでください。`migrate:layouts` も移行元スナップショットからの再生成専用で、通常のビルドには不要です。
 
-このプロジェクトはVercelに最適化されています。GitHubリポジトリにプッシュするだけで自動デプロイされます。
-
-## カスタマイズ
-
-### ナビゲーションアイテムの追加
-
-`lib/config/navigation.ts`の`NAV_ITEMS`を編集してください。
-
-### UI設定の変更
-
-`lib/config/ui.ts`でz-index値、アニメーション時間、共通スタイルを変更できます。
-
-### 認証情報の変更
-
-`lib/auth/config.ts`で認証設定を変更できます。デフォルトの認証情報は開発環境用です。本番環境では環境変数を使用してください。
-
-## ライセンス
-
-このプロジェクトはプライベートプロジェクトです。
+検証では記事の本文全文・日付・タグ・カテゴリ・公開状態と、画像のサイズ・ハッシュを照合します。ブラウザでは元サイトとPC/スマートフォンの主要寸法、メニュー、Googleログイン、管理画面を確認しました。検証記事はごみ箱へ移動し、検証画像は削除済みです。
