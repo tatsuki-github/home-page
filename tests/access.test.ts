@@ -7,6 +7,15 @@ test('only the legacy archive and public assets are anonymous', () => {
   for(const path of ['/blog','/blog/','/images/logo.webp','/_astro/site.css','/login','/_emdash/api/media/file/photo.jpg']) assert.equal(isPublicSitePath(path),true,path);
   for(const path of ['/','/posts/22_10_01','/runspot','/search','/contact','/blog/secret','/_emdash/api/search','/_emdash/api/content/posts','/_emdash/api/snapshot']) assert.equal(isPublicSitePath(path),false,path);
 });
+test('MCP OAuth bootstrap is public while consent, tools and admin APIs stay protected', () => {
+  for (const path of ['/.well-known/oauth-protected-resource', '/.well-known/oauth-authorization-server/_emdash', '/_emdash/api/oauth/register', '/_emdash/api/oauth/token']) {
+    assert.equal(isPublicSitePath(path), true, path);
+    assert.equal(isDisabledAuthPath(path), false, path);
+  }
+  for (const path of ['/_emdash/oauth/authorize', '/_emdash/api/mcp', '/_emdash/api/admin/oauth-clients', '/_emdash/api/oauth/register/other', '/_emdash/api/oauth/token/other', '/.well-known/other']) {
+    assert.equal(isPublicSitePath(path), false, path);
+  }
+});
 test('email allowlist is exact, case insensitive, and fails closed',()=>{
   assert.equal(isAllowedEmail('Admin@Example.com',' admin@example.com, other@example.com '),true);
   for(const value of ['admin@example.com.evil','other@evil.test','admin+alias@example.com']) assert.equal(isAllowedEmail(value,'admin@example.com'),false);
