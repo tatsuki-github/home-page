@@ -51,11 +51,24 @@ const pathSuffixedResource = await request('/.well-known/oauth-protected-resourc
 assert.equal(pathSuffixedResource.status, 200, 'Path-suffixed resource metadata should return EmDash metadata');
 const pathSuffixedData = await pathSuffixedResource.json();
 assert.equal(pathSuffixedData.resource, `${origin.origin}/_emdash/api/mcp`);
+assert.deepEqual(pathSuffixedData.authorization_servers, [`${origin.origin}/_emdash`]);
+assert.ok(Array.isArray(pathSuffixedData.scopes_supported), 'Path-suffixed resource metadata must include scopes_supported');
+assert.ok(pathSuffixedData.scopes_supported.includes('content:read'), 'Path-suffixed resource metadata must include content:read scope');
 
 const pathSuffixedAS = await request('/.well-known/oauth-authorization-server/_emdash');
 assert.equal(pathSuffixedAS.status, 200, 'Path-suffixed AS metadata for /_emdash should work');
 const pathSuffixedASData = await pathSuffixedAS.json();
 assert.equal(pathSuffixedASData.issuer, `${origin.origin}/_emdash`);
+assert.equal(pathSuffixedASData.authorization_endpoint, `${origin.origin}/_emdash/oauth/authorize`);
+assert.equal(pathSuffixedASData.token_endpoint, `${origin.origin}/_emdash/api/oauth/token`);
+assert.equal(pathSuffixedASData.registration_endpoint, `${origin.origin}/_emdash/api/oauth/register`);
+assert.ok(Array.isArray(pathSuffixedASData.scopes_supported), 'Path-suffixed AS metadata must include scopes_supported');
+
+// Test another path-suffixed resource variant (different resource path)
+const anotherPathSuffixed = await request('/.well-known/oauth-protected-resource/_emdash');
+assert.equal(anotherPathSuffixed.status, 200, 'Path-suffixed resource metadata with different suffix should work');
+const anotherData = await anotherPathSuffixed.json();
+assert.equal(anotherData.resource, `${origin.origin}/_emdash/api/mcp`, 'Resource field should always point to the MCP endpoint');
 
 const unknownIssuer = await request('/.well-known/oauth-authorization-server/other');
 assert.equal(unknownIssuer.status, 404, 'Unknown issuer path should return 404');
