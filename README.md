@@ -39,6 +39,63 @@ MCPのOAuth discovery、クライアント登録、トークン交換はログ�
 
 「サインインサービスに登録できませんでした」と出る場合は、修正版をデプロイしてからコネクタを再接続してください。CloudflareがMCPやOAuthへのアクセスを403で拒否する場合は、対応するセキュリティイベントを確認し、これらの経路への正規のアクセスを許可する必要があります。
 
+## ClaudeからMCPで記事を編集
+
+Claude (claude.ai、Claude Desktop、Claude Code) から、このサイトのMCP経由で記事の読み書きができます。
+
+### 接続方法
+
+**Claude.ai / Claude Desktop:**
+
+1. Settings → Integrations → Add Custom Connector
+2. Server URL: `https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/mcp`
+3. Authentication: OAuth 2.0
+4. Client ID / Client Secret: 空欄 (EmDashが動的登録します)
+5. Connectをクリックし、許可済みのGoogleアカウントでログインして、記事・画像・スキーマへのアクセスを承認
+
+**Claude Code (Remote MCP):**
+
+`claude_desktop_config.json` または `.claude/mcp.json` に次を追加:
+
+```json
+{
+  "mcpServers": {
+    "fukuoka-running": {
+      "url": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/mcp",
+      "oauth": {
+        "authorizationEndpoint": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/oauth/authorize",
+        "tokenEndpoint": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/oauth/token",
+        "clientRegistration": {
+          "type": "dynamic",
+          "endpoint": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/oauth/register"
+        }
+      }
+    }
+  }
+}
+```
+
+### 利用可能な操作
+
+接続後、Claudeに次のような依頼ができます:
+
+- 「下書きの記事を一覧表示して」
+- 「『タイトル』という記事の内容を教えて」
+- 「この記事のタイトルを『新しいタイトル』に変更して、下書きに保存して」
+- 「新しい記事を下書きで作成して」
+
+記事の公開は明示的に依頼されたときだけ実行されます。通常の変更は自動的に下書きとして保存されます。
+
+### デプロイ
+
+この修正版をClaudeから利用するには、変更をmainブランチにマージした後、本番環境へのデプロイが必要です:
+
+```sh
+npm run deploy
+```
+
+CloudflareのWAFがOAuth discoveryパスを拒否する場合は、Cloudflare Dashboardで該当するセキュリティイベントを確認し、`/.well-known/oauth-*` への正規アクセスを許可してください。
+
 ローカルでは、開発サーバーを起動してから次のテストで、OAuthクライアント登録・PKCE・トークン更新・MCP経由の下書き編集まで確認できます。ローカルの開発用ログインを使い、Googleの秘密値や本番の記事にはアクセスしません。
 
 ```sh
