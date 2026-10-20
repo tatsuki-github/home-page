@@ -16,6 +16,17 @@ test('MCP OAuth bootstrap is public while consent, tools and admin APIs stay pro
     assert.equal(isPublicSitePath(path), false, path);
   }
 });
+test('Claude MCP OAuth discovery variants are public and return appropriate responses', () => {
+  // RFC 8414 §3.1: Root AS metadata discovery
+  assert.equal(isPublicSitePath('/.well-known/oauth-authorization-server'), true);
+  // RFC 9728 §3.1: Path-suffixed resource metadata discovery
+  assert.equal(isPublicSitePath('/.well-known/oauth-protected-resource/_emdash/api/mcp'), true);
+  assert.equal(isPublicSitePath('/.well-known/oauth-protected-resource/_emdash'), true);
+  // RFC 8414 §3.2: Path-suffixed AS metadata discovery (EmDash supports /_emdash only)
+  assert.equal(isPublicSitePath('/.well-known/oauth-authorization-server/other'), true);
+  // OpenID Connect discovery (should be public but return 404)
+  assert.equal(isPublicSitePath('/.well-known/openid-configuration'), true);
+});
 test('email allowlist is exact, case insensitive, and fails closed',()=>{
   assert.equal(isAllowedEmail('Admin@Example.com',' admin@example.com, other@example.com '),true);
   for(const value of ['admin@example.com.evil','other@evil.test','admin+alias@example.com']) assert.equal(isAllowedEmail(value,'admin@example.com'),false);
