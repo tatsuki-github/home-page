@@ -36,6 +36,33 @@ for (const [key, path] of Object.entries({ registration_endpoint: '/_emdash/api/
 }
 console.log('PASS: unauthenticated MCP challenge and OAuth discovery');
 
+// Test Claude MCP client discovery variants (RFC 9728 §3.1, RFC 8414 §3.1-3.2)
+const rootASDiscovery = await request('/.well-known/oauth-authorization-server');
+assert.equal(rootASDiscovery.status, 404, 'Root AS metadata should return 404 (EmDash uses path-suffixed /_emdash)');
+assert.equal(rootASDiscovery.headers.get('content-type'), 'application/json');
+const rootASBody = await rootASDiscovery.json();
+assert.ok(rootASBody.error === 'not_found', 'Root AS 404 should be JSON with error field');
+
+const oidcDiscovery = await request('/.well-known/openid-configuration');
+assert.equal(oidcDiscovery.status, 404, 'OpenID Connect discovery should return 404 (EmDash uses OAuth 2.0)');
+assert.equal(oidcDiscovery.headers.get('content-type'), 'application/json');
+
+const pathSuffixedResource = await request('/.well-known/oauth-protected-resource/_emdash/api/mcp');
+assert.equal(pathSuffixedResource.status, 200, 'Path-suffixed resource metadata should return EmDash metadata');
+const pathSuffixedData = await pathSuffixedResource.json();
+assert.equal(pathSuffixedData.resource, `${origin.origin}/_emdash/api/mcp`);
+
+const pathSuffixedAS = await request('/.well-known/oauth-authorization-server/_emdash');
+assert.equal(pathSuffixedAS.status, 200, 'Path-suffixed AS metadata for /_emdash should work');
+const pathSuffixedASData = await pathSuffixedAS.json();
+assert.equal(pathSuffixedASData.issuer, `${origin.origin}/_emdash`);
+
+const unknownIssuer = await request('/.well-known/oauth-authorization-server/other');
+assert.equal(unknownIssuer.status, 404, 'Unknown issuer path should return 404');
+assert.equal(unknownIssuer.headers.get('content-type'), 'application/json');
+
+console.log('PASS: Claude MCP OAuth discovery variants (path-suffixed, root, OIDC)');
+
 const invalidExchange = await request('/_emdash/api/oauth/token', jsonPost({}));
 assert.equal(invalidExchange.status, 400, 'Token endpoint must validate the grant, not require a session');
 assert.equal((await invalidExchange.json()).error, 'invalid_request');
@@ -52,6 +79,28 @@ let clientId: string | undefined;
 let articleId: string | undefined;
 try {
   const scopes = ['content:read', 'content:write', 'schema:read'];
+  
+  // Test Claude redirect URIs (claude.ai, Claude Desktop localhost, Claude Code localhost)
+  const claudeRedirectUris = [
+    'https://claude.ai/api/mcp/auth_callback',
+    'http://localhost:3000/mcp/callback',
+    'http://127.0.0.1:3000/mcp/callback',
+  ];
+  const claudeClient = await request('/_emdash/api/oauth/register', jsonPost({
+    client_name: 'Claude MCP Client Test',
+    redirect_uris: claudeRedirectUris,
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'none',
+    scope: scopes.join(' '),
+  }));
+  assert.equal(claudeClient.status, 201, 'Claude redirect URIs must be accepted by DCR');
+  const claudeReg = await claudeClient.json();
+  assert.ok(claudeReg.client_id, 'Claude client registration must succeed');
+  assert.deepEqual(claudeReg.redirect_uris?.sort(), claudeRedirectUris.sort(), 'Claude redirect URIs must be preserved');
+  await request(`/_emdash/api/admin/oauth-clients/${claudeReg.client_id}`, { method: 'DELETE', headers: { Cookie: cookieHeader(), 'X-EmDash-Request': '1', Origin: origin.origin } });
+  console.log('PASS: Claude MCP redirect URIs accepted (claude.ai, localhost)');
+  
   const redirectUri = 'https://chatgpt.com/connector_platform_oauth_redirect';
   const registered = await request('/_emdash/api/oauth/register', jsonPost({
     client_name: 'Local MCP OAuth regression', redirect_uris: [redirectUri],
