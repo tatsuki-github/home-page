@@ -34,15 +34,15 @@ interface ButtonLinkProps {
  */
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--green-600)] text-white hover:bg-[var(--green-700)] border-2 border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] hover:shadow-[4px_4px_0_var(--ink)]',
+    'bg-[var(--green-600)] text-white hover:bg-[var(--green-700)]',
   secondary:
     'border-2 border-[var(--neutral-300)] text-[var(--neutral-700)] hover:bg-[var(--neutral-100)] hover:border-[var(--neutral-400)]',
   tertiary:
     'text-[var(--green-600)] hover:text-[var(--green-800)] hover:bg-[var(--green-50)]',
   accent:
-    'bg-[var(--mustard-500)] hover:bg-[var(--mustard-400)] border-2 border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] hover:shadow-[4px_4px_0_var(--ink)]',
+    'bg-[var(--mustard-500)] hover:bg-[var(--mustard-400)]',
   danger:
-    'bg-[var(--red-500)] text-white hover:bg-[var(--red-600)] shadow-[0_2px_8px_rgba(220,50,50,0.25)] hover:shadow-[0_4px_12px_rgba(220,50,50,0.35)]',
+    'bg-[var(--red-500)] text-white hover:bg-[var(--red-600)] ',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -52,7 +52,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 function getClasses(variant: ButtonVariant, size: ButtonSize, fullWidth: boolean, className: string) {
-  const baseClasses = `inline-flex items-center justify-center font-semibold ${COMMON_STYLES.rounded} ${COMMON_STYLES.transition} transform hover:-translate-y-0.5 active:translate-y-0`;
+  const baseClasses = `inline-flex items-center justify-center font-semibold ${COMMON_STYLES.rounded} ${COMMON_STYLES.transition}`;
   return `${baseClasses} ${variantStyles[variant]} ${sizeStyles[size]} ${fullWidth ? 'w-full' : ''} ${className}`;
 }
 

@@ -14,9 +14,6 @@
   --foreground: #3b3d2e;
   --ink: #2a3120;
 
-  /* ─── ガレージのシャッター線 (ロゴ左右のオレンジの横線) ─── */
-  --ticks: repeating-linear-gradient(to bottom, var(--mustard-500) 0 3px, transparent 3px 14px);
-
   /* ─── Primary カラー (Olive) — 既存クラスとの互換のため変数名は green のまま ─── */
   --green-50: #eef0e0;
   --green-100: #e4e7cf;
@@ -99,12 +96,12 @@
   --text-4xl:  clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);       /* 28→36px */
   --text-5xl:  clamp(2rem, 1.5rem + 1.3vw, 3rem);             /* 32→48px */
 
-  /* ─── シャドウ — ロゴに合わせたぼかしなしのオフセット ─── */
-  --shadow-sm:  0 0 0 1px hsla(80, 21%, 16%, 0.12);
-  --shadow-md:  3px 3px 0 hsla(80, 21%, 16%, 0.14);
-  --shadow-lg:  4px 4px 0 hsla(80, 21%, 16%, 0.18);
-  --shadow-xl:  6px 6px 0 hsla(80, 21%, 16%, 0.2);
-  --shadow-2xl: 8px 8px 0 hsla(80, 21%, 16%, 0.22);
+  /* ─── シャドウは使わない。面の区切りは罫線で付ける ─── */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
 
   /* ─── レガシー互換エイリアス ─── */
   --font-size-h1: var(--text-5xl);
@@ -185,10 +182,10 @@
   }
 
   h2 {
-    text-align: center;
+    text-align: left;
     font-family: var(--font-display);
     font-size: var(--text-3xl);
-    margin: 0 auto var(--space-6) auto;
+    margin: 0 0 var(--space-6);
     line-height: 1.35;
     letter-spacing: 0.02em;
     color: var(--neutral-900);
@@ -244,73 +241,19 @@
 
 /* ─── Component styles ─── */
 @layer components {
-  /* ステンシル見出し — 下線はシャッターの横線に見立てる */
   .section-heading {
-    font-family: var(--font-oswald), "Arial", sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-align: center;
+    margin-top: var(--space-6);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-align: left;
     color: var(--neutral-900);
-    position: relative;
-    padding-bottom: var(--space-3);
-  }
-
-  .section-heading::after {
-    content: '';
-    display: block;
-    width: 72px;
-    height: 10px;
-    background: repeating-linear-gradient(to bottom, var(--mustard-500) 0 2px, transparent 2px 4px);
-    margin: var(--space-3) auto 0;
   }
 
   .arial {
-    font-family: var(--font-oswald), "Arial", sans-serif;
-    font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem);
-    letter-spacing: 0.14em;
-  }
-
-  /* 小さな英字ラベル */
-  .stencil-label {
-    font-family: var(--font-oswald), "Arial", sans-serif;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  /* ガレージ枠 — 屋根 / 外壁 / 両脇のシャッター線 */
-  .garage {
-    position: relative;
-    padding-top: 22px;
-  }
-  .garage::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 22px;
-    background: var(--green-600);
-    border: 2px solid var(--ink);
-  }
-  .garage__body {
-    margin: 0 clamp(8px, 2vw, 22px);
-    padding: clamp(6px, 1vw, 10px);
-    padding-bottom: 0;
-    background: var(--neutral-200);
-    border: 2px solid var(--ink);
-    border-top: 0;
-  }
-  .garage__opening {
-    display: grid;
-    grid-template-columns: clamp(14px, 4vw, 48px) minmax(0, 1fr) clamp(14px, 4vw, 48px);
-    background: var(--neutral-50);
-    border: 2px solid var(--ink);
-    border-bottom: 0;
-  }
-  .garage__ticks {
-    background: var(--ticks);
-    background-position: 0 10px;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    letter-spacing: 0.02em;
   }
 }
 
@@ -903,88 +846,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* ─── Scroll Reveal アニメーション ─── */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* 遅延バリエーション — カードのスタッガー表示に使用 */
-.scroll-reveal-delay-1 { transition-delay: 0.1s; }
-.scroll-reveal-delay-2 { transition-delay: 0.2s; }
-.scroll-reveal-delay-3 { transition-delay: 0.3s; }
-.scroll-reveal-delay-4 { transition-delay: 0.4s; }
-
-/* ─── Hero エントリーアニメーション ─── */
-.animate-fade-in-up {
-  opacity: 0;
-  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-fade-in {
-  opacity: 0;
-  animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-scale-in {
-  opacity: 0;
-  animation: scaleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-delay-1 { animation-delay: 0.15s; }
-.animate-delay-2 { animation-delay: 0.3s; }
-.animate-delay-3 { animation-delay: 0.45s; }
-
-/* ─── Reduced Motion (Postel's Law) ─── */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* 配布フォント (TA-kokoro_no2 / aomushi) のWeb用データが届くまでの代替。
+/* 指定書体 TA-kokoro_no2 / aomushi の導入までの代替。
    --font-oswald は既存の固定ページから参照されているため名前を維持する。 */
-:root {--font-noto-sans-jp: 'Noto Sans JP'; --font-geist-sans: 'Noto Sans JP'; --font-geist-mono: ui-monospace; --font-display: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; --font-oswald: 'Allerta Stencil', 'M PLUS Rounded 1c';}
+:root {--font-noto-sans-jp: 'Noto Sans JP'; --font-geist-sans: 'Noto Sans JP'; --font-geist-mono: ui-monospace; --font-display: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; --font-oswald: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;}
 
-/* Content stays available when scripting is disabled. */
-@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none}}
