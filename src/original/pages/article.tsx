@@ -49,7 +49,7 @@ const sections: readonly ArticleSection[] = [
     thumbnail: getPublicImageUrl('article.webp'),
     link: '/makishi_room',
     title: 'まきしの部屋',
-    accent: 'var(--blue-500)',
+    accent: 'var(--green-800)',
     emoji: '✍️',
     description: 'まきしによるコラム・エッセイ',
   },

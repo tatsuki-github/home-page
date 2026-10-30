@@ -134,7 +134,9 @@ npm run cms -- content_update /absolute/path/update-article.json
 
 ## 画面の継承
 
-- `src/styles/site.css`: 元のTailwind CSS v4とデザイン変数。
+- `src/styles/site.css`: Tailwind CSS v4とデザイン変数。ブランドカラーはベース `#f3efe4`、メイン `#5e6b3a`、アクセント `#e8772e`。既存の固定ページとの互換のため、オリーブを `--green-*`、オレンジを `--mustard-*` の変数名で持ちます。
+- `public/images/brand/`: 確定ロゴの書き出し（文字のみ・BOX・WITHLETE表記あり・ガレージ）とアイコン。
+- フォント: 指定書体（TA-kokoro_no2 / aomushi）のWeb用データは未導入です。`M PLUS Rounded 1c` と `Allerta Stencil` で代替し、`site.css` 末尾の `--font-display` / `--font-oswald` を差し替えると全体に反映されます。
 - `src/original/`: 移植元のReact部品。Next専用部分をリンク・画像・ルーターの小さな互換層へ置換。
 - `src/data/fixed-layouts.json`: 元の固定ページ配置と、編集可能な本文ブロックの対応。
 - `src/data/article-layouts.json`: 移行時の記事HTML。本文が移行時のPortable Textと同じ場合にだけ使用し、元の表・段組み・装飾を維持。編集後は現在のEmDash本文を描画。
