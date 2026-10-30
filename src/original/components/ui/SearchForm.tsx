@@ -77,7 +77,7 @@ export function SearchForm({ category, tags }: SearchFormProps) {
           <input
             type="submit"
             value="キーワード検索"
-            className="bg-[var(--green-600)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--green-700)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(105,173,137,0.3)] hover:shadow-[0_4px_12px_rgba(105,173,137,0.4)] hover:-translate-y-0.5 active:translate-y-0"
+            className="bg-[var(--green-600)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--green-700)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(94,107,58,0.3)] hover:shadow-[0_4px_12px_rgba(94,107,58,0.4)] hover:-translate-y-0.5 active:translate-y-0"
           />
         </div>
       </div>
@@ -115,7 +115,7 @@ export function SearchForm({ category, tags }: SearchFormProps) {
               <input
                 type="submit"
                 value="地域で絞り込む"
-                className="bg-[var(--mustard-500)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--mustard-600)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(180,146,30,0.3)] hover:shadow-[0_4px_12px_rgba(180,146,30,0.4)] hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[var(--mustard-500)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--mustard-600)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(232,119,46,0.3)] hover:shadow-[0_4px_12px_rgba(232,119,46,0.4)] hover:-translate-y-0.5 active:translate-y-0"
               />
             </div>
           </details>
@@ -153,7 +153,7 @@ export function SearchForm({ category, tags }: SearchFormProps) {
               <input
                 type="submit"
                 value="区分で絞り込む"
-                className="bg-[var(--mustard-500)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--mustard-600)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(180,146,30,0.3)] hover:shadow-[0_4px_12px_rgba(180,146,30,0.4)] hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[var(--mustard-500)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--mustard-600)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(232,119,46,0.3)] hover:shadow-[0_4px_12px_rgba(232,119,46,0.4)] hover:-translate-y-0.5 active:translate-y-0"
               />
             </div>
           </details>
@@ -191,7 +191,7 @@ export function SearchForm({ category, tags }: SearchFormProps) {
               <input
                 type="submit"
                 value="種目で絞り込む"
-                className="bg-[var(--mustard-500)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--mustard-600)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(180,146,30,0.3)] hover:shadow-[0_4px_12px_rgba(180,146,30,0.4)] hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[var(--mustard-500)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--mustard-600)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(232,119,46,0.3)] hover:shadow-[0_4px_12px_rgba(232,119,46,0.4)] hover:-translate-y-0.5 active:translate-y-0"
               />
             </div>
           </details>

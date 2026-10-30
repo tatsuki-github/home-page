@@ -4,48 +4,54 @@
 @source "../layouts";
 
 /* =============================================
-   FABPRO Design System — Refactoring UI 準拠
+   福岡ランナーズ基地 Design System
+   ガレージ風の外枠 × 丸文字 × ステンシルの秘密基地
+   ベース #f3efe4 / メイン #5e6b3a / アクセント #e8772e / インク #2a3120
    ============================================= */
 
 :root {
-  --background: #f8faf9;
-  --foreground: #423f36;
+  --background: #f3efe4;
+  --foreground: #3b3d2e;
+  --ink: #2a3120;
 
-  /* ─── Primary カラー (Green) ─── */
-  --green-50:  hsl(147, 30%, 96%);
-  --green-100: hsl(147, 30%, 90%);
-  --green-200: hsl(147, 28%, 80%);
-  --green-300: hsl(147, 26%, 70%);
-  --green-400: hsl(147, 24%, 60%);
-  --green-500: hsl(147, 26%, 55%);  /* #69ad89 — Base */
-  --green-600: hsl(147, 28%, 45%);
-  --green-700: hsl(147, 32%, 36%);
-  --green-800: hsl(147, 34%, 26%);
-  --green-900: hsl(147, 36%, 18%);
+  /* ─── ガレージのシャッター線 (ロゴ左右のオレンジの横線) ─── */
+  --ticks: repeating-linear-gradient(to bottom, var(--mustard-500) 0 3px, transparent 3px 14px);
 
-  /* ─── Accent カラー (Mustard) ─── */
-  --mustard-50:  hsl(44, 80%, 96%);
-  --mustard-100: hsl(44, 78%, 88%);
-  --mustard-200: hsl(44, 76%, 78%);
-  --mustard-300: hsl(44, 74%, 68%);
-  --mustard-400: hsl(44, 72%, 60%);
-  --mustard-500: hsl(44, 76%, 55%);  /* #e6bb34 — Base */
-  --mustard-600: hsl(44, 78%, 46%);
-  --mustard-700: hsl(44, 80%, 36%);
-  --mustard-800: hsl(44, 82%, 26%);
-  --mustard-900: hsl(44, 84%, 18%);
+  /* ─── Primary カラー (Olive) — 既存クラスとの互換のため変数名は green のまま ─── */
+  --green-50: #eef0e0;
+  --green-100: #e4e7cf;
+  --green-200: #d2d8b5;
+  --green-300: #b5bf8e;
+  --green-400: #94a268;
+  --green-500: #6a7843;
+  --green-600: #5e6b3a;
+  --green-700: #4b562e;
+  --green-800: #3a4324;
+  --green-900: #2a3120;
+
+  /* ─── Accent カラー (Orange) — 変数名は mustard のまま ─── */
+  --mustard-50: #fdf0e6;
+  --mustard-100: #fadfcb;
+  --mustard-200: #f5bf9a;
+  --mustard-300: #f0a06a;
+  --mustard-400: #ec8a47;
+  --mustard-500: #e8772e;
+  --mustard-600: #cf6220;
+  --mustard-700: #a94d16;
+  --mustard-800: #7f3a10;
+  --mustard-900: #56270b;
 
   /* ─── Neutrals ─── */
-  --neutral-50:  hsl(50, 8%, 97%);   /* #f8faf9 — 背景 */
-  --neutral-100: hsl(50, 6%, 92%);
-  --neutral-200: hsl(48, 5%, 84%);
-  --neutral-300: hsl(46, 4%, 72%);   /* ボーダー */
-  --neutral-400: hsl(44, 2%, 62%);   /* #a09fa0 — サブテキスト */
-  --neutral-500: hsl(42, 3%, 50%);
-  --neutral-600: hsl(42, 5%, 38%);
-  --neutral-700: hsl(44, 8%, 28%);   /* #423f36 — テキスト */
-  --neutral-800: hsl(44, 12%, 20%);
-  --neutral-900: hsl(44, 15%, 15%);  /* #2a2720 — 最暗テキスト */
+  --neutral-50: #fbf9f2;
+  --neutral-100: #f3efe4;
+  --neutral-200: #e4dfd0;
+  --neutral-300: #cdc7b5;
+  --neutral-400: #6f6d5d;
+  --neutral-500: #615f50;
+  --neutral-600: #4d4c3f;
+  --neutral-700: #3b3d2e;
+  --neutral-800: #2f3425;
+  --neutral-900: #2a3120;
 
   /* ─── Supporting: Red (エラー/危険) ─── */
   --red-50:  hsl(0, 80%, 97%);
@@ -93,17 +99,12 @@
   --text-4xl:  clamp(1.75rem, 1.4rem + 0.9vw, 2.25rem);       /* 28→36px */
   --text-5xl:  clamp(2rem, 1.5rem + 1.3vw, 3rem);             /* 32→48px */
 
-  /* ─── シャドウ 5 段階エレベーション (二重シャドウ) ─── */
-  --shadow-sm:  0 1px 2px hsla(0, 0%, 0%, 0.06),
-                0 1px 3px hsla(0, 0%, 0%, 0.1);
-  --shadow-md:  0 2px 4px hsla(0, 0%, 0%, 0.06),
-                0 4px 6px hsla(0, 0%, 0%, 0.1);
-  --shadow-lg:  0 4px 6px hsla(0, 0%, 0%, 0.07),
-                0 5px 15px hsla(0, 0%, 0%, 0.1);
-  --shadow-xl:  0 10px 15px hsla(0, 0%, 0%, 0.08),
-                0 15px 35px hsla(0, 0%, 0%, 0.15);
-  --shadow-2xl: 0 10px 10px hsla(0, 0%, 0%, 0.04),
-                0 20px 25px hsla(0, 0%, 0%, 0.15);
+  /* ─── シャドウ — ロゴに合わせたぼかしなしのオフセット ─── */
+  --shadow-sm:  0 0 0 1px hsla(80, 21%, 16%, 0.12);
+  --shadow-md:  3px 3px 0 hsla(80, 21%, 16%, 0.14);
+  --shadow-lg:  4px 4px 0 hsla(80, 21%, 16%, 0.18);
+  --shadow-xl:  6px 6px 0 hsla(80, 21%, 16%, 0.2);
+  --shadow-2xl: 8px 8px 0 hsla(80, 21%, 16%, 0.22);
 
   /* ─── レガシー互換エイリアス ─── */
   --font-size-h1: var(--text-5xl);
@@ -118,9 +119,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-noto-sans-jp), var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-oswald);
+  --font-heading: var(--font-display);
 
-  /* FABPROカラーパレット — テーマ変数 */
+  /* ガレージらしい直線的な角 */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+
+  /* ブランドカラー — テーマ変数 */
   --color-green: var(--green-500);
   --color-green-light: var(--green-100);
   --color-green-dark: var(--green-700);
@@ -131,7 +137,7 @@
   --color-mustard: var(--mustard-500);
   --color-mustard-light: var(--mustard-100);
   --color-mustard-dark: var(--mustard-700);
-  --color-white: var(--neutral-50);
+  --color-white: var(--neutral-50);  /* カードの紙色。ページ地はベース色 */
 }
 
 /* ─── Skip-to-content (Postel's Law / WCAG 2.4.1) ─── */
@@ -143,7 +149,7 @@
   z-index: 100;
   padding: 0.75rem 1.5rem;
   background-color: var(--green-600);
-  color: #fff;
+  color: var(--neutral-50);
   font-weight: 600;
   font-size: var(--text-sm);
   border-radius: 0 0 8px 8px;
@@ -166,34 +172,42 @@
   }
 
   body {
-    background-color: var(--neutral-50);
+    background-color: var(--neutral-100);
     color: var(--neutral-700);
     font-family: var(--font-noto-sans-jp), "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
     font-size: var(--text-base);
     line-height: 1.8;
     letter-spacing: 0.04em;
     font-feature-settings: "palt" 1;
+    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h2 {
     text-align: center;
+    font-family: var(--font-display);
     font-size: var(--text-3xl);
     margin: 0 auto var(--space-6) auto;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
     color: var(--neutral-900);
-    font-weight: 700;
+    font-weight: 800;
+  }
+
+  h1, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
   }
 
   h3 {
+    font-family: var(--font-display);
     font-size: var(--text-xl);
-    line-height: 1.35;
-    letter-spacing: 0;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
     margin-bottom: var(--space-4);
     color: var(--neutral-900);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   p {
@@ -222,18 +236,19 @@
   select:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid var(--green-400);
+    outline: 2px solid var(--mustard-500);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 }
 
 /* ─── Component styles ─── */
 @layer components {
+  /* ステンシル見出し — 下線はシャッターの横線に見立てる */
   .section-heading {
     font-family: var(--font-oswald), "Arial", sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 400;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     text-align: center;
     color: var(--neutral-900);
@@ -244,22 +259,58 @@
   .section-heading::after {
     content: '';
     display: block;
-    width: 40px;
-    height: 3px;
-    background-color: var(--green-500);
-    margin: var(--space-2) auto 0;
-    border-radius: 2px;
-    transition: width 0.3s ease;
-  }
-
-  .section-heading:hover::after {
-    width: 64px;
+    width: 72px;
+    height: 10px;
+    background: repeating-linear-gradient(to bottom, var(--mustard-500) 0 2px, transparent 2px 4px);
+    margin: var(--space-3) auto 0;
   }
 
   .arial {
     font-family: var(--font-oswald), "Arial", sans-serif;
     font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
+  }
+
+  /* 小さな英字ラベル */
+  .stencil-label {
+    font-family: var(--font-oswald), "Arial", sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* ガレージ枠 — 屋根 / 外壁 / 両脇のシャッター線 */
+  .garage {
+    position: relative;
+    padding-top: 22px;
+  }
+  .garage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: var(--green-600);
+    border: 2px solid var(--ink);
+  }
+  .garage__body {
+    margin: 0 clamp(8px, 2vw, 22px);
+    padding: clamp(6px, 1vw, 10px);
+    padding-bottom: 0;
+    background: var(--neutral-200);
+    border: 2px solid var(--ink);
+    border-top: 0;
+  }
+  .garage__opening {
+    display: grid;
+    grid-template-columns: clamp(14px, 4vw, 48px) minmax(0, 1fr) clamp(14px, 4vw, 48px);
+    background: var(--neutral-50);
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+  }
+  .garage__ticks {
+    background: var(--ticks);
+    background-position: 0 10px;
   }
 }
 
@@ -316,12 +367,12 @@
   }
 }
 
-/* ─── Footer リンク (白背景対応 ダーク色) ─── */
+/* ─── Footer リンク (インク地) ─── */
 footer a {
-  color: var(--neutral-700);
+  color: var(--neutral-100);
 }
 footer a:hover {
-  color: var(--green-700);
+  color: var(--mustard-300);
 }
 
 /* ─── 記事内容内の段落 ─── */
@@ -331,14 +382,14 @@ footer a:hover {
 }
 
 .main__article--contents a {
-  color: var(--green-600);
+  color: var(--mustard-700);
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.2s ease;
 }
 
 .main__article--contents a:hover {
-  color: var(--green-800);
+  color: var(--mustard-800);
 }
 
 .main__article--contents ul,
@@ -375,11 +426,10 @@ footer a:hover {
 
 /* ─── 記事内容: blockquote (アクセントボーダー) ─── */
 .main__article--contents blockquote {
-  border-left: 4px solid var(--green-300);
+  border-left: 4px solid var(--mustard-500);
   padding-left: var(--space-4);
   margin: var(--space-6) 0;
   color: var(--neutral-500);
-  font-style: italic;
 }
 
 .main__article--contents hr {
@@ -388,15 +438,17 @@ footer a:hover {
   margin: var(--space-8) 0;
 }
 
-/* ─── Mustard 背景のテキスト保証 ─── */
-[class*="bg-[var(--color-mustard)]"],
-[class*="bg-[#e6bb34]"] {
-  color: var(--neutral-50) !important;
+/* ─── オレンジ背景のテキスト保証 — 白文字はコントラスト不足のためインクで統一 ─── */
+[class*="bg-[var(--mustard-500)]"],
+[class*="bg-[var(--mustard-600)]"],
+[class*="bg-[var(--color-mustard)]"] {
+  color: var(--ink) !important;
 }
 
-[class*="bg-[var(--color-mustard)]"] *,
-[class*="bg-[#e6bb34]"] * {
-  color: var(--neutral-50) !important;
+[class*="bg-[var(--mustard-500)]"] *,
+[class*="bg-[var(--mustard-600)]"] *,
+[class*="bg-[var(--color-mustard)]"] * {
+  color: var(--ink) !important;
 }
 
 .force-white {
@@ -522,7 +574,7 @@ footer a:hover {
   color: white !important;
 }
 
-/* ─── Swiper テーマカラー上書き (デフォルト青 → FABPRO グリーン) ─── */
+/* ─── Swiper テーマカラー上書き (デフォルト青 → ブランドカラー) ─── */
 /* Swiper CSS はコンポーネント import 経由で globals.css 後に読み込まれるため
    !important で強制上書きが必要 */
 
@@ -534,7 +586,7 @@ footer a:hover {
   height: 10px !important;
 }
 .swiper-pagination-bullet-active {
-  background: var(--green-500) !important;
+  background: var(--mustard-500) !important;
   opacity: 1 !important;
 }
 
@@ -574,12 +626,12 @@ footer a:hover {
 @media (prefers-color-scheme: dark) {
   :root, html {
     color-scheme: light;
-    --background: #f8faf9;
-    --foreground: #423f36;
+    --background: #f3efe4;
+    --foreground: #3b3d2e;
   }
 
   body {
-    background-color: var(--neutral-50) !important;
+    background-color: var(--neutral-100) !important;
     color: var(--neutral-700) !important;
   }
 
@@ -930,7 +982,9 @@ summary::-webkit-details-marker {
 }
 
 
-:root {--font-noto-sans-jp: 'Noto Sans JP'; --font-geist-sans: 'Geist'; --font-geist-mono: 'Geist Mono'; --font-oswald: 'Oswald';}
+/* 配布フォント (TA-kokoro_no2 / aomushi) のWeb用データが届くまでの代替。
+   --font-oswald は既存の固定ページから参照されているため名前を維持する。 */
+:root {--font-noto-sans-jp: 'Noto Sans JP'; --font-geist-sans: 'Noto Sans JP'; --font-geist-mono: ui-monospace; --font-display: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; --font-oswald: 'Allerta Stencil', 'M PLUS Rounded 1c';}
 
 /* Content stays available when scripting is disabled. */
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none}}

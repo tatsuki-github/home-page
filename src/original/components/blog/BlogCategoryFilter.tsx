@@ -77,7 +77,7 @@ export function BlogCategoryFilter({ tags, activeTag, keyword, baseUrl = '/blog'
         </label>
         <button
           type="submit"
-          className="bg-[var(--green-600)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--green-700)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(105,173,137,0.3)] hover:shadow-[0_4px_12px_rgba(105,173,137,0.4)] hover:-translate-y-0.5 active:translate-y-0"
+          className="bg-[var(--green-600)] text-white text-sm md:text-base border-none px-6 py-3 rounded-lg cursor-pointer hover:bg-[var(--green-700)] transition-all duration-200 font-semibold min-h-[44px] w-full md:w-auto shadow-[0_2px_8px_rgba(94,107,58,0.3)] hover:shadow-[0_4px_12px_rgba(94,107,58,0.4)] hover:-translate-y-0.5 active:translate-y-0"
         >
           キーワード検索
         </button>

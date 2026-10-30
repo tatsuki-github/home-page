@@ -68,7 +68,7 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
     >
       <Link
         href={item.href}
-        className={`text-[var(--neutral-700)] text-base lg:text-lg font-bold hover:text-[var(--green-700)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-[var(--green-50)] relative ${active ? 'bg-[var(--green-50)] text-[var(--green-700)]' : ''}`}
+        className={`site-nav-link text-[var(--neutral-900)] text-sm lg:text-base font-bold hover:text-[var(--mustard-700)] transition-colors py-2 px-2 lg:px-3 min-h-[44px] flex items-center relative whitespace-nowrap ${active ? 'text-[var(--mustard-700)]' : ''}`}
         aria-current={active ? 'page' : undefined}
         onFocus={() => {
           clearCloseTimer();
@@ -82,12 +82,12 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
         </svg>
         {/* アクティブインジケーター — 下部アクセントバー */}
         {active && (
-          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[var(--green-600)] rounded-full" />
+          <span className="absolute bottom-0 left-2 right-2 lg:left-3 lg:right-3 h-[3px] bg-[var(--mustard-500)]" />
         )}
       </Link>
       {open && (
         <ul
-          className="absolute top-full left-0 mt-1 min-w-[200px] bg-white/95 backdrop-blur-md rounded-xl overflow-hidden z-50 border border-[var(--neutral-200)]"
+          className="absolute top-full left-0 mt-1 min-w-[200px] bg-[var(--neutral-50)] overflow-hidden z-50 border-2 border-[var(--ink)]"
           style={{ boxShadow: 'var(--shadow-lg)' }}
           onMouseEnter={() => clearCloseTimer()}
           onMouseLeave={() => scheduleClose()}
@@ -123,12 +123,12 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
     <li>
       <Link
         href={item.href}
-        className={`text-[var(--neutral-700)] text-base lg:text-lg font-bold hover:text-[var(--green-700)] transition-colors py-2 px-3 min-h-[44px] flex items-center rounded-lg hover:bg-[var(--green-50)] relative ${active ? 'bg-[var(--green-50)] text-[var(--green-700)]' : ''}`}
+        className={`site-nav-link text-[var(--neutral-900)] text-sm lg:text-base font-bold hover:text-[var(--mustard-700)] transition-colors py-2 px-2 lg:px-3 min-h-[44px] flex items-center relative whitespace-nowrap ${active ? 'text-[var(--mustard-700)]' : ''}`}
         aria-current={active ? 'page' : undefined}
       >
         {item.label}
         {active && (
-          <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[var(--green-600)] rounded-full" />
+          <span className="absolute bottom-0 left-2 right-2 lg:left-3 lg:right-3 h-[3px] bg-[var(--mustard-500)]" />
         )}
       </Link>
     </li>
@@ -224,20 +224,19 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md z-30 flex justify-between items-center h-16 md:h-20 px-4 md:px-6 lg:px-8 border-b border-[var(--neutral-200)] ${
+        className={`fixed top-0 left-0 w-full bg-[var(--neutral-50)] z-30 flex justify-between items-center gap-4 h-16 md:h-20 px-4 md:px-6 lg:px-8 border-t-[6px] border-b-2 border-t-[var(--green-600)] border-b-[var(--ink)] ${
           isOpen ? 'open' : ''
         }`}
         id="header"
-        style={{ boxShadow: 'var(--shadow-sm)' }}
       >
         {/* ロゴ */}
-        <div className="w-[170px] md:w-[320px] h-auto">
+        <div className="w-[190px] md:w-[210px] lg:w-[270px] shrink-0 h-auto">
           <Link href="/" className="block">
             <Image
-              src="/images/logo.webp"
-              alt="福岡ランナーズ基地 ロゴ"
-              width={640}
-              height={133}
+              src="/images/brand/logo-text.webp"
+              alt="福岡ランナーズ基地 FUKUOKA RUNNERS BASE"
+              width={1185}
+              height={187}
               className="w-full h-auto"
               priority
             />
@@ -246,7 +245,7 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
 
         {/* デスクトップメニュー */}
         <nav className="hidden md:block z-20">
-          <ul className="flex gap-4 lg:gap-6">
+          <ul className="flex gap-0 lg:gap-2">
             {items.map((item) => (
               <DesktopNavItem key={item.href} item={item} pathname={pathname} />
             ))}
@@ -282,7 +281,7 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
             {/* メニュー */}
             <nav
               ref={mobileMenuRef}
-              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-white z-[40] transition-all duration-500 border-l border-[var(--neutral-200)]"
+              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--neutral-50)] z-[40] transition-all duration-500 border-l-2 border-[var(--ink)]"
               style={{ boxShadow: 'var(--shadow-xl)' }}
             >
               {/* 閉じるボタン */}

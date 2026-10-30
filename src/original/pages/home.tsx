@@ -17,58 +17,91 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
 
   return (
     <main id="main">
-      {/* ─── HERO セクション ─── */}
-      <section className="relative bg-white overflow-hidden border-b border-[var(--neutral-200)]">
-        <div
-          className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8"
-          style={{ paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-12)' }}
-        >
-          {/* キャッチコピー */}
-          <div className="text-center animate-fade-in-up" style={{ marginBottom: 'var(--space-6)' }}>
-            <h1
-              className="font-bold"
-              style={{
-                fontSize: 'var(--text-4xl)',
-                lineHeight: 1.25,
-                color: 'var(--neutral-900)',
-                letterSpacing: '-0.01em',
-              }}
-            >
-              走りたい気持ちを、<span style={{ color: 'var(--green-600)' }}>迷わず行動へ。</span>
-            </h1>
+      {/* ─── HERO — 基地の看板 ─── */}
+      <section className="px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-12)' }}>
+        <div className="max-w-5xl mx-auto text-center">
+          <Image
+            src="/images/brand/logo-garage.webp"
+            alt="福岡ランナーズ基地 FUKUOKA RUNNERS BASE"
+            width={2048}
+            height={467}
+            className="w-full h-auto animate-fade-in"
+            priority
+          />
+          <h1
+            className="animate-fade-in-up animate-delay-1"
+            style={{
+              fontSize: 'clamp(1.625rem, 1.1rem + 2.4vw, 3rem)',
+              lineHeight: 1.35,
+              color: 'var(--neutral-900)',
+              marginTop: 'var(--space-8)',
+              marginBottom: 'var(--space-4)',
+            }}
+          >
+            走りたい気持ちを、<br className="sm:hidden" />
+            <span style={{ color: 'var(--mustard-700)' }}>迷わず行動へ。</span>
+          </h1>
+          <p className="animate-fade-in-up animate-delay-2 max-w-2xl mx-auto text-[var(--neutral-600)] [text-wrap:pretty]">
+            福岡のランナーが集まる、街の秘密基地。<br className="hidden md:block" />走る場所も、大会も、仲間も、ここから見つかります。
+          </p>
+          <div className="animate-fade-in-up animate-delay-3 flex flex-wrap justify-center gap-3 md:gap-4" style={{ marginTop: 'var(--space-6)' }}>
+            <ButtonLink href="/runspot" variant="accent" size="lg">走る場所を探す →</ButtonLink>
+            <ButtonLink href="/race" variant="primary" size="lg">大会を見つける</ButtonLink>
           </div>
+        </div>
+      </section>
 
-          {/* 動画 — フル幅で大きく */}
-          <div className="w-full animate-fade-in animate-delay-1">
-            {latestVideoId ? (
-              <div
-                className="relative w-full rounded-2xl overflow-hidden"
-                style={{ paddingBottom: '56.25%', boxShadow: 'var(--shadow-xl)' }}
-              >
-                <iframe
-                  className="absolute inset-0 w-full h-full"
-                  src={`https://www.youtube.com/embed/${latestVideoId}?rel=0&modestbranding=1`}
-                  title="最新動画"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+      {/* ─── ステンシル帯 ─── */}
+      <div className="bg-[var(--ink)] border-y-[6px] border-[var(--green-600)] overflow-hidden" aria-hidden="true">
+        <Image
+          src="/images/brand/logo-box.webp"
+          alt=""
+          width={1223}
+          height={153}
+          className="block w-full max-w-[640px] h-auto mx-auto"
+        />
+      </div>
+
+      {/* ─── 最新動画 — ガレージの中で上映 ─── */}
+      <section className="px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-16)' }}>
+        <div className="max-w-5xl mx-auto">
+          <ScrollReveal>
+            <h2 className="section-heading arial" style={{ marginBottom: 'var(--space-8)' }}>
+              MOVIE
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={1}>
+            <div className="garage">
+              <div className="garage__body">
+                <div className="garage__opening">
+                  <span className="garage__ticks" aria-hidden="true" />
+                  {latestVideoId ? (
+                    <div className="relative w-full border-x-2 border-[var(--ink)]" style={{ paddingBottom: '56.25%' }}>
+                      <iframe
+                        className="absolute inset-0 w-full h-full"
+                        src={`https://www.youtube.com/embed/${latestVideoId}?rel=0&modestbranding=1`}
+                        title="最新動画"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative w-full flex items-center justify-center bg-[var(--neutral-100)] border-x-2 border-[var(--ink)]" style={{ aspectRatio: '16/9' }}>
+                      <a
+                        href="https://www.youtube.com/@fabprotv5303"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--mustard-700)] font-semibold hover:underline"
+                      >
+                        YouTubeチャンネルを見る →
+                      </a>
+                    </div>
+                  )}
+                  <span className="garage__ticks" aria-hidden="true" />
+                </div>
               </div>
-            ) : (
-              <div
-                className="relative w-full rounded-2xl flex items-center justify-center bg-[var(--neutral-100)]"
-                style={{ aspectRatio: '16/9', boxShadow: 'var(--shadow-xl)' }}
-              >
-                <a
-                  href="https://www.youtube.com/@fabprotv5303"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--green-600)] font-semibold hover:underline"
-                >
-                  YouTubeチャンネルを見る →
-                </a>
-              </div>
-            )}
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -97,7 +130,7 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
       </section>
 
       {/* ─── CONTENTS セクション ─── */}
-      <section className="bg-white px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)' }}>
+      <section className="px-4 md:px-6 lg:px-8" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)' }}>
         <div className="max-w-7xl mx-auto">
           <ScrollReveal>
             <div className="text-center" style={{ marginBottom: 'var(--space-8)' }}>
@@ -106,7 +139,7 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
               </h2>
               {/* Secondary: コンテキスト補足テキスト */}
               <p className="text-[var(--neutral-500)]" style={{ fontSize: 'var(--text-sm)' }}>
-                何から始めればいいか、迷わず見つかる
+                基地の案内図。何から始めればいいか、迷わず見つかる
               </p>
             </div>
           </ScrollReveal>
@@ -118,6 +151,7 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
                 image="/source-images/practice_place.webp"
                 alt="福岡のランスポット情報"
                 label="ランスポット情報"
+                en="RUN SPOT"
               />
             </ScrollReveal>
             <ScrollReveal delay={0} className="lg:col-span-3">
@@ -126,12 +160,14 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
                 image="/source-images/article.webp"
                 alt="ランニング・陸上競技ブログ記事"
                 label="ブログ"
+                en="BLOG"
               />
             </ScrollReveal>
             <ScrollReveal delay={1} className="lg:col-span-2">
               <CategoryCard
                 href="/race"
-                image="/source-images/fab_logo.webp"
+                tone="orange"
+                en="RACE"
                 alt="福岡の陸上大会情報"
                 label="大会情報"
               />
@@ -139,7 +175,8 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
             <ScrollReveal delay={1} className="lg:col-span-2">
               <CategoryCard
                 href="/links"
-                image="/source-images/fab_logo.webp"
+                tone="ink"
+                en="LINKS"
                 alt="ランニング関連リンク集"
                 label="リンク集"
               />
@@ -147,7 +184,8 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
             <ScrollReveal delay={2} className="lg:col-span-2">
               <CategoryCard
                 href="/withlete"
-                image="/source-images/fab_logo.webp"
+                tone="olive"
+                en="WITHLETE"
                 alt="Withlete ランニングアプリ"
                 label="Withlete"
               />
@@ -168,28 +206,24 @@ export default function Home({allPosts,latestVideoId}:{allPosts:import('@origina
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={1}>
-            <div className="flex mx-auto md:flex-row flex-col items-center" style={{ gap: 'var(--space-8)' }}>
-              <div className="w-full md:w-1/2">
-                <Image
-                  src="/source-images/fab_logo.webp"
-                  alt="FABPRO ロゴ"
-                  width={400}
-                  height={400}
-                  className="w-full h-auto rounded-lg"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="w-full md:w-1/2 flex flex-col justify-center">
-                <p
-                  className="leading-relaxed text-[var(--neutral-600)] prose-width"
-                  style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-6)' }}
-                >
-                  走りたい気持ちはあるけど、やり方も続け方もわからない。そんなランナーが迷わず走れて、無理なく楽しく続けられる状態をつくるサイトです。
-                </p>
-                <ButtonLink href="/about_fabpro" variant="accent" size="lg" className="w-fit">
-                  もっと見る →
-                </ButtonLink>
-              </div>
+            <div className="max-w-3xl mx-auto text-center">
+              <Image
+                src="/images/brand/logo-text.webp"
+                alt="福岡ランナーズ基地 FUKUOKA RUNNERS BASE"
+                width={1185}
+                height={187}
+                className="w-full max-w-md h-auto mx-auto"
+                style={{ marginBottom: 'var(--space-6)' }}
+              />
+              <p
+                className="leading-relaxed text-[var(--neutral-700)]"
+                style={{ fontSize: 'var(--text-lg)', marginBottom: 'var(--space-6)' }}
+              >
+                走りたい気持ちはあるけど、やり方も続け方もわからない。そんなランナーが迷わず走れて、無理なく楽しく続けられる状態をつくるサイトです。
+              </p>
+              <ButtonLink href="/about_fabpro" variant="accent" size="lg" className="w-fit">
+                もっと見る →
+              </ButtonLink>
             </div>
           </ScrollReveal>
         </div>
