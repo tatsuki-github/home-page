@@ -87,7 +87,7 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
       </Link>
       {open && (
         <ul
-          className="absolute top-full left-0 mt-1 min-w-[200px] bg-[var(--neutral-50)] overflow-hidden z-50 border-2 border-[var(--ink)]"
+          className="absolute top-full left-0 mt-1 min-w-[200px] bg-[var(--neutral-50)] overflow-hidden z-50 border border-[var(--neutral-300)]"
           style={{ boxShadow: 'var(--shadow-lg)' }}
           onMouseEnter={() => clearCloseTimer()}
           onMouseLeave={() => scheduleClose()}
@@ -224,7 +224,7 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-[var(--neutral-50)] z-30 flex justify-between items-center gap-4 h-16 md:h-20 px-4 md:px-6 lg:px-8 border-t-[6px] border-b-2 border-t-[var(--green-600)] border-b-[var(--ink)] ${
+        className={`fixed top-0 left-0 w-full bg-[var(--neutral-50)] z-30 flex justify-between items-center gap-4 h-16 md:h-20 px-4 md:px-6 lg:px-8 border-b border-[var(--neutral-300)] ${
           isOpen ? 'open' : ''
         }`}
         id="header"
@@ -281,8 +281,7 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
             {/* メニュー */}
             <nav
               ref={mobileMenuRef}
-              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--neutral-50)] z-[40] transition-all duration-500 border-l-2 border-[var(--ink)]"
-              style={{ boxShadow: 'var(--shadow-xl)' }}
+              className="md:hidden fixed top-0 right-0 w-[70vw] sm:w-[50vw] max-w-[300px] h-screen bg-[var(--neutral-50)] z-[40] transition-all duration-500 border-l border-[var(--neutral-300)]"
             >
               {/* 閉じるボタン */}
               <button
