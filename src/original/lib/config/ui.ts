@@ -12,7 +12,7 @@ export const ANIMATION_DURATION = {
   slow: 500,
 } as const;
 
-// FABPROカラーパレット（CSS変数参照）
+// ブランドカラー（CSS変数参照）
 export const COLORS = {
   green: 'var(--green-500)',
   greenLight: 'var(--green-100)',
@@ -50,7 +50,7 @@ export const COMMON_STYLES = {
   // ホバー時のシャドウ上昇
   cardHoverShadow: 'hover:shadow-[var(--shadow-lg)]',
   // ボタンの影
-  buttonShadow: 'shadow-[0_2px_8px_rgba(105,173,137,0.3)]',
-  buttonShadowHover: 'hover:shadow-[0_4px_12px_rgba(105,173,137,0.4)]',
+  buttonShadow: 'shadow-[0_2px_8px_rgba(94,107,58,0.3)]',
+  buttonShadowHover: 'hover:shadow-[0_4px_12px_rgba(94,107,58,0.4)]',
 } as const;
 

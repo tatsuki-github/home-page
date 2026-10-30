@@ -1,6 +1,5 @@
 import Link from '@original/compat/Link';
 import Image from '@original/compat/Image';
-import { getPublicImageUrl } from '@original/lib/assets';
 
 const SOCIAL_LINKS = [
   { href: 'https://x.com/FABproject', label: 'X (formerly Twitter)', icon: <span className="text-2xl md:text-3xl font-bold" aria-hidden="true">X</span> },
@@ -21,20 +20,20 @@ const EXPLORE_LINKS = [
 export function Footer({items=EXPLORE_LINKS}:{items?:readonly {href:string;label:string}[]}) {
   return (
     <footer
-      className="bg-white relative overflow-hidden border-t border-[var(--neutral-200)]"
+      className="bg-[var(--ink)] relative overflow-hidden border-t-[10px] border-[var(--green-600)]"
       style={{ marginTop: 'var(--space-16)', paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-8)' }}
     >
       {/* Peak-End Rule: ポジティブな終了体験 — 探索の招待 */}
-      <div className="relative max-w-md mx-auto text-center px-4 md:px-6" style={{ marginBottom: 'var(--space-8)' }}>
+      <div className="relative max-w-3xl mx-auto text-center px-4 md:px-6" style={{ marginBottom: 'var(--space-8)' }}>
         <Image
-          src={getPublicImageUrl('fab_logo.webp')}
-          alt="FABPRO"
-          width={240}
-          height={240}
-          className="w-48 h-auto mx-auto opacity-90"
-          style={{ marginBottom: 'var(--space-4)' }}
+          src="/images/brand/logo-withlete-cream.webp"
+          alt="福岡ランナーズ基地 FUKUOKA RUNNERS BASE produced by WITHLETE"
+          width={1217}
+          height={80}
+          className="w-full max-w-[640px] h-auto mx-auto"
+          style={{ marginBottom: 'var(--space-6)' }}
         />
-        <p className="font-medium" style={{ color: 'var(--neutral-600)', fontSize: 'var(--text-base)', marginBottom: 'var(--space-4)' }}>
+        <p className="font-medium text-[var(--neutral-200)]" style={{ fontSize: 'var(--text-base)', marginBottom: 'var(--space-6)' }}>
           走りたい気持ちを、迷わず行動へ。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
@@ -42,8 +41,8 @@ export function Footer({items=EXPLORE_LINKS}:{items?:readonly {href:string;label
             <Link
               key={link.href}
               href={link.href}
-              className="font-semibold rounded-full border border-[var(--neutral-300)] hover:bg-[var(--green-50)] hover:border-[var(--green-300)] transition-all duration-200 min-h-[44px] flex items-center hover:text-[var(--green-700)]"
-              style={{ fontSize: 'var(--text-sm)', padding: 'var(--space-2) var(--space-4)', color: 'var(--neutral-700)' }}
+              className="font-semibold border border-[var(--neutral-400)] hover:border-[var(--mustard-400)] transition-all duration-200 min-h-[44px] flex items-center"
+              style={{ fontSize: 'var(--text-sm)', padding: 'var(--space-2) var(--space-4)' }}
             >
               {link.label}
             </Link>
@@ -62,8 +61,7 @@ export function Footer({items=EXPLORE_LINKS}:{items?:readonly {href:string;label
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--neutral-300)] transition-all duration-200 hover:bg-[var(--green-50)] hover:border-[var(--green-300)] hover:-translate-y-0.5"
-                  style={{ color: 'var(--neutral-600)' }}
+                  className="inline-flex items-center justify-center w-11 h-11 border border-[var(--neutral-400)] transition-all duration-200 hover:border-[var(--mustard-400)] hover:-translate-y-0.5"
                 >
                   {social.icon}
                 </Link>
@@ -73,8 +71,8 @@ export function Footer({items=EXPLORE_LINKS}:{items?:readonly {href:string;label
         </nav>
       </div>
 
-      <div className="relative border-t border-[var(--neutral-200)] text-center" style={{ paddingTop: 'var(--space-6)' }}>
-        <small style={{ color: 'var(--neutral-400)', fontSize: 'var(--text-xs)' }} className="tracking-wide">&copy; 福岡ランナーズ基地</small>
+      <div className="relative border-t border-[var(--neutral-600)] text-center" style={{ paddingTop: 'var(--space-6)' }}>
+        <small className="stencil-label text-[var(--neutral-300)]" style={{ fontSize: 'var(--text-xs)' }}>&copy; FUKUOKA RUNNERS BASE</small>
       </div>
     </footer>
   );
