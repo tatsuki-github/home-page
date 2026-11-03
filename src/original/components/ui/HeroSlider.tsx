@@ -74,6 +74,7 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
     playsinline: '1',
     enablejsapi: '1',
     mute: '1',
+    cc_load_policy: '0',
     autoplay: reduceMotion ? '0' : '1',
   });
   if (count < 2) params.set('loop', '1');
