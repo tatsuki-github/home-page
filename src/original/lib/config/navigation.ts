@@ -47,7 +47,6 @@ const HEADER_NAV_ITEMS: readonly NavItem[] = [
 const FOOTER_NAV_ITEMS: readonly NavLeafItem[] = [
   { kind: 'leaf', href: '/runspot', label: 'ランスポット情報' },
   { kind: 'leaf', href: '/article', label: 'ブログ' },
-  { kind: 'leaf', href: '/race', label: '大会情報' },
   { kind: 'leaf', href: '/links', label: 'リンク集' },
   { kind: 'leaf', href: '/withlete', label: 'Withlete' },
   { kind: 'leaf', href: '/contact', label: 'お問い合わせ' },

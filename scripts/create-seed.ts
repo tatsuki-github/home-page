@@ -5,7 +5,7 @@ const posts: LegacyPost[] = JSON.parse(await readFile('data/migration/posts.json
 const tags = [...new Set(posts.flatMap(p => p.tags || []))].sort();
 const baseFields = [ { slug: 'title', label: 'タイトル', type: 'string', required: true, searchable: true }, { slug: 'excerpt', label: '概要', type: 'text', searchable: true }, { slug: 'content', label: '本文', type: 'portableText', searchable: true } ];
 const primary=HEADER_NAV_ITEMS.map(item=>({type:'custom',label:item.label,url:item.href,...(item.kind==='parent'?{children:item.children.map(child=>({type:'custom',label:child.label,url:child.href}))}:{})}));
-const footer=[['ランスポット','/runspot'],['ブログ','/blog'],['大会情報','/race'],['リンク集','/links'],['Withlete','/withlete'],['お問い合わせ','/contact']].map(([label,url])=>({type:'custom',label,url}));
+const footer=[['ランスポット','/runspot'],['ブログ','/blog'],['リンク集','/links'],['Withlete','/withlete'],['お問い合わせ','/contact']].map(([label,url])=>({type:'custom',label,url}));
 const seed = {
   $schema: 'https://emdashcms.com/seed.schema.json', version: '1',
   meta: { name: '福岡ランナーズ基地', description: '福岡から、走る楽しさを。', author: 'Withlete' },
