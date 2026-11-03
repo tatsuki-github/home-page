@@ -24,5 +24,5 @@ for(const [sortOrder,item] of HEADER_NAV_ITEMS.entries()){
 console.log('Source navigation restored in CMS.');
 
 const foot=await request('menus/footer');for(const item of foot.items||[])await request(`menus/footer/items/${item.id}`,{method:'DELETE'});
-for(const [sortOrder,item] of [{label:'ランスポット',href:'/runspot'},{label:'ブログ',href:'/blog'},{label:'大会情報',href:'/race'},{label:'リンク集',href:'/links'},{label:'Withlete',href:'/withlete'},{label:'お問い合わせ',href:'/contact'}].entries())await request('menus/footer/items',{method:'POST',body:JSON.stringify({type:'custom',label:item.label,customUrl:item.href,sortOrder})});
+for(const [sortOrder,item] of [{label:'ランスポット',href:'/runspot'},{label:'ブログ',href:'/blog'},{label:'リンク集',href:'/links'},{label:'Withlete',href:'/withlete'},{label:'お問い合わせ',href:'/contact'}].entries())await request('menus/footer/items',{method:'POST',body:JSON.stringify({type:'custom',label:item.label,customUrl:item.href,sortOrder})});
 console.log('Source footer restored in CMS.');

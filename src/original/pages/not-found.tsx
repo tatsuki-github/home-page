@@ -9,7 +9,6 @@ export const metadata = {
 const RECOVERY_LINKS = [
   { href: '/', label: 'ホーム' },
   { href: '/runspot', label: 'ランスポット' },
-  { href: '/race', label: '大会情報' },
   { href: '/blog', label: 'ブログ' },
 ] as const;
 

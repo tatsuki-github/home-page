@@ -316,17 +316,6 @@ export default function ArticlePage({allPosts}: {allPosts: import("@original/typ
                   🏞️ ランスポット
                 </Link>
                 <Link
-                  href="/race"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white font-semibold text-[var(--green-700)] hover:bg-[var(--green-100)] transition-colors"
-                  style={{
-                    fontSize: 'var(--text-sm)',
-                    padding: 'var(--space-2) var(--space-4)',
-                    boxShadow: 'var(--shadow-sm)',
-                  }}
-                >
-                  🏁 大会情報
-                </Link>
-                <Link
                   href="/stadium"
                   className="inline-flex items-center gap-1.5 rounded-full bg-white font-semibold text-[var(--green-700)] hover:bg-[var(--green-100)] transition-colors"
                   style={{

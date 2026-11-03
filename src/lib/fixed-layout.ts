@@ -12,6 +12,10 @@ export function renderFixedPage(slug:string,data?:PostData){
  const keyed=new Map(blocks.map(block=>[block._key,block]));
  // Stable keys retain the source layout when the copy changes in the EmDash editor.
  let html=layout.html;
+ // Blocks added in the editor have no layout_ key; keep them at the position the editor placed them.
+ const wrap=(run:Block[])=>`<div class="main__article--contents max-w-3xl mx-auto">${run.map(render).join('')}</div>`;
+ const before=new Map<string,Block[]>();let run:Block[]=[];
+ if(data)for(const block of blocks){if(block._key?.startsWith('layout_')){if(run.length)before.set(block._key,run);run=[]}else run.push(block)}
  for(const slot of layout.slots){const block=keyed.get(`layout_${slot.index}`);let replacement=slot.original;
   if(data){
    if(!block)replacement='';
@@ -20,9 +24,9 @@ export function renderFixedPage(slug:string,data?:PostData){
     replacement=slot.tag==='img'?rendered:match?`${slot.open}${match[2]}</${slot.tag}>`:rendered;
    }
   }
-  html=html.replace(`<!--CMS_SLOT_${slot.index}-->`,()=>replacement);
+  const added=before.get(`layout_${slot.index}`);
+  html=html.replace(`<!--CMS_SLOT_${slot.index}-->`,()=>(added?wrap(added):'')+replacement);
  }
- const added=blocks.filter(b=>!b._key?.startsWith('layout_'));
- if(data&&added.length)html=html.replace('</main>',`<div class="main__article--contents max-w-3xl mx-auto">${added.map(render).join('')}</div></main>`);
+ if(run.length)html=html.replace('</main>',()=>`${wrap(run)}</main>`);
  return html;
 }
