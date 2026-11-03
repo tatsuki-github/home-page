@@ -3,17 +3,20 @@
 import { useEffect, useRef, useState } from 'react';
 
 export type HeroSlide =
-  | { type: 'video'; src: string; poster?: string; alt: string }
+  | { type: 'youtube'; id: string; alt: string }
   | { type: 'image'; src: string; alt: string };
 
 const IMAGE_INTERVAL_MS = 5000;
+const YOUTUBE_ORIGIN = 'https://www.youtube.com';
 
-/** 1枚目に動画、以降は写真を表示するファーストビュー用スライダー。動画は再生終了で、写真は一定時間で次へ進む。 */
+const slideKey = (slide: HeroSlide) => (slide.type === 'youtube' ? slide.id : slide.src);
+
+/** 1枚目にYouTube動画、以降は写真を表示するファーストビュー用スライダー。動画は再生終了で、写真は一定時間で次へ進む。 */
 export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
   const [available, setAvailable] = useState(slides);
   const [index, setIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const count = available.length;
   const current = available[index];
 
@@ -23,11 +26,28 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
 
   const next = () => setIndex((i) => (i + 1) % count);
 
+  // 画像は一定時間で次へ
   useEffect(() => {
     if (!current || count < 2 || current.type !== 'image' || reduceMotion) return;
     const timer = window.setTimeout(next, IMAGE_INTERVAL_MS);
     return () => window.clearTimeout(timer);
   }, [index, count, current, reduceMotion]);
+
+  // YouTubeは再生終了(state 0)の通知で次へ
+  useEffect(() => {
+    if (!current || current.type !== 'youtube' || count < 2) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== YOUTUBE_ORIGIN || event.source !== frameRef.current?.contentWindow) return;
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (data?.event === 'onStateChange' && data.info === 0) next();
+      } catch {
+        /* YouTube以外の形式は無視 */
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [index, count, current]);
 
   if (!current) return null;
 
@@ -36,41 +56,45 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
     setIndex(0);
   };
 
+  const params = new URLSearchParams({
+    rel: '0',
+    modestbranding: '1',
+    playsinline: '1',
+    enablejsapi: '1',
+    mute: '1',
+    autoplay: reduceMotion ? '0' : '1',
+  });
+  if (count < 2 && current.type === 'youtube') {
+    params.set('loop', '1');
+    params.set('playlist', current.id);
+  }
+
   return (
     <div className="relative w-full overflow-hidden bg-[var(--ink)]" style={{ aspectRatio: '16/9', maxHeight: '70vh' }} role="region" aria-roledescription="carousel" aria-label="メインビジュアル">
-      {current.type === 'video' ? (
-        reduceMotion && current.poster ? (
-          <img src={current.poster} alt={current.alt} className="absolute inset-0 w-full h-full object-cover" />
-        ) : (
-          <video
-            key={current.src}
-            ref={videoRef}
-            className="absolute inset-0 w-full h-full object-cover"
-            src={current.src}
-            poster={current.poster}
-            aria-label={current.alt}
-            autoPlay
-            muted
-            playsInline
-            loop={count < 2}
-            preload="metadata"
-            onEnded={count > 1 ? next : undefined}
-            onError={dropCurrent}
-          />
-        )
+      {current.type === 'youtube' ? (
+        <iframe
+          key={current.id}
+          ref={frameRef}
+          className="absolute inset-0 w-full h-full"
+          src={`${YOUTUBE_ORIGIN}/embed/${current.id}?${params}`}
+          title={current.alt}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+          onLoad={() => frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), YOUTUBE_ORIGIN)}
+        />
       ) : (
         <img key={current.src} src={current.src} alt={current.alt} className="absolute inset-0 w-full h-full object-cover" onError={dropCurrent} />
       )}
       {count > 1 && (
-        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
+        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2 pointer-events-none">
           {available.map((slide, i) => (
             <button
-              key={slide.src}
+              key={slideKey(slide)}
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`${i + 1}枚目を表示`}
               aria-current={i === index}
-              className="w-6 h-6 flex items-center justify-center"
+              className="w-6 h-6 flex items-center justify-center pointer-events-auto"
             >
               <span className={`block w-2.5 h-2.5 rounded-full border border-[var(--neutral-50)] ${i === index ? 'bg-[var(--neutral-50)]' : 'bg-transparent'}`} />
             </button>
