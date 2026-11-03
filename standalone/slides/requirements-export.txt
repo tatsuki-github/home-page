@@ -1,5 +1,0 @@
-# PDF+PPTX 出力（export_pdf_pptx.py）用
-# PDF は画面キャプチャを img2pdf で結合（HTML 見た目と一致）
-python-pptx>=0.6.21
-playwright>=1.40.0
-img2pdf>=0.5.0
