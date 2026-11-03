@@ -10,7 +10,8 @@ export const metadata = {
   description: '走りたい気持ちを迷わず行動へ。福岡から発信するランニング情報サイトです。',
 };
 
-// 1枚目は最新のYouTube動画、2枚目以降は写真。写真が決まったら photoSlides に { type: 'image', src, alt } を追加する。
+// 1枚目はチャンネルの最新動画（アップロード一覧の先頭。UU+チャンネルID）、2枚目以降は写真。写真が決まったら photoSlides に { type: 'image', src, alt } を追加する。
+const UPLOADS_PLAYLIST_ID = 'UUdkbd8F4ppChr2kKREQ-nKQ';
 const photoSlides: readonly HeroSlide[] = [];
 
 const DIRECTORY = [
@@ -19,15 +20,12 @@ const DIRECTORY = [
   { href: '/links', label: 'リンク集' },
 ] as const;
 
-export default function Home({allPosts,latestVideoId}:{allPosts:PostMetadata[];latestVideoId:string|null}) {
+export default function Home({allPosts}:{allPosts:PostMetadata[]}) {
   const [lead, ...rest] = allPosts.slice(0, 6);
 
   return (
     <main id="main">
-      <HeroSlider
-        key={latestVideoId ?? 'no-video'}
-        slides={[...(latestVideoId ? [{ type: 'youtube' as const, id: latestVideoId, alt: '福岡ランナーズ基地の最新動画' }] : []), ...photoSlides]}
-      />
+      <HeroSlider slides={[{ type: 'youtube', playlist: UPLOADS_PLAYLIST_ID, alt: '福岡ランナーズ基地の最新動画' }, ...photoSlides]} />
       <section className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-6 md:pt-10">
         <Image
           src="/images/brand/logo-garage.webp"
