@@ -10,11 +10,8 @@ export const metadata = {
   description: '走りたい気持ちを迷わず行動へ。福岡から発信するランニング情報サイトです。',
 };
 
-// 1枚目は動画、2枚目以降は写真。写真が決まったら末尾に { type: 'image', src, alt } を追加する。
-// ファイルが無い／読み込めないスライドは自動でスキップされる。
-const HERO_SLIDES: readonly HeroSlide[] = [
-  { type: 'video', src: '/videos/hero.mp4', poster: '/videos/hero-poster.webp', alt: '福岡ランナーズ基地のイメージ映像' },
-];
+// 1枚目は最新のYouTube動画、2枚目以降は写真。写真が決まったら photoSlides に { type: 'image', src, alt } を追加する。
+const photoSlides: readonly HeroSlide[] = [];
 
 const DIRECTORY = [
   { href: '/runspot', label: 'ランスポット' },
@@ -27,7 +24,10 @@ export default function Home({allPosts,latestVideoId}:{allPosts:PostMetadata[];l
 
   return (
     <main id="main">
-      <HeroSlider slides={HERO_SLIDES} />
+      <HeroSlider
+        key={latestVideoId ?? 'no-video'}
+        slides={[...(latestVideoId ? [{ type: 'youtube' as const, id: latestVideoId, alt: '福岡ランナーズ基地の最新動画' }] : []), ...photoSlides]}
+      />
       <section className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-6 md:pt-10">
         <Image
           src="/images/brand/logo-garage.webp"
@@ -89,24 +89,6 @@ export default function Home({allPosts,latestVideoId}:{allPosts:PostMetadata[];l
         )}
       </section>
 
-      {latestVideoId && (
-        <section className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-12 md:mt-16">
-          <div className="flex items-baseline justify-between mb-4 md:mb-6">
-            <h2 className="mb-0 text-xl md:text-2xl">最新動画</h2>
-            <a href="https://www.youtube.com/@fabprotv5303" className="text-sm font-bold text-[var(--mustard-700)] hover:underline underline-offset-4">YouTube</a>
-          </div>
-          <div className="relative w-full md:w-2/3" style={{ aspectRatio: '16/9' }}>
-            <iframe
-              className="absolute inset-0 w-full h-full"
-              src={`https://www.youtube.com/embed/${latestVideoId}?rel=0&modestbranding=1`}
-              title="最新動画"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </section>
-      )}
     </main>
   );
 }
