@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 export type HeroSlide =
-  | { type: 'youtube'; id: string; alt: string }
+  | { type: 'youtube'; playlist: string; alt: string }
   | { type: 'image'; src: string; alt: string };
 
 const IMAGE_INTERVAL_MS = 5000;
 const YOUTUBE_ORIGIN = 'https://www.youtube.com';
 
-const slideKey = (slide: HeroSlide) => (slide.type === 'youtube' ? slide.id : slide.src);
+const slideKey = (slide: HeroSlide) => (slide.type === 'youtube' ? slide.playlist : slide.src);
 
 /** 1枚目にYouTube動画、以降は写真を表示するファーストビュー用スライダー。動画は再生終了で、写真は一定時間で次へ進む。 */
 export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
@@ -64,19 +64,20 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
     mute: '1',
     autoplay: reduceMotion ? '0' : '1',
   });
-  if (count < 2 && current.type === 'youtube') {
-    params.set('loop', '1');
-    params.set('playlist', current.id);
+  if (count < 2) params.set('loop', '1');
+  if (current.type === 'youtube') {
+    params.set('listType', 'playlist');
+    params.set('list', current.playlist);
   }
 
   return (
     <div className="relative w-full overflow-hidden bg-[var(--ink)]" style={{ aspectRatio: '16/9', maxHeight: '70vh' }} role="region" aria-roledescription="carousel" aria-label="メインビジュアル">
       {current.type === 'youtube' ? (
         <iframe
-          key={current.id}
+          key={current.playlist}
           ref={frameRef}
           className="absolute inset-0 w-full h-full"
-          src={`${YOUTUBE_ORIGIN}/embed/${current.id}?${params}`}
+          src={`${YOUTUBE_ORIGIN}/embed?${params}`}
           title={current.alt}
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
