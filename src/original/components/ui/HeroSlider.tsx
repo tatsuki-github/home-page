@@ -33,14 +33,26 @@ export function HeroSlider({ slides }: { slides: readonly HeroSlide[] }) {
     return () => window.clearTimeout(timer);
   }, [index, count, current, reduceMotion]);
 
-  // YouTubeは再生終了(state 0)の通知で次へ
+  // YouTubeは再生終了で次へ。再生リストでは終了後に次の動画へ移ることがあるため、
+  // 状態0・再生リスト位置の変化・再生位置が末尾に達した時のいずれかで進める。
   useEffect(() => {
     if (!current || current.type !== 'youtube' || count < 2) return;
+    let advanced = false;
+    const advance = () => {
+      if (advanced) return;
+      advanced = true;
+      next();
+    };
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== YOUTUBE_ORIGIN || event.source !== frameRef.current?.contentWindow) return;
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (data?.event === 'onStateChange' && data.info === 0) next();
+        const info = data?.info;
+        if (data?.event === 'onStateChange' && info === 0) advance();
+        if (data?.event === 'infoDelivery' && info) {
+          if (typeof info.playlistIndex === 'number' && info.playlistIndex > 0) advance();
+          if (info.duration > 0 && info.currentTime >= info.duration - 0.4) advance();
+        }
       } catch {
         /* YouTube以外の形式は無視 */
       }
