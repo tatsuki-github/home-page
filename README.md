@@ -140,7 +140,6 @@ npm run cms -- content_update /absolute/path/update-article.json
 - `src/original/`: 移植元のReact部品。Next専用部分をリンク・画像・ルーターの小さな互換層へ置換。
 - `src/data/fixed-layouts.json`: 元の固定ページ配置と、編集可能な本文ブロックの対応。
 - `src/data/article-layouts.json`: 移行時の記事HTML。本文が移行時のPortable Textと同じ場合にだけ使用し、元の表・段組み・装飾を維持。編集後は現在のEmDash本文を描画。
-- `legacy/`: 元のNext.jsソースとREADME。稼働アプリには含めません。
 
 ホームの動画は元と同じYouTube RSSから取得します。競技場カレンダーのIDは移植元と同じ値のため、外部カレンダーの内容や提供状況は管理元に依存します。
 
@@ -150,7 +149,6 @@ npm run cms -- content_update /absolute/path/update-article.json
 
 ```sh
 npm run migrate:export
-npx tsx scripts/export-fixed-pages.ts
 npx tsx scripts/create-seed.ts
 # 対象環境用の一時管理者トークンを設定してから実行
 EMDASH_URL=https://your-site.example npm run migrate:import
