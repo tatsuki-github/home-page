@@ -10,9 +10,14 @@ export const metadata = {
   description: '走りたい気持ちを迷わず行動へ。福岡から発信するランニング情報サイトです。',
 };
 
-// 1枚目はチャンネルの最新動画（アップロード一覧の先頭。UU+チャンネルID）、2枚目以降は写真。写真が決まったら photoSlides に { type: 'image', src, alt } を追加する。
-const UPLOADS_PLAYLIST_ID = 'UUdkbd8F4ppChr2kKREQ-nKQ';
-const photoSlides: readonly HeroSlide[] = [];
+// 1枚目はチャンネルの最新の通常動画（ショートを除くアップロード一覧。UULF+チャンネルID）。
+const LONG_VIDEOS_PLAYLIST_ID = 'UULFdkbd8F4ppChr2kKREQ-nKQ';
+// 2枚目以降の写真（仮）。本番用の写真が決まったら src / alt を差し替える。
+const photoSlides: readonly HeroSlide[] = [
+  { type: 'image', src: '/_emdash/api/media/file/01M4ZSBKWBJ9Y737JH4PWTZYB1.jpg', alt: '陸上競技場のトラック' },
+  { type: 'image', src: '/_emdash/api/media/file/01M4ZSBE6PYCJ8ZE9P8RFJ46V0.jpg', alt: 'マラソンを走るランナー' },
+  { type: 'image', src: '/_emdash/api/media/file/01M4ZSBJ9JWZ7W8HSNJ309WE8F.jpg', alt: '走りやすい道' },
+];
 
 const DIRECTORY = [
   { href: '/runspot', label: 'ランスポット' },
@@ -25,7 +30,7 @@ export default function Home({allPosts}:{allPosts:PostMetadata[]}) {
 
   return (
     <main id="main">
-      <HeroSlider slides={[{ type: 'youtube', playlist: UPLOADS_PLAYLIST_ID, alt: '福岡ランナーズ基地の最新動画' }, ...photoSlides]} />
+      <HeroSlider slides={[{ type: 'youtube', playlist: LONG_VIDEOS_PLAYLIST_ID, alt: '福岡ランナーズ基地の最新動画' }, ...photoSlides]} />
       <section className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-6 md:pt-10">
         <Image
           src="/images/brand/logo-garage.webp"
