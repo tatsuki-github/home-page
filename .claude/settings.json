@@ -29,6 +29,8 @@
       "Bash(npm run lint:*)",
       "Bash(npm run format:*)",
       "Bash(npm ls:*)",
+      "Bash(gh api -X PUT repos/tatsuki-github/home-page/pulls/*/merge:*)",
+      "Bash(gh api -X DELETE repos/tatsuki-github/home-page/git/refs/heads/fix/*)",
       "Bash(curl:*)",
       "Bash(pkill:*)",
       "Bash(true)",
