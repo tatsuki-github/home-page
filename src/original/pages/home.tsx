@@ -1,5 +1,6 @@
 import Link from '@original/compat/Link';
 import Image from '@original/compat/Image';
+import { HeroSlider, type HeroSlide } from '@original/components/ui/HeroSlider';
 import { getDefaultNoImageUrl } from '@original/lib/assets';
 import { formatDate, normalizeDateTime } from '@original/lib/utils/date';
 import type { PostMetadata } from '@original/types/post';
@@ -9,9 +10,14 @@ export const metadata = {
   description: '走りたい気持ちを迷わず行動へ。福岡から発信するランニング情報サイトです。',
 };
 
+// 1枚目は動画、2枚目以降は写真。写真が決まったら末尾に { type: 'image', src, alt } を追加する。
+// ファイルが無い／読み込めないスライドは自動でスキップされる。
+const HERO_SLIDES: readonly HeroSlide[] = [
+  { type: 'video', src: '/videos/hero.mp4', poster: '/videos/hero-poster.webp', alt: '福岡ランナーズ基地のイメージ映像' },
+];
+
 const DIRECTORY = [
   { href: '/runspot', label: 'ランスポット' },
-  { href: '/race', label: '大会情報' },
   { href: '/blog', label: 'ブログ' },
   { href: '/links', label: 'リンク集' },
 ] as const;
@@ -21,6 +27,7 @@ export default function Home({allPosts,latestVideoId}:{allPosts:PostMetadata[];l
 
   return (
     <main id="main">
+      <HeroSlider slides={HERO_SLIDES} />
       <section className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 pt-6 md:pt-10">
         <Image
           src="/images/brand/logo-garage.webp"
@@ -34,7 +41,7 @@ export default function Home({allPosts,latestVideoId}:{allPosts:PostMetadata[];l
       </section>
 
       <nav aria-label="コンテンツ" className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-6 md:mt-8">
-        <ul className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-[var(--neutral-300)]">
+        <ul className="grid grid-cols-3 border-t border-l border-[var(--neutral-300)]">
           {DIRECTORY.map((item) => (
             <li key={item.href} className="border-r border-b border-[var(--neutral-300)]">
               <Link

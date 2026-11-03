@@ -542,11 +542,6 @@
         },
         {
           "type": "custom",
-          "label": "大会情報",
-          "url": "/race"
-        },
-        {
-          "type": "custom",
           "label": "リンク集",
           "url": "/links"
         },

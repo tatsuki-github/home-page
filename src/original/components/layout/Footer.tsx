@@ -11,7 +11,6 @@ const SOCIAL_LINKS = [
 const EXPLORE_LINKS = [
   { href: '/runspot', label: 'ランスポット' },
   { href: '/blog', label: 'ブログ' },
-  { href: '/race', label: '大会情報' },
   { href: '/links', label: 'リンク集' },
   { href: '/withlete', label: 'Withlete' },
   { href: '/contact', label: 'お問い合わせ' },

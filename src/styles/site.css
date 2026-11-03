@@ -511,41 +511,6 @@ footer a:hover {
   }
 }
 
-/* ─── NEWS スライダー内タイトル ─── */
-.news .swiper-slide .swiper-slide-contents,
-.news .swiper-slide [class*="bg-black"] p {
-  color: white !important;
-}
-
-/* ─── Swiper テーマカラー上書き (デフォルト青 → ブランドカラー) ─── */
-/* Swiper CSS はコンポーネント import 経由で globals.css 後に読み込まれるため
-   !important で強制上書きが必要 */
-
-/* ページネーションドット */
-.swiper-pagination-bullet {
-  background: var(--neutral-300) !important;
-  opacity: 0.5 !important;
-  width: 10px !important;
-  height: 10px !important;
-}
-.swiper-pagination-bullet-active {
-  background: var(--mustard-500) !important;
-  opacity: 1 !important;
-}
-
-/* ナビゲーション矢印 — 白 + ドロップシャドウで視認性確保 */
-.swiper-button-next,
-.swiper-button-prev {
-  color: var(--neutral-50) !important;
-  --swiper-navigation-size: 28px;
-}
-.swiper-button-next::after,
-.swiper-button-prev::after {
-  color: var(--neutral-50) !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
-  font-size: 28px !important;
-}
-
 /* ─── コンテナ統一 ─── */
 .container {
   max-width: 1280px;

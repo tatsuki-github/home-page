@@ -68,7 +68,7 @@ function DesktopDropdown({ item, pathname }: { item: NavParentItem; pathname: st
     >
       <Link
         href={item.href}
-        className={`site-nav-link text-[var(--neutral-900)] text-sm lg:text-base font-bold hover:text-[var(--mustard-700)] transition-colors py-2 px-2 lg:px-3 min-h-[44px] flex items-center relative whitespace-nowrap ${active ? 'text-[var(--mustard-700)]' : ''}`}
+        className={`site-nav-link text-[var(--neutral-50)] text-sm lg:text-base font-bold hover:text-[var(--mustard-400)] transition-colors py-2 px-2 lg:px-3 min-h-[44px] flex items-center relative whitespace-nowrap ${active ? 'text-[var(--mustard-400)]' : ''}`}
         aria-current={active ? 'page' : undefined}
         onFocus={() => {
           clearCloseTimer();
@@ -123,7 +123,7 @@ function DesktopNavItem({ item, pathname }: { item: NavItem; pathname: string })
     <li>
       <Link
         href={item.href}
-        className={`site-nav-link text-[var(--neutral-900)] text-sm lg:text-base font-bold hover:text-[var(--mustard-700)] transition-colors py-2 px-2 lg:px-3 min-h-[44px] flex items-center relative whitespace-nowrap ${active ? 'text-[var(--mustard-700)]' : ''}`}
+        className={`site-nav-link text-[var(--neutral-50)] text-sm lg:text-base font-bold hover:text-[var(--mustard-400)] transition-colors py-2 px-2 lg:px-3 min-h-[44px] flex items-center relative whitespace-nowrap ${active ? 'text-[var(--mustard-400)]' : ''}`}
         aria-current={active ? 'page' : undefined}
       >
         {item.label}
@@ -224,7 +224,7 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full bg-[var(--neutral-50)] z-30 flex justify-between items-center gap-4 h-16 md:h-20 px-4 md:px-6 lg:px-8 border-b border-[var(--neutral-300)] ${
+        className={`fixed top-0 left-0 w-full bg-[var(--ink)] z-30 flex justify-between items-center gap-4 h-16 md:h-20 px-4 md:px-6 lg:px-8 ${
           isOpen ? 'open' : ''
         }`}
         id="header"
@@ -233,7 +233,7 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
         <div className="w-[190px] md:w-[210px] lg:w-[270px] shrink-0 h-auto">
           <Link href="/" className="block">
             <Image
-              src="/images/brand/logo-text.webp"
+              src="/images/brand/logo-text-cream.webp"
               alt="福岡ランナーズ基地 FUKUOKA RUNNERS BASE"
               width={1185}
               height={187}
@@ -258,13 +258,13 @@ export function Header({pathname='/',items=HEADER_NAV_ITEMS}:{pathname?:string;i
             type="button"
             id="hamburger"
             onClick={toggleMenu}
-            className="md:hidden w-11 h-11 relative z-40 flex items-center justify-center rounded-lg hover:bg-[var(--neutral-100)] transition-colors"
+            className="md:hidden w-11 h-11 relative z-40 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors"
             aria-label="メニュー"
             aria-expanded={isOpen}
           >
-            <span className="block w-6 h-0.5 bg-[var(--neutral-700)] absolute top-3 transition-all duration-300" />
-            <span className="block w-6 h-0.5 bg-[var(--neutral-700)] absolute top-5 transition-all duration-300" />
-            <span className="block w-6 h-0.5 bg-[var(--neutral-700)] absolute top-7 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-[var(--neutral-50)] absolute top-3 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-[var(--neutral-50)] absolute top-5 transition-all duration-300" />
+            <span className="block w-6 h-0.5 bg-[var(--neutral-50)] absolute top-7 transition-all duration-300" />
           </button>
         )}
 
