@@ -40,7 +40,6 @@ export default function Home({allPosts}:{allPosts:PostMetadata[]}) {
           className="w-full h-auto"
           priority
         />
-        <h1 className="mt-6 mb-0 text-2xl md:text-4xl text-[var(--neutral-900)]">走りたい気持ちを、迷わず行動へ。</h1>
       </section>
 
       <nav aria-label="コンテンツ" className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mt-6 md:mt-8">
