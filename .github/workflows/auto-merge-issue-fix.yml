@@ -3,7 +3,7 @@ name: Auto-merge issue fixes
 # 自動保守ルーチンが作る fix/issue-* の PR を、検証が通ったら main に squash マージする。
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+    types: [opened, reopened, synchronize, ready_for_review]
 
 permissions:
   contents: write
@@ -13,26 +13,71 @@ concurrency:
   group: auto-merge-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+env:
+  DIFF_MAX_FILES: 10
+  DIFF_MAX_LINES: 300
+
 jobs:
   verify-and-merge:
     if: >-
       startsWith(github.head_ref, 'fix/issue-') &&
+      !github.event.pull_request.draft &&
+      !contains(github.event.pull_request.labels.*.name, 'agent-dry-run') &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login == github.repository_owner
+      (
+        github.event.pull_request.user.login == github.repository_owner ||
+        (vars.ISSUE_FIXER_BOT_LOGIN != '' && github.event.pull_request.user.login == vars.ISSUE_FIXER_BOT_LOGIN)
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Refuse sensitive paths
+      - name: Verify branch name matches Closes #n in PR body
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [[ ! "$HEAD_REF" =~ ^fix/issue-([0-9]+)$ ]]; then
+            echo "::error::ブランチ名 '$HEAD_REF' が fix/issue-<n> 形式ではありません"
+            exit 1
+          fi
+          issue_num="${BASH_REMATCH[1]}"
+          if ! printf '%s\n' "$PR_BODY" | grep -Eq "(^|[^0-9A-Za-z_])Closes #${issue_num}([^0-9]|$)"; then
+            echo "::error::PR本文に 'Closes #${issue_num}' が見つかりません（ブランチ名と一致しません）"
+            exit 1
+          fi
+          echo "Verified issue #${issue_num} matches branch ${HEAD_REF}"
+
+      - name: Refuse sensitive paths and check diff limits
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          files=$(gh pr diff "${{ github.event.pull_request.number }}" --name-only)
+          files=$(gh pr diff "$PR_NUMBER" --name-only)
           echo "$files"
+
           if echo "$files" | grep -Eq '^(\.github/|\.claude/|\.env|\.dev\.vars|package(-lock)?\.json$|wrangler\.jsonc$)'; then
             echo "::error::機密・設定系のファイルを含むため自動マージしません（人の確認が必要）"
+            exit 1
+          fi
+
+          file_count=$(printf '%s\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')
+          if [ "$file_count" -gt "$DIFF_MAX_FILES" ]; then
+            echo "::error::変更ファイル数 ($file_count) が上限 ($DIFF_MAX_FILES) を超えています"
+            exit 1
+          fi
+
+          line_count=$(git diff --numstat "${BASE_SHA}...${HEAD_SHA}" | awk '{
+            if ($1 != "-") add += $1;
+            if ($2 != "-") del += $2;
+          } END { print add + del + 0 }')
+          echo "Diff stats: files=${file_count}, lines=${line_count}"
+          if [ "$line_count" -gt "$DIFF_MAX_LINES" ]; then
+            echo "::error::変更行数 ($line_count) が上限 ($DIFF_MAX_LINES) を超えています"
             exit 1
           fi
 

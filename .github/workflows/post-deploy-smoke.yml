@@ -1,0 +1,111 @@
+name: Post-deploy smoke test and auto-revert
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+
+jobs:
+  smoke-and-revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for Cloudflare Workers Builds deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          timeout_sec=600
+          interval_sec=15
+          elapsed=0
+          check_name="Workers Builds: fukuoka-running-emdash"
+
+          while [ "$elapsed" -lt "$timeout_sec" ]; do
+            res=$(gh api "repos/${{ github.repository }}/commits/${COMMIT_SHA}/check-runs" \
+              --jq ".check_runs[] | select(.name == \"${check_name}\") | \"\(.status):\(.conclusion)\"" | head -n 1 || true)
+            echo "Deployment check status (${elapsed}s): ${res:-pending}"
+            if [ "$res" = "completed:success" ]; then
+              echo "Deployment succeeded."
+              exit 0
+            fi
+            if [[ "$res" == completed:* ]]; then
+              echo "::error::Cloudflare Workers Builds failed with status: $res"
+              exit 1
+            fi
+            sleep "$interval_sec"
+            elapsed=$((elapsed + interval_sec))
+          done
+
+          echo "::error::Timed out waiting for ${check_name}"
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Run production smoke tests
+        id: smoke
+        continue-on-error: true
+        env:
+          SMOKE_BASE_URL: https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev
+        run: npx tsx scripts/smoke-test.ts
+
+      - name: Handle smoke test failure (auto-revert if fix/issue-* merge)
+        if: steps.smoke.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          commit_msg=$(git log -1 --pretty=%B "$COMMIT_SHA")
+          if echo "$commit_msg" | grep -qE '^Revert "'; then
+            echo "::error::Smoke test failed on a revert commit. Stopping to prevent infinite revert loop."
+            exit 1
+          fi
+
+          pr_info=$(gh api "repos/${{ github.repository }}/commits/${COMMIT_SHA}/pulls" \
+            --jq '.[0] | "\(.number)|\(.head.ref)|\(.title)"' || true)
+          pr_number=$(echo "$pr_info" | cut -d'|' -f1)
+          head_ref=$(echo "$pr_info" | cut -d'|' -f2)
+
+          if [[ ! "$head_ref" =~ ^fix/issue-([0-9]+)$ ]]; then
+            echo "::error::Smoke test failed, but commit is not from fix/issue-* (head_ref=${head_ref}). Manual investigation required."
+            exit 1
+          fi
+
+          issue_num="${BASH_REMATCH[1]}"
+          short_sha=$(git rev-parse --short "$COMMIT_SHA")
+          revert_branch="revert/issue-${issue_num}-${short_sha}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$revert_branch"
+          git revert --no-edit "$COMMIT_SHA"
+          git push -u origin "$revert_branch"
+
+          gh label create "auto-revert" --description "Automated revert PR" --color "d93f0b" 2>/dev/null || true
+
+          revert_pr=$(gh pr create \
+            --base main \
+            --head "$revert_branch" \
+            --title "revert: rollback fix for #${issue_num} (${short_sha})" \
+            --body "Post-deploy smoke test failed after merging PR #${pr_number} (${COMMIT_SHA}). Automatically reverting." \
+            --label "auto-revert")
+          echo "Created revert PR: $revert_pr"
+
+          gh pr merge "$revert_branch" --squash --delete-branch
+
+          gh issue reopen "$issue_num" || true
+          gh issue edit "$issue_num" --add-label "needs-human" || true
+          gh issue comment "$issue_num" \
+            --body "PR #${pr_number} のデプロイ後スモークテストが失敗したため、自動 revert（${revert_pr}）を実行し Issue を再オープンしました。人の確認が必要です。"
+          exit 1
