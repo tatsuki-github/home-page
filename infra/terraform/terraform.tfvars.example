@@ -1,0 +1,12 @@
+project_id               = "your-gcp-project-id"
+region                   = "asia-northeast1"
+cloud_ml_region          = "global"
+github_app_id            = "123456"
+github_installation_id   = "12345678"
+anthropic_model          = "claude-sonnet-4-5@20250929"
+dry_run                  = true
+issue_filter_label       = "gcp-pilot"
+billing_account          = ""
+monthly_budget_amount    = "50"
+budget_currency          = "USD"
+alert_notification_email = ""

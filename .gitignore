@@ -52,3 +52,15 @@ next-env.d.ts
 
 # Machine-specific Codex MCP command (template is tracked)
 /.codex/config.toml
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
