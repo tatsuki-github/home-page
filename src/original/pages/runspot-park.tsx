@@ -4,8 +4,11 @@ import { EmptyState } from '@original/components/ui/EmptyState';
 import { ScrollReveal } from '@original/components/ui/ScrollReveal';
 import { Breadcrumbs } from '@original/components/ui/Breadcrumbs';
 import {
+  extractParkAreas,
   extractParkMunicipalityTags,
   isPublishedParkPost,
+  isValidFukuokaArea,
+  matchesParkArea,
   matchesParkMunicipality,
 } from '@original/lib/park-tags';
 
@@ -17,13 +20,20 @@ export const metadata = {
 
 
 export default function RunspotParkPage({allPosts,searchParams:params={}}: {allPosts: import("@original/types/post").PostMetadata[];searchParams?:Record<string,string>}) {
+  const rawArea = params.area ?? '';
+  const activeArea = isValidFukuokaArea(rawArea) ? rawArea : '';
   const activeTag = params.tag ?? '';
   const keyword = params.s ?? '';
 
   const trainingPosts = allPosts.filter(isPublishedParkPost);
-  const parkTags = extractParkMunicipalityTags(trainingPosts);
+  const parkAreas = extractParkAreas(trainingPosts);
+  const parkTags = extractParkMunicipalityTags(trainingPosts, activeArea);
 
   let posts = trainingPosts;
+
+  if (activeArea) {
+    posts = posts.filter((post) => matchesParkArea(post, activeArea));
+  }
 
   if (activeTag) {
     posts = posts.filter((post) => matchesParkMunicipality(post, activeTag));
@@ -56,6 +66,8 @@ export default function RunspotParkPage({allPosts,searchParams:params={}}: {allP
         </h1>
 
         <BlogCategoryFilter
+          areas={parkAreas}
+          activeArea={activeArea}
           tags={parkTags}
           activeTag={activeTag}
           keyword={keyword}
