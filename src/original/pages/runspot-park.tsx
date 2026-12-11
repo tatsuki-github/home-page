@@ -3,6 +3,11 @@ import { BlogCategoryFilter } from '@original/components/blog/BlogCategoryFilter
 import { EmptyState } from '@original/components/ui/EmptyState';
 import { ScrollReveal } from '@original/components/ui/ScrollReveal';
 import { Breadcrumbs } from '@original/components/ui/Breadcrumbs';
+import {
+  extractParkMunicipalityTags,
+  isPublishedParkPost,
+  matchesParkMunicipality,
+} from '@original/lib/park-tags';
 
 
 export const metadata = {
@@ -10,24 +15,18 @@ export const metadata = {
   description: '福岡のランニングに適した公園情報。地域・用途で絞り込み検索できます。',
 };
 
-const PARK_TAGS = [
-  '福岡市',
-  '北九州市',
-  '宗像市',
-  '筑後市',
-  '糸島市',
-  '久留米市',
-] as const;
-
 
 export default function RunspotParkPage({allPosts,searchParams:params={}}: {allPosts: import("@original/types/post").PostMetadata[];searchParams?:Record<string,string>}) {
   const activeTag = params.tag ?? '';
   const keyword = params.s ?? '';
 
-  let posts = allPosts.filter(post=>post.category==='training');
+  const trainingPosts = allPosts.filter(isPublishedParkPost);
+  const parkTags = extractParkMunicipalityTags(trainingPosts);
+
+  let posts = trainingPosts;
 
   if (activeTag) {
-    posts = posts.filter((post) => post.tags?.includes(activeTag));
+    posts = posts.filter((post) => matchesParkMunicipality(post, activeTag));
   }
 
   if (keyword) {
@@ -57,7 +56,7 @@ export default function RunspotParkPage({allPosts,searchParams:params={}}: {allP
         </h1>
 
         <BlogCategoryFilter
-          tags={PARK_TAGS}
+          tags={parkTags}
           activeTag={activeTag}
           keyword={keyword}
           baseUrl="/runspot/park"
