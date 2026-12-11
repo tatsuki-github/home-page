@@ -112,22 +112,40 @@ export class GitHubClient {
   }
 
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const res = await fetch(`${this.baseUrl}${path}`, {
-      ...init,
-      headers: {
-        Authorization: `Bearer ${this.token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json',
-        ...(init.headers ?? {}),
-      },
-    });
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`GitHub API ${init.method ?? 'GET'} ${path} failed (${res.status}): ${text}`);
+    const url = `${this.baseUrl}${path}`;
+    const headers = {
+      Authorization: `Bearer ${this.token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json',
+      ...(init.headers ?? {}),
+    };
+
+    let lastErr: unknown;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const res = await fetch(url, { ...init, headers });
+        if (!res.ok) {
+          const text = await res.text();
+          if (res.status >= 500 && attempt < 3) {
+            await new Promise((r) => setTimeout(r, attempt * 1000));
+            continue;
+          }
+          throw new Error(`GitHub API ${init.method ?? 'GET'} ${path} failed (${res.status}): ${text}`);
+        }
+        if (res.status === 204) return undefined as T;
+        return (await res.json()) as T;
+      } catch (err) {
+        lastErr = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        if (attempt < 3 && !msg.startsWith('GitHub API ')) {
+          await new Promise((r) => setTimeout(r, attempt * 1000));
+          continue;
+        }
+        throw err;
+      }
     }
-    if (res.status === 204) return undefined as T;
-    return (await res.json()) as T;
+    throw lastErr;
   }
 
   async listEligibleIssues(extraRequiredLabel?: string): Promise<GitHubIssue[]> {

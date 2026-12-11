@@ -24,7 +24,7 @@ async function main(): Promise<void> {
   const installationId = requiredEnv('GITHUB_INSTALLATION_ID');
   const projectId = process.env.GCP_PROJECT_ID || process.env.ANTHROPIC_VERTEX_PROJECT_ID || '';
   const secretId = process.env.GITHUB_APP_KEY_SECRET || 'github-app-private-key';
-  const model = process.env.ANTHROPIC_MODEL || '';
+  const model = process.env.GEMINI_MODEL || process.env.ANTHROPIC_MODEL || 'gemini-4-hydrogen';
   const maxIssues = Number.parseInt(process.env.MAX_ISSUES_PER_RUN || '3', 10);
   const maxAttempts = Number.parseInt(process.env.MAX_ATTEMPTS_PER_ISSUE || '2', 10);
   const maxFiles = Number.parseInt(process.env.DIFF_MAX_FILES || '10', 10);
@@ -129,6 +129,7 @@ async function main(): Promise<void> {
           issueNumber: issue.number,
           exitCode: claudeRes.exitCode,
           stderr: claudeRes.stderr.slice(0, 1000),
+          stdout: claudeRes.stdout.slice(-2000),
         });
         await releaseIssueLock(lockStore, issue.number, 'failed', {
           lastError: `Claude exited with code ${claudeRes.exitCode}`,
@@ -161,7 +162,7 @@ async function main(): Promise<void> {
         cwd: repoDir,
         stdio: 'pipe',
       });
-      execFileSync('git', ['push', '--force-with-lease', authRemoteUrl, `HEAD:refs/heads/${branchName}`], {
+      execFileSync('git', ['push', '--force', authRemoteUrl, `HEAD:refs/heads/${branchName}`], {
         cwd: repoDir,
         stdio: 'pipe',
       });
@@ -200,7 +201,8 @@ async function main(): Promise<void> {
         dryRun,
       });
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
+      const rawMessage = err instanceof Error ? err.message : String(err);
+      const message = rawMessage.replaceAll(token, '***');
       log('ERROR', 'issue_processing_error', { issueNumber: issue.number, error: message });
       await releaseIssueLock(lockStore, issue.number, 'failed', { lastError: message });
       await gh.removeLabel(issue.number, 'agent-processing');

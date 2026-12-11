@@ -65,29 +65,28 @@ export function buildClaudeEnv(baseEnv: NodeJS.ProcessEnv = process.env): NodeJS
   delete cleanEnv.GITHUB_APP_PRIVATE_KEY;
   delete cleanEnv.GITHUB_APP_ID;
   delete cleanEnv.GITHUB_INSTALLATION_ID;
+  if (cleanEnv.GOOGLE_GENAI_USE_VERTEXAI === 'true' || cleanEnv.GOOGLE_GENAI_USE_VERTEXAI === '1') {
+    delete cleanEnv.GEMINI_API_KEY;
+    delete cleanEnv.GOOGLE_API_KEY;
+  }
   return cleanEnv;
 }
 
 export function runClaudeHeadless(options: ClaudeRunOptions): ClaudeRunResult {
-  const maxTurns = String(options.maxTurns ?? 30);
   const args = [
     '-p',
     options.prompt,
-    '--max-turns',
-    maxTurns,
-    '--allowedTools',
-    ALLOWED_TOOLS,
-    '--settings',
-    options.settingsPath,
+    '--skip-trust',
+    '--approval-mode=yolo',
     '--output-format',
     'json',
   ];
 
   if (options.model) {
-    args.push('--model', options.model);
+    args.push('-m', options.model);
   }
 
-  const res = spawnSync('claude', args, {
+  const res = spawnSync('gemini', args, {
     cwd: options.repoDir,
     env: buildClaudeEnv(),
     encoding: 'utf8',

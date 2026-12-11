@@ -165,6 +165,22 @@ resource "google_cloud_run_v2_job" "issue_fixer" {
           value = var.anthropic_model
         }
         env {
+          name  = "GEMINI_MODEL"
+          value = var.anthropic_model
+        }
+        env {
+          name  = "GOOGLE_GENAI_USE_VERTEXAI"
+          value = "true"
+        }
+        env {
+          name  = "GOOGLE_CLOUD_PROJECT"
+          value = var.project_id
+        }
+        env {
+          name  = "GOOGLE_CLOUD_LOCATION"
+          value = var.cloud_ml_region
+        }
+        env {
           name  = "MAX_ISSUES_PER_RUN"
           value = "3"
         }
