@@ -2,11 +2,11 @@
 
 Astro + EmDash 1.2.0で、移植元の画面を引き継いだサイトです。Cloudflare Workers / D1 / R2で稼働します。
 
-- サイト: https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev
-- 管理画面: https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/admin/
+- サイト: https://fukuoka-runbase.com
+- 管理画面: https://fukuoka-runbase.com/_emdash/admin/
 - 記事96件（公開90・下書き6）、固定ページ9件、画像等302点を移行済み。
 - Google認証と既存の `ADMIN_EMAILS` を維持。匿名閲覧できる本文ページは `/blog` の一覧だけです。画像は従来どおり公開です。
-- カスタムドメインの切り替えは行っていません。
+- カスタムドメイン `fukuoka-runbase.com` を `wrangler.jsonc` の `routes`（`custom_domain: true`）に設定済み。移行期間中は `workers_dev: true` も維持しています。
 
 ## 開発・デプロイ
 
@@ -30,7 +30,7 @@ Google OAuthの返却先は、サイトのオリジンに `/_emdash/api/auth/oau
 ChatGPTのカスタムコネクタに、次の本番MCP URLを登録します。
 
 ```text
-https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/mcp
+https://fukuoka-runbase.com/_emdash/api/mcp
 ```
 
 認証方式はOAuthです。EmDashがクライアントを動的登録するため、コネクタのOAuth Client ID・Client Secretは空欄にします。サイトのGoogleログインに使うClient IDとは別の設定です。接続時には、許可済みのGoogleアカウントでログインし、EmDashの認可画面で記事・画像・スキーマの必要な権限を承認します。
@@ -48,7 +48,7 @@ Claude (claude.ai、Claude Desktop、Claude Code) から、このサイトのMCP
 **Claude.ai / Claude Desktop:**
 
 1. Settings → Integrations → Add Custom Connector
-2. Server URL: `https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/mcp`
+2. Server URL: `https://fukuoka-runbase.com/_emdash/api/mcp`
 3. Authentication: OAuth 2.0
 4. Client ID / Client Secret: 空欄 (EmDashが動的登録します)
 5. Connectをクリックし、許可済みのGoogleアカウントでログインして、記事・画像・スキーマへのアクセスを承認
@@ -61,13 +61,13 @@ Claude (claude.ai、Claude Desktop、Claude Code) から、このサイトのMCP
 {
   "mcpServers": {
     "fukuoka-running": {
-      "url": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/mcp",
+      "url": "https://fukuoka-runbase.com/_emdash/api/mcp",
       "oauth": {
-        "authorizationEndpoint": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/oauth/authorize",
-        "tokenEndpoint": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/oauth/token",
+        "authorizationEndpoint": "https://fukuoka-runbase.com/_emdash/oauth/authorize",
+        "tokenEndpoint": "https://fukuoka-runbase.com/_emdash/api/oauth/token",
         "clientRegistration": {
           "type": "dynamic",
-          "endpoint": "https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev/_emdash/api/oauth/register"
+          "endpoint": "https://fukuoka-runbase.com/_emdash/api/oauth/register"
         }
       }
     }

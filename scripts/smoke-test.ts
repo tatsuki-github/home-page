@@ -1,4 +1,4 @@
-const BASE_URL = (process.env.SMOKE_BASE_URL || 'https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev').replace(/\/+$/, '');
+const BASE_URL = (process.env.SMOKE_BASE_URL || 'https://fukuoka-runbase.com').replace(/\/+$/, '');
 
 interface PageCheck {
   path: string;

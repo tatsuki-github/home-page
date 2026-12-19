@@ -57,7 +57,7 @@ jobs:
         id: smoke
         continue-on-error: true
         env:
-          SMOKE_BASE_URL: https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev
+          SMOKE_BASE_URL: https://fukuoka-runbase.com
         run: npx tsx scripts/smoke-test.ts
 
       - name: Handle smoke test failure (auto-revert if fix/issue-* merge)

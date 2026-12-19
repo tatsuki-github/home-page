@@ -36,7 +36,7 @@
 
 ## 4. 本番 URL とスモークテスト対象ページ一覧
 
-- **本番 URL**: `https://fukuoka-running-emdash.tatsuki-tsuchiyama.workers.dev`（[README.md](../../README.md) より）
+- **本番 URL**: `https://fukuoka-runbase.com`（[README.md](../../README.md) より）
 - **スモークテスト対象エンドポイント**（[src/lib/access.ts](../../src/lib/access.ts) の `isPublicSitePath` に基づく公開パスを中心に選定）:
   1. `GET /blog` — HTTP 200、`<title>` に「ブログ」を含むこと、主要要素（`<main` 等）が存在すること、ページ内の同一オリジン内部リンクが 4xx/5xx を返さないこと。
   2. `GET /login` — HTTP 200、`<title>` に「ログイン」を含むこと、`Google でログイン` 導線が存在すること。
