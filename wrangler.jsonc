@@ -12,5 +12,8 @@
   "kv_namespaces": [{ "binding": "SESSION", "id": "2734b82fbc544ebf8ea1652deb61b221" }],
   "previews": { "kv_namespaces": [{ "binding": "SESSION", "id": "2734b82fbc544ebf8ea1652deb61b221" }] },
   "triggers": { "crons": ["* * * * *"] },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_AUTH_REQUIRED": true
+  }
 }

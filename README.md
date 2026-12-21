@@ -38,6 +38,7 @@ npm run test:mcp-oauth
 
 - 本番の秘密値は Cloudflare Workers Secrets に登録し、`.dev.vars` は配布しないでください。
 - `wrangler.jsonc` にカスタムドメイン `fukuoka-runbase.com` を設定済み。
+- **公開サイト認証の切り替え**: `wrangler.jsonc`（`vars.SITE_AUTH_REQUIRED`）または `.dev.vars` の `SITE_AUTH_REQUIRED` を `true`（既定・未設定時も保護）から `false` に変更すると、公開ページのログイン保護が外れます。`/_emdash/admin/*`・`/_emdash/oauth/authorize`・`/_emdash/api/*`（既存の公開経路を除く）・`/api/*` は `SITE_AUTH_REQUIRED=false` でも引き続き認証必須です。
 
 ## 詳細ドキュメント
 

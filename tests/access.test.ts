@@ -1,11 +1,75 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isAllowedEmail, isPublicSitePath, isDisabledAuthPath, safeReturnPath } from '../src/lib/access';
+import { isAllowedEmail, isApiPath, isPublicSitePath, isDisabledAuthPath, isSiteAuthRequired, safeReturnPath } from '../src/lib/access';
 import { convertHtml, mediaLookup, resolveMedia, publishedStatus, originalDate } from '../scripts/migration-lib';
 
 test('only the legacy archive and public assets are anonymous', () => {
   for(const path of ['/blog','/blog/','/images/logo.webp','/_astro/site.css','/login','/_emdash/api/media/file/photo.jpg']) assert.equal(isPublicSitePath(path),true,path);
   for(const path of ['/','/posts/22_10_01','/runspot','/search','/contact','/blog/secret','/_emdash/api/search','/_emdash/api/content/posts','/_emdash/api/snapshot']) assert.equal(isPublicSitePath(path),false,path);
+});
+test('isSiteAuthRequired fails closed unless explicitly false', () => {
+  assert.equal(isSiteAuthRequired(false), false);
+  assert.equal(isSiteAuthRequired('false'), false);
+  assert.equal(isSiteAuthRequired(' FALSE '), false);
+  for (const value of [true, 'true', undefined, '', 'flase', '0', 0, null]) {
+    assert.equal(isSiteAuthRequired(value), true, String(value));
+  }
+});
+test('when siteAuthRequired is false, public site opens while CMS admin, APIs, and MCP stay protected', () => {
+  for (const path of ['/', '/posts/22_10_01', '/tag/%E7%A6%8F%E5%B2%A1', '/runspot', '/runspot/park', '/search', '/contact', '/blog', '/login', '/_emdash/api/media/file/photo.jpg', '/_emdash/api/health', '/.well-known/oauth-protected-resource', '/_emdash/api/oauth/register']) {
+    assert.equal(isPublicSitePath(path, false), true, path);
+  }
+  for (const path of [
+    '/_emdash',
+    '/_emdash/',
+    '/_emdash/admin',
+    '/_emdash/admin/posts',
+    '/_emdash/oauth/authorize',
+    '/_emdash/api/mcp',
+    '/_emdash/api/content/posts',
+    '/_emdash/api/search',
+    '/_emdash/api/snapshot',
+    '/_emdash/api/admin/oauth-clients',
+    '/_emdash/api/oauth/register/other',
+    '/api',
+    '/api/',
+    '/api/custom',
+    '/admin',
+    '/admin/',
+    '/admin/images',
+    '/.well-known',
+    '/.well-known/other',
+    '/.well-known/oauth-protected-resource-other',
+  ]) {
+    assert.equal(isPublicSitePath(path, false), false, path);
+  }
+});
+test('path normalization blocks slash, dot-segment, case, and encoding bypass attempts', () => {
+  for (const path of [
+    '//_emdash/admin',
+    '//admin',
+    '//api/secret',
+    '/\\admin',
+    '/_EMDASH/admin',
+    '/Admin',
+    '/API/secret',
+    '/.WELL-KNOWN/other',
+    '/_emdash/api/media/file/..%2F..%2Fadmin',
+    '/images/..%2F_emdash/admin',
+    '/%5femdash/admin',
+    '/%E0%A4%A',
+  ]) {
+    assert.equal(isPublicSitePath(path, false), false, path);
+    assert.equal(isPublicSitePath(path, true), false, path);
+  }
+});
+test('isApiPath identifies API paths consistently after normalization', () => {
+  for (const path of ['/_emdash/api/mcp', '/_emdash/api/search', '//_emdash/api/content/posts', '/api', '/api/custom', '/%5femdash/api/mcp', '/_EMDASH/api/mcp', '/_emdash/api/%E0%A4%A']) {
+    assert.equal(isApiPath(path), true, path);
+  }
+  for (const path of ['/', '/posts/api', '/blog', '/_emdash/admin', '/%E0%A4%A']) {
+    assert.equal(isApiPath(path), false, path);
+  }
 });
 test('MCP OAuth bootstrap is public while consent, tools and admin APIs stay protected', () => {
   for (const path of ['/.well-known/oauth-protected-resource', '/.well-known/oauth-authorization-server/_emdash', '/_emdash/api/oauth/register', '/_emdash/api/oauth/token']) {
