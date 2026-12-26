@@ -1,6 +1,6 @@
 import { getEmDashCollection, getEmDashEntry, type ContentEntry } from 'emdash';
 export interface Term { id: string; slug: string; label: string }
-export interface PostData { id: string; title: string; excerpt?: string; content: unknown[]; post_date?: Date | string; publishedAt?: Date; featured_image?: { id?: string; url?: string; src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: string } }; has_asuki_sticker?: boolean; terms?: { category?: Term[]; tag?: Term[] } }
+export interface PostData { id: string; title: string; excerpt?: string; content: unknown[]; post_date?: Date | string; publishedAt?: Date; featured_image?: { id?: string; url?: string; src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: string } }; has_asuki_sticker?: boolean; latitude?: number | string | null; longitude?: number | string | null; terms?: { category?: Term[]; tag?: Term[] } }
 export type Post = ContentEntry<PostData>;
 export const labels: Record<string, string> = { article: 'ブログ', race: '大会情報', stadium: '陸上競技場', training: '公園・練習場所' };
 export async function publishedPosts(): Promise<Post[]> {

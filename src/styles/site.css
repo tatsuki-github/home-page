@@ -2,6 +2,7 @@
 @source "../original";
 @source "../pages";
 @source "../layouts";
+@source "../components";
 
 /* =============================================
    福岡ランナーズ基地 Design System
@@ -267,6 +268,11 @@
 
 .prose-width {
   max-width: 65ch;
+}
+
+/* Google Maps 内部画像・コントロールへの Tailwind Preflight 干渉を防止 */
+.gm-style img {
+  max-width: none;
 }
 
 /* ─── シャドウエレベーション遷移 (CSS-only — RSC互換) ─── */

@@ -11,7 +11,7 @@ const seed = {
   meta: { name: '福岡ランナーズ基地', description: '福岡から、走る楽しさを。', author: 'Withlete' },
   settings: { title: '福岡ランナーズ基地', tagline: '福岡から、走る楽しさを。' },
   collections: [
-    { slug: 'posts', label: '記事', labelSingular: '記事', urlPattern: '/posts/{slug}', supports: ['drafts','revisions','preview','scheduling','search','seo'], fields: [ ...baseFields, { slug: 'featured_image', label: 'サムネイル', type: 'image' }, { slug: 'post_date', label: '掲載日', type: 'datetime', indexed: true, required: true }, { slug: 'has_asuki_sticker', label: 'あすきのイチオシ', type: 'boolean' } ] },
+    { slug: 'posts', label: '記事', labelSingular: '記事', urlPattern: '/posts/{slug}', supports: ['drafts','revisions','preview','scheduling','search','seo'], fields: [ ...baseFields, { slug: 'featured_image', label: 'サムネイル', type: 'image' }, { slug: 'post_date', label: '掲載日', type: 'datetime', indexed: true, required: true }, { slug: 'has_asuki_sticker', label: 'あすきのイチオシ', type: 'boolean' }, { slug: 'latitude', label: '緯度（マップ用・任意）', type: 'number' }, { slug: 'longitude', label: '経度（マップ用・任意）', type: 'number' } ] },
     { slug: 'pages', label: '固定ページ', labelSingular: '固定ページ', urlPattern: '/{slug}', supports: ['drafts','revisions','preview','seo'], fields: baseFields },
   ],
   taxonomies: [

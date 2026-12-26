@@ -60,6 +60,16 @@
           "slug": "has_asuki_sticker",
           "label": "あすきのイチオシ",
           "type": "boolean"
+        },
+        {
+          "slug": "latitude",
+          "label": "緯度（マップ用・任意）",
+          "type": "number"
+        },
+        {
+          "slug": "longitude",
+          "label": "経度（マップ用・任意）",
+          "type": "number"
         }
       ]
     },

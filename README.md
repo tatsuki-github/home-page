@@ -42,6 +42,8 @@ npm run test:mcp-oauth
 
 ## 詳細ドキュメント
 
+- **ランスポットマップ（Google マップ）設定・運用手順**: [docs/runspot-map.md](docs/runspot-map.md)
+- **設計判断記録（ADR）**: `docs/adr/`
 - **MCP / AI エージェント接続手順（ChatGPT / Claude / Codex）**: [docs/mcp-setup.md](docs/mcp-setup.md)
 - **運用・障害対応ドキュメント**: `docs/ops/`
 - **画面継承・デザイン設計**:
