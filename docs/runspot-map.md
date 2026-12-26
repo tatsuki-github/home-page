@@ -87,7 +87,7 @@ Google Cloud Console で対象プロジェクトを開き、「API とサービ�
 
 | 環境変数名 | 発行するキーの用途 | アプリケーション制限 | API 制限 |
 |:---|:---|:---|:---|
-| `GOOGLE_MAPS_API_KEY` | ブラウザでの地図描画用 | **ウェブサイト（HTTP リファラー）**<br>・`https://fukuoka-runbase.com/*`<br>・`http://localhost:4321/*`<br>・`http://127.0.0.1:4321/*` | **Maps JavaScript API** のみ |
+| `GOOGLE_MAPS_API_KEY` | ブラウザでの地図描画用 | **ウェブサイト（HTTP リファラー）**<br>・`https://fukuoka-runbase.com/*`<br>・`https://*.fukuoka-runbase.com/*`<br>・`https://fukuoka-running-emdash.<subdomain>.workers.dev/*`<br>・`http://localhost/*`, `http://localhost:*/*`<br>・`http://127.0.0.1/*`, `http://127.0.0.1:*/*`<br>※ ドメイン中間のワイルドカード（`a.*.workers.dev/*`）は Google 仕様上マッチしないため不可 | **Maps JavaScript API** のみ |
 | `GOOGLE_MAPS_GEOCODING_API_KEY` | サーバー側での住所→座標変換用 | **なし**（Cloudflare Workers は固定 IP ではないため）※シークレットとしてサーバー内に秘匿 | **Geocoding API** のみ |
 | `GOOGLE_MAPS_MAP_ID`（任意） | 最新ピン（`AdvancedMarkerElement`）用 | — | GCP「Google Maps Platform → マップ管理」で **JavaScript / ベクター** の Map ID を作成して値を設定 |
 
